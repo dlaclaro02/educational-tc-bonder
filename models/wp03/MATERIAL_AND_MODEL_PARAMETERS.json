@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "model_version": "5.0-wp03",
+  "profile_id": "specimen_unidentified",
+  "specimen_id": "hyun_style",
+  "geometry": {
+    "specimen": {
+      "die_xy_m": [
+        0.0008,
+        0.0008
+      ],
+      "die_t_m": 0.0002,
+      "bt_m": [
+        0.015,
+        0.015,
+        0.0003
+      ],
+      "cu_t_m": 3e-05,
+      "solder_t_m": 3e-05,
+      "bump_d_m": 7.5e-05,
+      "bump_pitch_m": 0.00013,
+      "pad_d_m": 7.5e-05,
+      "pad_t_m": 1.8e-05,
+      "enepig_t_m": [
+        5e-06,
+        1e-07,
+        1e-07
+      ],
+      "bump_total": null,
+      "bump_contact": null,
+      "load_share": null,
+      "bump_xy_m": null
+    }
+  },
+  "materials": {
+    "si": {
+      "k_w_m_k": 148,
+      "rho_kg_m3": 2330,
+      "cp_j_kg_k": 712
+    },
+    "cu": {
+      "k_w_m_k": 399,
+      "rho_kg_m3": 8960,
+      "cp_j_kg_k": 385
+    },
+    "solder": {
+      "k_w_m_k": 60,
+      "rho_kg_m3": 7400,
+      "cp_j_kg_k": 230,
+      "solidus_k": 494.15,
+      "liquidus_k": 499.15,
+      "latent_j_kg": 64000,
+      "eta_pa_s": 0.002,
+      "gamma_n_m": 0.431
+    },
+    "bt": {
+      "k_w_m_k": 0.7,
+      "rho_kg_m3": 2000,
+      "cp_j_kg_k": 900
+    },
+    "ni": {
+      "k_w_m_k": 90.7
+    },
+    "pd": {
+      "k_w_m_k": 71.8
+    },
+    "au": {
+      "k_w_m_k": 317
+    }
+  },
+  "plant": {
+    "thermal": {
+      "h_head_w_m2_k": 4500,
+      "h_stage_w_m2_k": 7500,
+      "h_joint_w_m2_k": 300000
+    },
+    "z": {
+      "hold_speed_max_m_s": 6e-07
+    }
+  },
+  "control": {
+    "period_s": 0.01
+  },
+  "safety": {},
+  "risk": {
+    "onset_fraction": 0.001,
+    "full_melt_fraction": 0.999,
+    "min_dwell_s": 2,
+    "min_compression": 0.1,
+    "borderline_compression": 0.15,
+    "clearance_m": 3e-05,
+    "solder_min_height_m": 1.2e-05
+  },
+  "numerics": {
+    "shape_intervals": 180,
+    "side_panels": 40,
+    "mobility_exponent": 2,
+    "temperature_bounds_k": [
+      273.15,
+      673.15
+    ],
+    "force_bounds_n": [
+      0,
+      50
+    ],
+    "max_step_s": 1
+  },
+  "provenance": {
+    "/geometry/specimen/die_xy_m": {
+      "source_type": "literature_measured",
+      "source_ref": "Hyun 2023 §2.1 Fig.6 DOI 10.5781/JWJ.2023.41.5.9",
+      "verification": "inspected",
+      "assumption_id": "A001",
+      "scope": "논문 시편의 평면 크기"
+    },
+    "/geometry/specimen/die_t_m": {
+      "source_type": "assumption",
+      "source_ref": "HTML L292–293, DOC §9",
+      "verification": "inspected",
+      "assumption_id": "A007",
+      "scope": "유닛셀 칩과 Cu pad 두께"
+    },
+    "/geometry/specimen/bt_m": {
+      "source_type": "literature_measured",
+      "source_ref": "Hyun 2023 §2.1 Fig.5",
+      "verification": "inspected",
+      "assumption_id": "A004",
+      "scope": "BT 기판 W D H"
+    },
+    "/geometry/specimen/cu_t_m": {
+      "source_type": "literature_measured",
+      "source_ref": "Hyun 2023 §2.1 Fig.6",
+      "verification": "inspected",
+      "assumption_id": "A003",
+      "scope": "Cu와 Sn-2.5Ag 높이 각각 30 µm"
+    },
+    "/geometry/specimen/solder_t_m": {
+      "source_type": "literature_measured",
+      "source_ref": "Hyun 2023 §2.1 Fig.6",
+      "verification": "inspected",
+      "assumption_id": "A003",
+      "scope": "Cu와 Sn-2.5Ag 높이 각각 30 µm"
+    },
+    "/geometry/specimen/bump_d_m": {
+      "source_type": "literature_measured",
+      "source_ref": "Hyun 2023 §2.1 Fig.6",
+      "verification": "inspected",
+      "assumption_id": "A002",
+      "scope": "Cu pillar solder bump"
+    },
+    "/geometry/specimen/bump_pitch_m": {
+      "source_type": "literature_measured",
+      "source_ref": "Hyun 2023 §2.1 Fig.6",
+      "verification": "inspected",
+      "assumption_id": "A002",
+      "scope": "Cu pillar solder bump"
+    },
+    "/geometry/specimen/pad_d_m": {
+      "source_type": "assumption",
+      "source_ref": "HTML CONFIG.specimen L441–448",
+      "verification": "inspected",
+      "assumption_id": "A009",
+      "scope": "패드와 범프 동일 지름 가정. 3개는 렌더링 수량"
+    },
+    "/geometry/specimen/pad_t_m": {
+      "source_type": "assumption",
+      "source_ref": "HTML L292–293, DOC §9",
+      "verification": "inspected",
+      "assumption_id": "A007",
+      "scope": "유닛셀 칩과 Cu pad 두께"
+    },
+    "/geometry/specimen/enepig_t_m": {
+      "source_type": "assumption",
+      "source_ref": "HTML L294, Hyun 2023 §2.1",
+      "verification": "inspected",
+      "assumption_id": "A008",
+      "scope": "문헌 Ni 3–8 µm 및 Pd/Au 각 0.05–0.15 µm의 대표값"
+    },
+    "/geometry/specimen/bump_total": {
+      "source_type": "assumption",
+      "source_ref": "Hyun §2.1 and Fig.12(a)",
+      "verification": "unverified",
+      "assumption_id": "W301",
+      "scope": "0.8 mm square conflicts with sectional numbering; 4x4,5x5,6x6 are test layouts"
+    },
+    "/geometry/specimen/bump_contact": {
+      "source_type": "assumption",
+      "source_ref": "Hyun §2.1 and Fig.12(a)",
+      "verification": "unverified",
+      "assumption_id": "W301",
+      "scope": "0.8 mm square conflicts with sectional numbering; 4x4,5x5,6x6 are test layouts"
+    },
+    "/geometry/specimen/load_share": {
+      "source_type": "assumption",
+      "source_ref": "independent WP03 scenarios",
+      "verification": "unverified",
+      "assumption_id": "W302",
+      "scope": "1 is a limiting bumps-only case; 0.05 legacy unmeasured; remainder may traverse another load path"
+    },
+    "/geometry/specimen/bump_xy_m": {
+      "source_type": "assumption",
+      "source_ref": "Hyun §2.1 and Fig.12(a)",
+      "verification": "unverified",
+      "assumption_id": "W301",
+      "scope": "0.8 mm square conflicts with sectional numbering; 4x4,5x5,6x6 are test layouts"
+    },
+    "/plant/thermal/h_head_w_m2_k": {
+      "source_type": "assumption",
+      "source_ref": "HTML L295",
+      "verification": "inspected",
+      "assumption_id": "A015",
+      "scope": "접촉 경계의 등가 계수"
+    },
+    "/plant/thermal/h_stage_w_m2_k": {
+      "source_type": "assumption",
+      "source_ref": "HTML L295",
+      "verification": "inspected",
+      "assumption_id": "A015",
+      "scope": "접촉 경계의 등가 계수"
+    },
+    "/plant/thermal/h_joint_w_m2_k": {
+      "source_type": "assumption",
+      "source_ref": "HTML L295–298",
+      "verification": "inspected",
+      "assumption_id": "A016",
+      "scope": "하중 의존 미반영"
+    },
+    "/plant/z/hold_speed_max_m_s": {
+      "source_type": "assumption",
+      "source_ref": "HTML L1282",
+      "verification": "inspected",
+      "assumption_id": "A013",
+      "scope": "HOLD 솔더 압축 증분 속도 제한. Z 접근속도와 독립"
+    },
+    "/control/period_s": {
+      "source_type": "proposed_target",
+      "source_ref": "PBL p.9 10 ms feedback 및 v5 설계 초안",
+      "verification": "inspected",
+      "assumption_id": "A040",
+      "scope": "고정 모의 tick. 하드웨어 실시간성 미확인"
+    },
+    "/risk/onset_fraction": {
+      "source_type": "assumption",
+      "source_ref": "HTML L404–406, L1395–1414",
+      "verification": "reproduced",
+      "assumption_id": "A041",
+      "scope": "HOLD onset과 full 판정은 각각 값 초과 시점"
+    },
+    "/risk/full_melt_fraction": {
+      "source_type": "assumption",
+      "source_ref": "HTML L404–406, L1395–1414",
+      "verification": "reproduced",
+      "assumption_id": "A041",
+      "scope": "HOLD onset과 full 판정은 각각 값 초과 시점"
+    },
+    "/risk/min_dwell_s": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L1393, DOC §6, Cheung et al. 2012 DOI 10.1109/EMAP.2012.6507900",
+      "verification": "inspected",
+      "assumption_id": "A042",
+      "scope": "유사 공정 참고와 교육 임계 혼합"
+    },
+    "/risk/min_compression": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L1393, DOC §6, Cheung et al. 2012 DOI 10.1109/EMAP.2012.6507900",
+      "verification": "inspected",
+      "assumption_id": "A042",
+      "scope": "유사 공정 참고와 교육 임계 혼합"
+    },
+    "/risk/borderline_compression": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L1393, DOC §6, Cheung et al. 2012 DOI 10.1109/EMAP.2012.6507900",
+      "verification": "inspected",
+      "assumption_id": "A042",
+      "scope": "유사 공정 참고와 교육 임계 혼합"
+    },
+    "/risk/clearance_m": {
+      "source_type": "assumption",
+      "source_ref": "HTML L1393–1394 및 L1423–1430",
+      "verification": "reproduced",
+      "assumption_id": "A043",
+      "scope": "동심·대칭·정렬 가정. 최종 포락 직경 비교"
+    },
+    "/risk/solder_min_height_m": {
+      "source_type": "assumption",
+      "source_ref": "HTML L1283–1347 및 DOC §4",
+      "verification": "inspected",
+      "assumption_id": "A014",
+      "scope": "12 µm 평형 표 하한과 β² 이동도. minHeight override 미연동"
+    },
+    "/numerics/shape_intervals": {
+      "source_type": "prior_code",
+      "source_ref": "HTML shapeAt and equilibriumHeight",
+      "verification": "inspected",
+      "assumption_id": "W307",
+      "scope": "Simpson side area and piecewise linear energy; temperature event crossing within step"
+    },
+    "/numerics/side_panels": {
+      "source_type": "prior_code",
+      "source_ref": "HTML shapeAt and equilibriumHeight",
+      "verification": "inspected",
+      "assumption_id": "W307",
+      "scope": "Simpson side area and piecewise linear energy; temperature event crossing within step"
+    },
+    "/numerics/mobility_exponent": {
+      "source_type": "assumption",
+      "source_ref": "HTML L1283–1347 및 DOC §4",
+      "verification": "inspected",
+      "assumption_id": "A014",
+      "scope": "12 µm 평형 표 하한과 β² 이동도. minHeight override 미연동"
+    },
+    "/numerics/temperature_bounds_k": {
+      "source_type": "proposed_target",
+      "source_ref": "WP03 numerical envelope",
+      "verification": "inspected",
+      "assumption_id": "W305",
+      "scope": "Model input validity and numerical tests only"
+    },
+    "/numerics/force_bounds_n": {
+      "source_type": "proposed_target",
+      "source_ref": "WP03 numerical envelope",
+      "verification": "inspected",
+      "assumption_id": "W305",
+      "scope": "Model input validity and numerical tests only"
+    },
+    "/numerics/max_step_s": {
+      "source_type": "proposed_target",
+      "source_ref": "WP03 numerical envelope",
+      "verification": "inspected",
+      "assumption_id": "W305",
+      "scope": "Model input validity and numerical tests only"
+    },
+    "/materials/si/k_w_m_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L280 AIST/RT 문구",
+      "verification": "reported",
+      "assumption_id": "A022",
+      "scope": "정확한 판본 미확인. 상온 값"
+    },
+    "/materials/si/rho_kg_m3": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L280 AIST/RT 문구",
+      "verification": "reported",
+      "assumption_id": "A022",
+      "scope": "정확한 판본 미확인. 상온 값"
+    },
+    "/materials/si/cp_j_kg_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L280 AIST/RT 문구",
+      "verification": "reported",
+      "assumption_id": "A022",
+      "scope": "정확한 판본 미확인. 상온 값"
+    },
+    "/materials/cu/k_w_m_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L281 일반 열전달 자료",
+      "verification": "reported",
+      "assumption_id": "A023",
+      "scope": "RT 근사"
+    },
+    "/materials/cu/rho_kg_m3": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L281 일반 열전달 자료",
+      "verification": "reported",
+      "assumption_id": "A023",
+      "scope": "RT 근사"
+    },
+    "/materials/cu/cp_j_kg_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L281 일반 열전달 자료",
+      "verification": "reported",
+      "assumption_id": "A023",
+      "scope": "RT 근사"
+    },
+    "/materials/solder/k_w_m_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L282 L296",
+      "verification": "inspected",
+      "assumption_id": "A024",
+      "scope": "Sn-2.5Ag 직접 물성 미확인"
+    },
+    "/materials/solder/rho_kg_m3": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L282 L296",
+      "verification": "inspected",
+      "assumption_id": "A024",
+      "scope": "Sn-2.5Ag 직접 물성 미확인"
+    },
+    "/materials/solder/cp_j_kg_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L282 L296",
+      "verification": "inspected",
+      "assumption_id": "A024",
+      "scope": "Sn-2.5Ag 직접 물성 미확인"
+    },
+    "/materials/solder/solidus_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L282 L296–298 및 DOC §3·§9; NPL CMMT(A)170 Table 3 (Sn-2Ag proxy)",
+      "verification": "inspected",
+      "assumption_id": "A020",
+      "scope": "Sn-Ag 근사. 정확한 원문 표·합금 상태 미확인"
+    },
+    "/materials/solder/liquidus_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L282 L296–298 및 DOC §3·§9; NPL CMMT(A)170 Table 3 (Sn-2Ag proxy)",
+      "verification": "inspected",
+      "assumption_id": "A020",
+      "scope": "Sn-Ag 근사. 정확한 원문 표·합금 상태 미확인"
+    },
+    "/materials/solder/latent_j_kg": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L282 L296–298 및 DOC §3·§9",
+      "verification": "inspected",
+      "assumption_id": "A020",
+      "scope": "Sn-Ag 근사. 정확한 원문 표·합금 상태 미확인"
+    },
+    "/materials/solder/eta_pa_s": {
+      "source_type": "literature_proxy",
+      "source_ref": "Wang et al. Materials 10(1) 1 Table 1 DOI 10.3390/ma10010001",
+      "verification": "inspected",
+      "assumption_id": "A021",
+      "scope": "SAC305 도전 패턴 인쇄 논문의 표 값. Sn-2.5Ag 대용"
+    },
+    "/materials/solder/gamma_n_m": {
+      "source_type": "literature_proxy",
+      "source_ref": "Wang et al. Materials 10(1) 1 Table 1 DOI 10.3390/ma10010001",
+      "verification": "inspected",
+      "assumption_id": "A021",
+      "scope": "SAC305 도전 패턴 인쇄 논문의 표 값. Sn-2.5Ag 대용"
+    },
+    "/materials/bt/k_w_m_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L286 L297 유사 MGC BT",
+      "verification": "reported",
+      "assumption_id": "A028",
+      "scope": "유사 grade 등가 1D 물성"
+    },
+    "/materials/bt/rho_kg_m3": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L286 L297 유사 MGC BT",
+      "verification": "reported",
+      "assumption_id": "A028",
+      "scope": "유사 grade 등가 1D 물성"
+    },
+    "/materials/bt/cp_j_kg_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L286 L297 유사 MGC BT",
+      "verification": "reported",
+      "assumption_id": "A028",
+      "scope": "유사 grade 등가 1D 물성"
+    },
+    "/materials/ni/k_w_m_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L283 원소 Ni 근사",
+      "verification": "reported",
+      "assumption_id": "A025",
+      "scope": "무전해 Ni 합금과 다를 수 있음. 열저항에 k 사용"
+    },
+    "/materials/pd/k_w_m_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L284 원소 Pd 근사",
+      "verification": "reported",
+      "assumption_id": "A026",
+      "scope": "열저항에 k 사용"
+    },
+    "/materials/au/k_w_m_k": {
+      "source_type": "literature_proxy",
+      "source_ref": "HTML L285 원소 Au 근사",
+      "verification": "reported",
+      "assumption_id": "A027",
+      "scope": "열저항에 k 사용"
+    }
+  }
+}

@@ -14,3 +14,7 @@ TC 본딩의 진공 픽업, X/Y/θ 정렬, Z축 접근과 접촉, 온도·하중
 Node.js 24와 WebGL 브라우저가 필요하다. 저장소에서 npm start 후 http://127.0.0.1:8000을 열거나, npm run build 후 simulator/dist/index.html을 연다. Three.js 0.155.0이 포함되어 있다. npm test로 원본 체크섬·레시피 4종·오프라인 빌드를 검사한다. 현재 자동 테스트 6개 통과와 오프라인 Chromium에서의 Learn 8단계 구동을 확인했다.
 
 CAD/FEA 보고와 결과는 중간고사 근거로 추적한다. 실물 제작 여부, 실물과 제어기의 연동 및 실제 접합 품질 검증은 확인이 필요하다. 위험 팝업의 임계값·2,000개 접촉·5% 하중 분담은 기존 가정이다. [가정 등록부](docs/ASSUMPTIONS_REGISTER.csv) · [트러블슈팅 기록](docs/TROUBLESHOOTING.md) · [Issue 초안](docs/issues/README.md)
+
+### WP03 시편 물리 모델
+
+시편의 6개 열노드, 상변화, 압착 및 위험 분류는 [WP03 인수인계](models/wp03/HANDOFF_WP03.md)의 독립 ES 모듈을 사용한다. `npm test`로 원본 회귀 및 수치 시험, `node models/wp03/experiments.mjs`로 비교 CSV를 재현한다.

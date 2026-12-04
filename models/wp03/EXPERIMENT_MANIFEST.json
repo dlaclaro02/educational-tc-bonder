@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "scope": "simulated",
+  "node_version": "v24.22.3",
+  "model_version": "5.0-wp03",
+  "profile_id": "specimen_unidentified",
+  "parameter_sha256": "f62169d7f93701ad267ec39007d78e38a34095ec850ef65d1debe62fa2acc812",
+  "integrator": "backward Euler piecewise enthalpy; constrained explicit squeeze",
+  "cases": 15,
+  "sensitivity_rows": 91,
+  "sensitivity_hold_s": 20,
+  "sensitivity_dt_s": 0.05,
+  "checksums_sha256": {
+    "MATERIAL_AND_MODEL_PARAMETERS.json": "f62169d7f93701ad267ec39007d78e38a34095ec850ef65d1debe62fa2acc812",
+    "thermal.mjs": "b0049527ab0274508eecc4cfaa4aee3575100477007bf539bc3699819b303aee",
+    "solder.mjs": "41dcdd41f1b3b1eb52e1964c84c13c12964a718f8b63198c7659a75cd4f6ae35",
+    "risk.mjs": "3e8b4240aa50cda0b054095c0dcddc1bf29cc928a4de3a4f4344d174c9d8d863",
+    "specimen.mjs": "913eae2cf3f243a8bf32603f9325609ea80bd52b48d0a3ea28d6c9544f6af527",
+    "experiments.mjs": "8191184ca936ca95802f3044a49bcf5b3f194f9aa54d03b5536512227196812d",
+    "../../validation/cases/v47-recipes.json": "4549e074f3f54889c6364ee2dfb1682ec270ccab0f84c90403d2f5d67c7431e3",
+    "../../baseline/TC_Bonder_3D_Learn_v0_4_7.html": "989ec18285ac45b35084840b3959cdabdeca7207f922d197e0346023c67d9fc2",
+    "../../hardware/wp02/THERMAL_TRANSIENT_RESULTS.csv": "79988a88b076add13e38afee51965b646c32af9169439c137e28f4d509f1ff74",
+    "../../hardware/wp02/THERMAL_DISPLACEMENT_RESULTS.csv": "8dd914411b969794d2744809dd2be19527120f2bd53559cdd7b5244d503f8a36"
+  }
+}

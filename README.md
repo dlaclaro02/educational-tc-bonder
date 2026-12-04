@@ -32,3 +32,7 @@ Local validation passed six automated checks covering the tag, four reference re
 The midterm package contains CAD and reported or archived FEA evidence. Hardware fabrication, live hardware control and independent physical validation are unconfirmed. The present software is an educational simulation. Its risk labels describe assumed geometry and thermal thresholds. The original 2,000-contact-bump and 5% load-share assumptions remain as legacy parameters. The draft v5.0 control and risk models will require identified or explicitly provisional parameters.
 
 Use [engineering issue drafts](docs/issues/README.md), [troubleshooting records](docs/TROUBLESHOOTING.md), the [archive manifest](baseline/manifest.json), and [contribution guidance](CONTRIBUTING.md). Actual GitHub issue and PR links can be added after the remote is configured.
+
+### WP03 specimen physics
+
+The [WP03 integration guide](models/wp03/HANDOFF_WP03.md) describes the SI-unit specimen API for time-varying tool and chuck temperatures, contact force, alignment and cooling. Run `npm test` for regression and numerical checks. Run `node models/wp03/experiments.mjs` to regenerate the comparisons and sensitivity data. Experimental calibration is pending.

@@ -1,0 +1,67 @@
+[
+  {
+    "run_id": "time_varying_force_and_cool",
+    "scenario_id": "grid-6x6-share-1",
+    "profile_id": "specimen_unidentified",
+    "completion": "completed",
+    "hold_elapsed_s": 20,
+    "peak_joint_k": 531.1803048845181,
+    "peak_liquid_fraction": 1,
+    "melt_onset_s": 4.440796566818784,
+    "first_full_melt_s": 4.983370631390604,
+    "molten_time_s": 15.016629368609395,
+    "max_continuous_molten_s": 15.016629368609395,
+    "final_height_m": 0.000021600000000000556,
+    "max_diameter_final_m": 0.00009567030944222172,
+    "clearance_final_m": 0.00003432969055777827,
+    "compression": 0.2799999999999815,
+    "incomplete_contact": false,
+    "heat_head_j": 0.08532749279339073,
+    "heat_stage_j": -0.08645718095979807,
+    "stored_j": -0.0011296881664181247,
+    "energy_residual_j": -1.0783041126671833e-14,
+    "fault_codes": [],
+    "evidence_refs": [
+      "MATERIAL_AND_MODEL_PARAMETERS.json",
+      "ASSUMPTIONS_REGISTER.csv"
+    ],
+    "risk_class": "candidate",
+    "reasons": [],
+    "cycle_peak_joint_k": 531.1803048845181,
+    "last_joint_k": 300.1924132931217
+  },
+  {
+    "run_id": "wp02_one_way",
+    "scenario_id": "grid-6x6-share-1",
+    "profile_id": "specimen_unidentified",
+    "completion": "completed",
+    "hold_elapsed_s": 240,
+    "peak_joint_k": 317.6530517569538,
+    "peak_liquid_fraction": 0,
+    "melt_onset_s": null,
+    "first_full_melt_s": null,
+    "molten_time_s": 0,
+    "max_continuous_molten_s": 0,
+    "final_height_m": 0.00003,
+    "max_diameter_final_m": 0.000075,
+    "clearance_final_m": 0.000054999999999999995,
+    "compression": 0,
+    "incomplete_contact": false,
+    "heat_head_j": 0.764640749784099,
+    "heat_stage_j": -0.7643642334118024,
+    "stored_j": 0.000276516371073842,
+    "energy_residual_j": -1.2227996393221474e-12,
+    "fault_codes": [],
+    "evidence_refs": [
+      "MATERIAL_AND_MODEL_PARAMETERS.json",
+      "ASSUMPTIONS_REGISTER.csv"
+    ],
+    "risk_class": "bonding_risk",
+    "reasons": [
+      "unmelted",
+      "low_compression"
+    ],
+    "cycle_peak_joint_k": 337.3551473609775,
+    "last_joint_k": 321.03062617756285
+  }
+]
