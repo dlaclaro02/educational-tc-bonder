@@ -64,5 +64,5 @@ for profile,thickness in [("baseline_10mm",10),("candidate_15mm",15)]:
     print(profile,"medium-grid FVM and 50 N / thermal-gap Hex8 rerun passes",flush=True)
 
 with (ROOT/"data"/"HARDWARE_AUDIT.csv").open("w",newline="") as f:
-    writer=csv.DictWriter(f,fieldnames=list(rows[0]))
+    writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
     writer.writeheader();writer.writerows(rows)

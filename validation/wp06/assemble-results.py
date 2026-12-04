@@ -43,5 +43,5 @@ rows.extend([
  find("F-04","Final narrated MP4 present and replayed","WP08 follow-up","Not Tested","HANDOFF_WP06.md"),
 ])
 with (ROOT/"VALIDATION_RESULTS.csv").open("w",newline="",encoding="utf-8") as f:
-    w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");w.writeheader();w.writerows(rows)
 print({x:sum(r['status']==x for r in rows) for x in ('Pass','Fail','Partial','Not Tested')})
