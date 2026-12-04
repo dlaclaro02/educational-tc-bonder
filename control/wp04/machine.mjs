@@ -3,16 +3,17 @@ import {createForceController,createThermalController,clip,ramp} from './control
 import {createPlant,createSensor} from './plant.mjs';
 import {inspectSafety,LATCHED,PROCESS} from './safety.mjs';
 
-export function createMachine({hardware, specimenParameters, scenario, parameters, recipe={}, mode='closed_loop', seed=42}) {
+export function createMachine({hardware, specimenParameters, scenario, parameters, recipe={}, mode='closed_loop', seed=42, specimenBoundary=null}) {
   const {control:c,plant:p,safety:s}=structuredClone(parameters);
-  const r=Object.freeze({...parameters.recipe_defaults,...recipe});
+  let r=Object.freeze({...parameters.recipe_defaults,...recipe});
+  let activeScenario=scenario;
   const dt=c.period_s;
   const ambient=hardware.plant.thermal.ambient_k;
   const within=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max;
-  if (!['open_loop','closed_loop','closed_loop_comp'].includes(mode) || dt!==0.01 ||
-    !within(r.head_set_k,ambient,s.max_head_k-1) ||
-    !within(r.stage_set_k,ambient,s.max_stage_k-1) ||
-    !within(r.force_set_n,s.contact_capture_n,s.max_force_n-2) || !within(r.hold_s,1,180) ||
+  const validRecipe=value=>within(value.head_set_k,ambient,s.max_head_k-1) &&
+    within(value.stage_set_k,ambient,s.max_stage_k-1) &&
+    within(value.force_set_n,s.contact_capture_n,s.max_force_n-2) && within(value.hold_s,1,180);
+  if (!['open_loop','closed_loop','closed_loop_comp'].includes(mode) || dt!==0.01 || !validRecipe(r) ||
     !within(c.approach_speed_m_s,1e-5,p.axis_max_speed_m_s) || !within(c.temperature_ramp_k_s,0.03,5) ||
     !within(c.force_ramp_n_s,0.1,30)) throw new RangeError('WP04 recipe or configuration range');
   const plant=createPlant(hardware,p,dt);
@@ -83,6 +84,7 @@ export function createMachine({hardware, specimenParameters, scenario, parameter
       z_compensation_m:mode==='closed_loop_comp'?plant.thermalGap(estimate):0,
       solder_h_m:sample?.solder_h_m??null,solder_dmax_m:sample?.solder_dmax_m??null,bulge_m:sample?.bulge_m??null,
       joint_k:sample?.joint_k??null,liquid_fraction:sample?.liquid_fraction??null,
+      specimen_head_k:sample?.head_surface_k??null,specimen_stage_k:sample?.stage_surface_k??null,
       sensor_flags:Object.entries(sensors).filter(([,x])=>x.measured===null).map(([key])=>key).join('|'),
       vacuum_command:vacuum,active_fault_code:faultCodes[0]??null,...commanded};
   }
@@ -121,14 +123,15 @@ export function createMachine({hardware, specimenParameters, scenario, parameter
       enter('PREPARE','CONTACT_STABLE');
     } else if(phase==='PREPARE'&&input.action==='hold'&&point.gap===0&&aligned()) {
       forceCtrl.reset(s.contact_capture_n);
-      specimen=createSpecimen(specimenParameters,scenario,{run_id:runId,initial_k:thermal.stage});
-      sample=specimen.initialSample({phase:'HOLD',head_surface_k:thermal.head.tool,stage_surface_k:thermal.stage,
-        force_contact_n:point.force,gap_m:point.gap,...alignment});
+      const first=specimenInput(point,'HOLD',0);
+      specimen=createSpecimen(specimenParameters,activeScenario,{run_id:runId,initial_k:first.stage_surface_k});
+      sample=specimen.initialSample(first);
       enter('HOLD','HOLD_STARTED');
     } else if(phase==='HOLD'&&holdTicks>=Math.ceil(r.hold_s/dt-1e-9)) {
       result=specimen.result();
       enter('COOL','HOLD_COMPLETED');
-    } else if(phase==='COOL'&&coolEnough()&&Math.max(point.force,Math.abs(sensors.force.measured))<=s.release_force_n) {
+    } else if(phase==='COOL'&&coolEnough()&&Math.max(point.force,Math.abs(sensors.force.measured))<=s.release_force_n&&
+      (!specimenBoundary||sample.liquid_fraction<=0.001)) {
       enter('RELEASE','RELEASE_ALLOWED');
     } else if(phase==='RELEASE') {
       if(input.action==='release') vacuum=false;
@@ -170,6 +173,20 @@ export function createMachine({hardware, specimenParameters, scenario, parameter
       watch=null;
     }
   }
+  function specimenInput(point, inputPhase=phase, holdTime=(holdTicks+1)*dt) {
+    const state={phase:inputPhase,head_surface_k:thermal.head.tool,stage_surface_k:thermal.stage,
+      force_contact_n:point.force,gap_m:inputPhase==='COOL'?0:point.gap,...alignment};
+    return specimenBoundary ? specimenBoundary(state,holdTime,(tick-entered+1)*dt) : state;
+  }
+  function configure(changes) {
+    if(!['IDLE','ALIGN','PREPARE'].includes(phase)) throw new Error('Settings locked in '+phase);
+    const next=Object.freeze({...r,...changes.recipe});
+    const speed=changes.approach_speed_m_s??c.approach_speed_m_s;
+    if(!validRecipe(next)||!within(speed,1e-5,p.axis_max_speed_m_s)) throw new RangeError('WP04 recipe or approach range');
+    r=next; c.approach_speed_m_s=speed;
+    if(changes.scenario)activeScenario=changes.scenario;
+    event('input',phase,'SETUP_CHANGED');
+  }
   function step(input={}) {
     const efficiency=input.head_efficiency??1, stageEfficiency=input.stage_efficiency??1, draw=input.head_heat_draw_w??0;
     if(!within(efficiency,0,1)||!within(stageEfficiency,0,1)||!within(draw,0,120)) throw new RangeError('disturbance input');
@@ -196,12 +213,11 @@ export function createMachine({hardware, specimenParameters, scenario, parameter
     if(!LATCHED.has(phase)) ({z,velocity}=plant.motion(z,velocity,commanded.z_cmd_m_s,input.motion_stall));
     if(specimen&&(phase==='HOLD'||phase==='COOL')) {
       const point=contact();
-      sample=specimen.advance(dt,{phase,head_surface_k:thermal.head.tool,stage_surface_k:thermal.stage,
-        force_contact_n:point.force,gap_m:phase==='COOL'?0:point.gap,...alignment});
+      sample=specimen.advance(dt,specimenInput(point));
       if(phase==='HOLD') {holdTicks++; collapse=specimenParameters.geometry.specimen.solder_t_m-sample.solder_h_m;}
     }
     tick++;
     return {...snapshot(),p_head_actual_w:commanded.p_head_w*efficiency,p_stage_actual_w:commanded.p_stage_w*stageEfficiency};
   }
-  return {dt,mode,recipe:r,step,snapshot,events:()=>events.map(e=>({...e})),result:()=>structuredClone(result)};
+  return {dt,mode,get recipe(){return r;},configure,step,snapshot,events:()=>events.map(e=>({...e})),result:()=>structuredClone(result)};
 }
