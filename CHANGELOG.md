@@ -11,3 +11,16 @@
 
 - Preserved the submitted HTML byte for byte and recorded SHA-256 hashes for the outer archive and all file entries.
 - Recorded the original CDN loaders and the discrepancy between the filename and the internal version string.
+
+## v5.0 · WP05 Educational Simulator
+
+| 이력 | 변경 |
+|---|---|
+| v4.8 | WP02–WP04 모델 연결과 Reference 회귀 프로필, 단위·프로필 가드 |
+| v4.9 | 기존 3D·Learn HMI를 공유 실행기에 연결하고 모델 상태 기반 용융·압착 표시 |
+| v4.9.1 | 독립 두 변수 Process Window, 수치 지도, 모델 기반 진단 시나리오 |
+| v4.9.2 | Worker 취소, 조건 3D 재실행, Control Lab, 알람 ACK·복구 및 CSV/JSON |
+| v5.0-rc | 원본, 수치, 제어·시나리오 및 오프라인 3D 회귀 시험 |
+| v5.0 | 브라우저에서 여는 단일 HTML과 Git 이력을 포함한 인수인계 배포 |
+
+WP05의 앱 검증은 가상 장비와 문헌 기반 시편 모델의 범위다. 실제 장비 접합 수율 및 안전 성능은 미확인이다.

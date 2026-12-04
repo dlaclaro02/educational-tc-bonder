@@ -19,6 +19,10 @@ CAD/FEA 보고와 결과는 중간고사 근거로 추적한다. 실물 제작 �
 
 시편의 6개 열노드, 상변화, 압착 및 위험 분류는 [WP03 인수인계](models/wp03/HANDOFF_WP03.md)의 독립 ES 모듈을 사용한다. `npm test`로 원본 회귀 및 수치 시험, `node models/wp03/experiments.mjs`로 비교 CSV를 재현한다.
 
+### WP05 Educational TC Bonder Simulator v5.0
+
+`npm run build:v5` 후 `simulator/dist/v5/TC_Bonder_Simulator_v5_0.html`을 여세요. [사용 설명서](simulator/USER_MANUAL.md) 및 [WORK 06 인수인계](simulator/HANDOFF_WP05.md).
+
 ### WP04 정밀 제어
 
 `npm run lab`을 실행해 로컬 주소에서 온도·하중 피드백을 비교한다. WORK 05 연동 API, 수치 시험과 재현 명령은 [WP04 인수인계](control/wp04/HANDOFF_WP04.md)에 있다.
