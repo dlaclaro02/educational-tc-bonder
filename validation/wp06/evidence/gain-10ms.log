@@ -1,0 +1,46 @@
+{
+  "criterion": "abs(Δsettle)>0.01 s; peak<20 N",
+  "pass": true,
+  "metrics": [
+    {
+      "case_id": "force_nominal",
+      "kp": 0.0000015,
+      "ki": 0.000003,
+      "kd": 0,
+      "settle_s": 2.04,
+      "peak_n": 10.387719857123658,
+      "plateau_rmse_n": 0.0021112507725996217,
+      "ramp_rmse_n": 0.0876598220723468
+    },
+    {
+      "case_id": "force_pid",
+      "kp": 0.000003,
+      "ki": 0.000018,
+      "kd": 2e-7,
+      "settle_s": 2,
+      "peak_n": 10.383266896334899,
+      "plateau_rmse_n": 0.003940326965057915,
+      "ramp_rmse_n": 0.07304805455211522
+    },
+    {
+      "case_id": "drift_off",
+      "kp": 0.0000015,
+      "ki": 0.000003,
+      "kd": 0,
+      "settle_s": 2.04,
+      "peak_n": 10.383460464850723,
+      "plateau_rmse_n": 0.002097178054524994,
+      "ramp_rmse_n": 0.06802689620756724
+    },
+    {
+      "case_id": "drift_on",
+      "kp": 0.0000015,
+      "ki": 0.000003,
+      "kd": 0,
+      "settle_s": 2.05,
+      "peak_n": 10.3975170203114,
+      "plateau_rmse_n": 0.0019005353023755563,
+      "ramp_rmse_n": 0.06043198626549301
+    }
+  ]
+}

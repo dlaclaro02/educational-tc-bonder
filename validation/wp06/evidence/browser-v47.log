@@ -1,0 +1,2 @@
+boot, two WebGL views, thermal preview OK
+{'states': [0, 1, 2, 3, 4, 5, 6, 7], 'frozen': 21.6, 'risk': 'candidate', 'modal': True, 'postCool': 21.6, 'complete': True, 'reset': 0, 'paused': False}

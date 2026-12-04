@@ -1,0 +1,4 @@
+case_id,injection,symptom,diagnosis,corrective_action,recovery,before_value,after_value,measure,retest_phase,status,legacy
+"01","{""efficiency"":0.55}","ADVISORY","Heater Output Degradation","히터 출력 효율 복원","N/A · advisory","22.991208301718473","5.621545524888745","heater tail absolute error, K","COMPLETE","Pass","N/A · no equivalent injection or protection"
+"03","{""speed"":100,""delay"":0.3,""warmup"":1}","OVERFORCE","Excessive Contact Force","느린 접근과 센서 지연 복원","ACK / Recover / Reset → IDLE","20.051673702619365","10.39083244942656","peak actual contact load, N","COMPLETE","Pass","N/A · no equivalent injection or protection"
+"04","{""offset"":0.65}","LOAD_CELL_OFFSET","Load Cell Zero Offset","로드셀 영점 보정","ACK / Recover / Reset → IDLE","0.640140313282609","0.005590546363964677","unloaded measured offset magnitude, N","COMPLETE","Pass","N/A · no equivalent injection or protection"

@@ -1,0 +1,53 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> educational-tc-bonder@5.0.0-dev test
+> node --test validation/tests/*.test.mjs
+
+✔ the baseline and manifest match the annotated tag and source SHA-256 (21.602643ms)
+✔ original v4.7 recipe: reference (23.428945ms)
+✔ original v4.7 recipe: borderline (8.472401ms)
+✔ original v4.7 recipe: squeeze (17.980457ms)
+✔ original v4.7 recipe: cold (8.912566ms)
+✔ offline build switches only the loader and ships the pinned runtime (25.379739ms)
+✔ conditional integration handles both rails and cooling has zero minimum power (4.649591ms)
+✔ sensor delay is fixed in ticks, independently of deterministic noise and fault (0.967413ms)
+✔ contact spring is unilateral and supports thermal gap and solder collapse once (0.246082ms)
+✔ preconditions guard phase commands and reject invalid recipe, disturbances and timebase (3.065184ms)
+✔ normal cycle connects real modeled force and surfaces to the WP03 solder snapshot (1570.641625ms)
+✔ E-stop overrides commands, blocks early reset and requires recovery plus fresh Start (27.692528ms)
+✔ actual simulated force trips independent guard before the delayed load-cell detects it (13.004873ms)
+✔ heater, temperature, sensor, vacuum, alignment, timeout and unexpected contact trip (542.637377ms)
+✔ compensation leaves physical drift intact and reduces plateau force tracking error (308.062768ms)
+✔ SI units, finite values, phase sequence, bounds and unknown layout (7.834296ms)
+✔ uniform equilibrium and analytic steady resistances (1.418555ms)
+✔ heating, solidification, nodal energy equations and maximum principle (4.442848ms)
+✔ profile volume verified by independent numerical integration and floor for changed dimensions (36.598477ms)
+✔ zero applied load, unmolten loading, opening and containment of extreme force (6.829937ms)
+✔ rotation and offset change overlap, supported count and load partition consistently (1.352956ms)
+✔ cooling and intermittent melting exclude cold gaps from longest HOLD dwell (10.52237ms)
+✔ reference HTML and matched WP03 share heat, geometry and classified recipe (39.081943ms)
+✔ time-step refinement on grid case and live force inputs (32.595525ms)
+✔ risk thresholds, priority and multiple causes (0.374837ms)
+✔ reference replay retains melt, compression, and reproducible seed (183.342658ms)
+✔ settings validation rejects invalid axes, out of range, nonfinite and unidentified boundary (0.689423ms)
+✔ batch and incremental 3D input pathways give matching results and events (88.948543ms)
+✔ E-stop remains latched through premature recovery, then ACK and Reset allow a new run (1.291433ms)
+✔ eight troubleshooting cases generate model symptoms and respond to changes (7438.412647ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7841.055014
+✔ baseline_10mm: ambient, power conservation and gap sign (1.135065ms)
+✔ candidate_15mm: ambient, power conservation and gap sign (0.244991ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.9334

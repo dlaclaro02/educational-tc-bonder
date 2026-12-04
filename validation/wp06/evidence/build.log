@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> educational-tc-bonder@5.0.0-dev build:v5
+> node scripts/build-v5.mjs
+
+/workspace/scratch/93df7f7a96b3/educational-tc-bonder/simulator/dist/v5/TC_Bonder_Simulator_v5_0.html

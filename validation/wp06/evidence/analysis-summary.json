@@ -1,0 +1,296 @@
+{
+  "windowCandidates": 45,
+  "searchCandidates": 45,
+  "plantCandidates": 0,
+  "chosen": {
+    "run_id": "candidate_search-300-6-15",
+    "cycle_s": 23.03,
+    "heater_energy_j": 624.2275398704379,
+    "phase": "COMPLETE",
+    "peak_force_n": 6.472031879533549,
+    "approach_peak_n": 5.841003178412898,
+    "scenario_id": "grid-6x6-share-1",
+    "profile_id": "specimen_unidentified",
+    "completion": "completed",
+    "hold_elapsed_s": 14.999999999999725,
+    "peak_joint_k": 516.0012051763465,
+    "peak_liquid_fraction": 1,
+    "melt_onset_s": 5.620278080712431,
+    "first_full_melt_s": 6.480810363900839,
+    "molten_time_s": 8.51918963609893,
+    "max_continuous_molten_s": 8.51918963609893,
+    "final_height_m": 0.00002472199765230627,
+    "max_diameter_final_m": 0.00008684163215676966,
+    "clearance_final_m": 0.00004315836784323033,
+    "compression": 0.17593341158979103,
+    "incomplete_contact": false,
+    "heat_head_j": 0.05185057933615157,
+    "heat_stage_j": -0.05006155932445846,
+    "stored_j": 0.0017890200116923696,
+    "energy_residual_j": -7.424616477180734e-16,
+    "evidence_refs": [
+      "MATERIAL_AND_MODEL_PARAMETERS.json",
+      "ASSUMPTIONS_REGISTER.csv"
+    ],
+    "risk_class": "candidate",
+    "time_after_full_melt_s": 8.519189636098886,
+    "group": "candidate_search",
+    "boundary_profile": "boundary",
+    "head_c": 300,
+    "stage_c": 100,
+    "force_n": 6,
+    "hold_s": 15,
+    "full_melt": true,
+    "eligible": true,
+    "fault_codes": "",
+    "reasons": ""
+  },
+  "checks": [
+    {
+      "test_id": "V-01",
+      "criterion": "Legacy model replay: Δpeak <1e-4 K and Δheight <0.001 µm at matched settings",
+      "actual": "Δpeak 1.8189894035458565e-12 K; Δh 3.3881317890172014e-15 µm",
+      "status": "Pass",
+      "evidence": "KPI_COMPARISON.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "M-01",
+      "criterion": "SI limits, numerical shape and liquid fraction bounds",
+      "actual": "All six steps; 0≤β≤1; h≥12 µm",
+      "status": "Pass",
+      "evidence": "data/PHYSICAL_CONVERGENCE.csv; evidence/node-regression.log",
+      "notes": ""
+    },
+    {
+      "test_id": "M-02",
+      "criterion": "Last two dt: Δh ≤0.01 µm and Δfull melt ≤0.005 s",
+      "actual": {
+        "height_error_um": 0.0010639324340695581,
+        "melt_error_s": 0.0007114580543392535
+      },
+      "status": "Pass",
+      "evidence": "data/PHYSICAL_CONVERGENCE.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "M-03",
+      "criterion": "Energy closure ≤1e-6 of absolute boundary heat; volume deviation ≤1e-6",
+      "actual": {
+        "energy": 1.374097109863853e-14,
+        "volume": 2.735286663835268e-9
+      },
+      "status": "Pass",
+      "evidence": "data/PHYSICAL_CONVERGENCE.csv; data/VOLUME_QUADRATURE.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "O-01",
+      "criterion": "Actual computed 2D grid has one or more candidates at prescribed boundary",
+      "actual": "screen 45/81; search 45/45",
+      "status": "Pass",
+      "evidence": "PROCESS_WINDOW_RESULTS.csv; RECIPE_COMPARISON.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "O-02",
+      "criterion": "At least one candidate under the scanned WP02 plant conditions",
+      "actual": "0/25",
+      "status": "Fail",
+      "evidence": "PROCESS_WINDOW_RESULTS.csv",
+      "notes": "Plant applicability gate. Designated boundary candidate does not meet this gate."
+    },
+    {
+      "test_id": "C-01",
+      "criterion": "Nominal HOLD final 25% |mean head error| ≤2 K",
+      "actual": -5.546078032653522,
+      "status": "Fail",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-02",
+      "criterion": "Nominal HOLD final 25% |mean force error| ≤0.5 N and lower RMSE than open loop",
+      "actual": {
+        "signed_bias_n": 0.00035297059441714976,
+        "closed_rmse_n": 0.0895304752643401,
+        "open_rmse_n": 5.2892275821271655
+      },
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-03",
+      "criterion": "Under 18 W loss, matched closed-loop temperature RMSE < open-loop",
+      "actual": {
+        "cl": 2.2890015268986077,
+        "ol": 61.20848702663912
+      },
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-04",
+      "criterion": "20, 50, 100 µm/s cause monotonic approach peak under fixed delay",
+      "actual": [
+        2.7596780172907294,
+        6.440711628150148,
+        11.880926524530578
+      ],
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-05",
+      "criterion": "120 ms increases approach peak compared with 40 ms",
+      "actual": 12.32917298100008,
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-06",
+      "criterion": "A 0.25 N sensor bias produces 0.20–0.30 N signed actual-force error",
+      "actual": 0.250393418693446,
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-07",
+      "criterion": "64% power causes at least 5 K lower temperature at 250 s",
+      "actual": 25.39173527678156,
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-08",
+      "criterion": "Alternate force PID yields a distinct transient and remains within the 20 N virtual limit",
+      "actual": {
+        "nominal_settle_s": 2.16,
+        "alternate_settle_s": 2.16
+      },
+      "status": "Fail",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-09",
+      "criterion": "Compensation reduces post-8 s HOLD RMSE; full-HOLD trade-off recorded",
+      "actual": {
+        "plateau_off": 0.002083637570834633,
+        "plateau_on": 0.0018849987678289674,
+        "all_off": 0.0699162938146904,
+        "all_on": 0.06257302597113731
+      },
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-10",
+      "criterion": "OVERTEMP_HEAD forces thermal and position output zero within one 10 ms tick",
+      "actual": {
+        "code": "OVERTEMP_HEAD",
+        "trip_s": 2,
+        "safe_sample_s": 2.0100000000000002
+      },
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-11",
+      "criterion": "OVERFORCE forces thermal and position output zero within one 10 ms tick",
+      "actual": {
+        "code": "OVERFORCE",
+        "trip_s": 3.14,
+        "safe_sample_s": 3.15
+      },
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-12",
+      "criterion": "E_STOP forces thermal and position output zero within one 10 ms tick",
+      "actual": {
+        "code": "E_STOP",
+        "trip_s": 8,
+        "safe_sample_s": 8.01
+      },
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "C-13",
+      "criterion": "No immediate restart; explicit recovery, reset then new run ID",
+      "actual": [
+        [
+          "START",
+          0,
+          "estop_recovery"
+        ],
+        [
+          "RECOVERY_AUTHORIZED",
+          9.1,
+          "estop_recovery"
+        ],
+        [
+          "RESET_CONFIRMED",
+          13,
+          "estop_recovery"
+        ],
+        [
+          "START",
+          14,
+          "estop_recovery-restart"
+        ]
+      ],
+      "status": "Pass",
+      "evidence": "data/CONTROL_RECALCULATED.csv; data/CONTROL_TRACES.csv; data/CONTROL_EVENTS.csv",
+      "notes": ""
+    },
+    {
+      "test_id": "D-01",
+      "criterion": "Symptom quantified; recovery if latched; fresh retest improves selected metric",
+      "actual": {
+        "v1": 22.991208301718473,
+        "v2": 5.621545524888745,
+        "recovered": null
+      },
+      "status": "Pass",
+      "evidence": "FAULT_RECOVERY_RESULTS.csv; data/FAULT_*",
+      "notes": ""
+    },
+    {
+      "test_id": "D-03",
+      "criterion": "Symptom quantified; recovery if latched; fresh retest improves selected metric",
+      "actual": {
+        "v1": 20.051673702619365,
+        "v2": 10.39083244942656,
+        "recovered": true
+      },
+      "status": "Pass",
+      "evidence": "FAULT_RECOVERY_RESULTS.csv; data/FAULT_*",
+      "notes": ""
+    },
+    {
+      "test_id": "D-04",
+      "criterion": "Symptom quantified; recovery if latched; fresh retest improves selected metric",
+      "actual": {
+        "v1": 0.640140313282609,
+        "v2": 0.005590546363964677,
+        "recovered": true
+      },
+      "status": "Pass",
+      "evidence": "FAULT_RECOVERY_RESULTS.csv; data/FAULT_*",
+      "notes": ""
+    }
+  ]
+}

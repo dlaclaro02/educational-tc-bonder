@@ -1,0 +1,16 @@
+{
+  "baseline": "v4.7-midterm",
+  "audited_release": "v5.0",
+  "seed": 42,
+  "specimen": {"side": 6,"share": 1,"hold_speed_um_s": 0.6},
+  "reference": {"head_c": 320,"stage_c": 100,"force_n": 10,"hold_s": 20},
+  "controlled_sweep": {"head_c": [250,262.5,275,287.5,300,312.5,325,337.5,350],"force_n": [6,7,8,9,10,11,12,13,14],"stage_c": 100,"hold_s": 20,"warmup_s": 0},
+  "candidate_search": {"head_c": [300,310,320,330,340],"force_n": [6,8,10],"hold_s": [15,18,20],"stage_c": 100,"warmup_s": 0},
+  "plant_search": {"head_c": [140,175,210,245,280],"force_n": [6,8,10,12,14],"stage_c": 95,"hold_s": 20,"warmup_s": 440},
+  "acceptance": {
+    "tail_head_abs_mean_k": 2, "tail_force_abs_mean_n": 0.5, "tail_fraction": 0.25,
+    "force_trip_n": 20,"max_output_cut_ticks": 1,"convergence_height_difference_um": 0.01,
+    "convergence_melt_crossing_s": 0.005,"energy_relative": 0.000001,"volume_relative": 0.000001,
+    "candidate": "Completed, WP03 candidate (continuous full melt ≥2 s, compression ≥15%, clearance >30 µm, no open contacts), sorted by cycle time then descending clearance then energy. Primary recipe comparison uses the same 6x6 WP03 profile."
+  }
+}
