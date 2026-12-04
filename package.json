@@ -9,6 +9,7 @@
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build-offline.mjs",
     "test": "node --test validation/tests/*.test.mjs",
-    "lab": "node scripts/serve-control-lab.mjs"
+    "lab": "node scripts/serve-control-lab.mjs",
+    "build:v5": "node scripts/build-v5.mjs"
   }
 }
