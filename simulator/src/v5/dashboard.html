@@ -1,0 +1,18 @@
+<header id="v5-bar">
+ <a href="#learn" class="v5-brand">TC Bonder <small>v5.0</small></a>
+ <nav aria-label="교육 모드">
+  <button data-v5-mode="learn">Learn</button><button data-v5-mode="control">Control Lab</button>
+  <button data-v5-mode="optimize">Process Window</button><button data-v5-mode="trouble">Troubleshooting</button>
+ </nav>
+ <div class="v5-bar-end"><output id="v5-status" aria-live="polite">IDLE</output><button id="v5-stop" class="v5-stop">E-STOP</button></div>
+</header>
+<aside id="v5-tools" aria-label="실습 상태">
+ <output id="v5-live"></output>
+ <details id="v5-events"><summary>Timeline / Alarms</summary><ol id="v5-event-list"></ol></details>
+ <div class="v5-tools-buttons"><button id="v5-ack">ACK</button><button id="v5-recover">Recover</button><button id="v5-reset">Reset</button><button id="v5-export">Export</button></div>
+</aside>
+<section id="v5-lab" hidden aria-labelledby="v5-title"><div class="v5-lab-inner">
+ <header class="v5-lab-title"><div><h1 id="v5-title"></h1><p id="v5-subtitle"></p></div><button id="v5-show-learn">3D 장비 보기</button></header>
+ <div id="v5-message" role="status" hidden></div>
+ <div id="v5-lab-content"></div>
+</div></section>
