@@ -1,0 +1,6 @@
+[
+  {"id":"reference","head":320,"stage":100,"force":10,"time":20,"onset":4.45,"full":5,"height":21.6000,"diameter":95.6703,"status":"candidate"},
+  {"id":"borderline","head":320,"stage":100,"force":10,"time":10,"onset":4.45,"full":5,"height":26.8758,"diameter":81.6182,"status":"borderline"},
+  {"id":"squeeze","head":320,"stage":100,"force":14,"time":25,"onset":4.45,"full":5,"height":19.9000,"diameter":101.2802,"status":"squeeze"},
+  {"id":"cold","head":250,"stage":50,"force":10,"time":20,"onset":null,"full":null,"height":30,"diameter":75,"status":"bonding-risk"}
+]

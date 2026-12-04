@@ -1,0 +1,51 @@
+﻿id,parameter_or_model,value_si,unit_si,source_type,source_reference,verification,use_or_limitation,next_verification,owner
+A001,specimen.die_xy_m,"[0.0008,0.0008]",m,literature_measured,Hyun 2023 §2.1 Fig.6 DOI 10.5781/JWJ.2023.41.5.9,inspected,논문 시편의 평면 크기,실습 시편과 도면 대조,WP03
+A002,geometry.specimen.bump_d_m and bump_pitch_m,"[0.000075,0.000130]",m,literature_measured,Hyun 2023 §2.1 Fig.6,inspected,Cu pillar solder bump,실습 시편 pad 맵 및 공정 확인,WP03
+A003,geometry.specimen.cu_t_m and solder_t_m,"[0.000030,0.000030]",m,literature_measured,Hyun 2023 §2.1 Fig.6,inspected,Cu와 Sn-2.5Ag 높이 각각 30 µm,사용 시편 절단면 확인,WP03
+A004,geometry.specimen.bt_m,"[0.015,0.015,0.0003]",m,literature_measured,Hyun 2023 §2.1 Fig.5,inspected,BT 기판 W D H,실습 시편 도면 대조,WP03
+A005,Hyun TC force hold peak,"[10,20,540.95]","N,s,K",literature_measured,Hyun 2023 §2.2 Fig.7,inspected,10 N은 1 kgf 근사. 피크 267.8°C는 논문 프로파일,센서 위치와 입력 경계가 동일할 때만 모델 대조,WP03
+A006,legacy reference head and stage settings,"[593.15,373.15]",K,literature_proxy,"HTML L450 및 DOC §2, Kim 2021 DOI 10.5781/JWJ.2021.39.4.3",reported,다른 공정 조건. A005 앞 두 값과 조합한 교육 프리셋,Kim 표 및 시편·페이스트·시간 대조,WP03
+A007,geometry.specimen.die_t_m and pad_t_m,"[0.000200,0.000018]",m,assumption,"HTML L292–293, DOC §9",inspected,유닛셀 칩과 Cu pad 두께,실습 시편 절단면/제조 자료,WP03
+A008,geometry.specimen.enepig_t_m Ni Pd Au,"[0.000005,0.00000010,0.00000010]",m,assumption,"HTML L294, Hyun 2023 §2.1",inspected,문헌 Ni 3–8 µm 및 Pd/Au 각 0.05–0.15 µm의 대표값,코팅 성적서/민감도,WP03
+A009,geometry.specimen.pad_d_m and displayed_bumps,"[0.000075,3]","m,count",assumption,HTML CONFIG.specimen L441–448,inspected,패드와 범프 동일 지름 가정. 3개는 렌더링 수량,실제 pad 맵과 GUI 레이블 확인,WP03
+A010,geometry.specimen.bump_contact,2000,count,assumption,HTML L1282 및 DOC §9,inspected,v4.7 회귀 전용. 기준 시편의 축당 6개 정사각 격자 규모와 불일치,배열 및 접촉 분율 확인. v5 기본 null,WP03
+A011,geometry.specimen.load_share,0.05,1,assumption,HTML L1282 및 DOC §9,inspected,범프 하중 분담 가정. 10 N에서 원본 F_bump 0.25 mN,"압착 하중 경로·힘–변위 추정, 불확실성 분리",WP03
+A012,legacy alternate Ncontact and hold speeds,"[50,3e-7,6e-7,1.2e-6]","count,m/s,m/s,m/s",assumption,HTML L1522–1527,reproduced,가상 민감도. 1.2 µm/s는 320/100/10/20에서 bridging,실제 카운트 대용으로 채택하지 않고 가상 라벨 유지,WP03
+A013,plant.z.hold_speed_max_m_s legacy,0.0000006,m/s,assumption,HTML L1282,inspected,HOLD 솔더 압축 증분 속도 제한. Z 접근속도와 독립,Z 축 속도·서보 측정과 변형 이력 비교,"WP03,WP04"
+A014,risk.solder_min_height_m and mobility exponent,"[0.000012,2]","m,1",assumption,HTML L1283–1347 및 DOC §4,inspected,12 µm 평형 표 하한과 β² 이동도. minHeight override 미연동,시편별 높이 하한과 이동도 감도 시험,WP03
+A015,plant.thermal.h_head_w_m2_k and h_stage_w_m2_k,"[4500,7500]",W/(m2 K),assumption,HTML L295,inspected,접촉 경계의 등가 계수,동일 경계 온도·과도 응답으로 식별,WP03
+A016,plant.thermal.h_joint_w_m2_k and contact_quality,"[300000,1]","W/(m2 K),1",assumption,HTML L295–298,inspected,하중 의존 미반영,force/T/pad 접촉 변화 민감도,WP03
+A017,legacy initial solid and stage boundary,stage_set_k,K,assumption,HTML L389–394,inspected,시편 6노드 초기 Stage 온도. Stage 시간불변,초기·가열 이력 측정 후 갱신,WP03
+A018,legacy head exponential tau and step,"[3,0.05]",s,assumption,HTML L290–291 및 L392,reproduced,Head 경계 ramp와 수치 출력 time step,실측 온도 이력 및 수렴시험,WP03
+A019,legacy cool tau and duration and ambient,"[1.4,5,298.15]","s,s,K",assumption,HTML L465 및 L555–562,inspected,화면용 냉각. K는 주변 가정,냉각 열동역학과 릴리스 기준 자료,"WP04,WP05"
+A020,materials.solder.solidus_k and liquidus_k and latent_j_kg,"[494.15,499.15,64000]","K,K,J/kg",literature_proxy,HTML L282 L296–298 및 DOC §3·§9,inspected,Sn-Ag 근사. 정확한 원문 표·합금 상태 미확인,재료 데이터시트 또는 DSC. SAC305 표의 값과 구분,WP03
+A021,materials.solder.eta_pa_s and gamma_n_m,"[0.002,0.431]","Pa s,N/m",literature_proxy,Wang et al. Materials 10(1) 1 Table 1 DOI 10.3390/ma10010001,inspected,SAC305 도전 패턴 인쇄 논문의 표 값. Sn-2.5Ag 대용,온도·조성 의존성 및 접촉각 정의,WP03
+A022,materials.Si {k rho cp},"[148,2330,712]","W/(m K),kg/m3,J/(kg K)",literature_proxy,HTML L280 AIST/RT 문구,reported,정확한 판본 미확인. 상온 값,물성 원표 및 적용 온도 확보,WP03
+A023,materials.Cu_pillar {k rho cp},"[399,8960,385]","W/(m K),kg/m3,J/(kg K)",literature_proxy,HTML L281 일반 열전달 자료,reported,RT 근사,증착 Cu와 bulk 차이 검토,WP03
+A024,materials.SolderThermal {k rho cp},"[60,7400,230]","W/(m K),kg/m3,J/(kg K)",literature_proxy,HTML L282 L296,inspected,Sn-2.5Ag 직접 물성 미확인,온도의존 데이터 확보,WP03
+A025,materials.Ni {k rho cp},"[90.7,8900,440]","W/(m K),kg/m3,J/(kg K)",literature_proxy,HTML L283 원소 Ni 근사,reported,무전해 Ni 합금과 다를 수 있음. 열저항에 k 사용,ENEPIG 실제 층별 재료 확인,WP03
+A026,materials.Pd {k rho cp},"[71.8,12020,240]","W/(m K),kg/m3,J/(kg K)",literature_proxy,HTML L284 원소 Pd 근사,reported,열저항에 k 사용,층별 유효 물성 확인,WP03
+A027,materials.Au {k rho cp},"[317,19300,129]","W/(m K),kg/m3,J/(kg K)",literature_proxy,HTML L285 원소 Au 근사,reported,열저항에 k 사용,층별 유효 물성 확인,WP03
+A028,materials.BT {k rho cp},"[0.7,2000,900]","W/(m K),kg/m3,J/(kg K)",literature_proxy,HTML L286 L297 유사 MGC BT,reported,유사 grade 등가 1D 물성,동일 grade·through-plane 확인,WP03
+A029,frame material and yield context,275000000,Pa,prior_report,"PPT #11 #14 #23, Scapin & Manes 2018 DOI 10.1016/j.msea.2018.08.011",reported,6061-T6 항복 PPT 참고값. FEA 온도에서 직접 확인 필요,원 재료 카드 및 온도별 E·CTE·항복,WP02
+A030,heater block Cu conductivity context,401.76,W/(m K),prior_report,"PPT #11·23, Zhang et al. 2019 DOI 10.3390/en12224238",reported,PPT가 인용한 Red Cu 실험값,실제 공급 Cu 및 작동온도 물성,WP02
+A031,insulator Al2O3 conductivity context,37.4,W/(m K),prior_report,"PPT #11·23, Liu et al. DOI 10.1016/j.ceramint.2024.11.471 및 10.1016/j.ceramint.2026.08.091",reported,고순도 세라믹 근거. 실제 FEA 적용 카드 미확인,재질 순도와 온도 지표 확인,WP02
+A032,tool and load-cell body AISI304 conductivity context,16.2,W/(m K),prior_report,"PPT #11·23, Neslušan et al. 2022 DOI 10.1016/j.wear.2022.204492",reported,PPT 인용값. 열 모델의 도구 재질 후보,공급품 및 온도 프로파일에서 카드 확인,WP02
+A033,existing steady FEA temperature ambient convection,"[673.15,298.15,10]","K,K,W/(m2 K)",prior_FEA,"PPT #13, 왼쪽/오른쪽 범례 및 지정온도",reported,400°C Dirichlet 및 주변 25°C. Bonded,"원 heat study, 접촉 경로와 경계 확인",WP02
+A034,prior static load stress displacement,"[50,90000,0.00000696]","N,Pa,m",prior_FEA,"PPT #14, Base 고정+50 N, von Mises 및 URES",reported,반올림 보고값. 구조 전체의 최대 크기,tool-plane과 substrate-plane UZ와 힘 확인,WP02
+A035,CAD assembly and enclosure references,"[[0.500,0.450,0.645],[0.511,0.480,0.645]]",m,prior_report,D2 p.1·D3 p.2. 높이 후자 약값. PPT #15 STEP 범위 표기 상충,inspected,내부와 외형 참조. 최종 기계좌표는 미확정,STEP 외장 포함/제외 및 구성별 계측,WP02
+A036,legacy k_eff and delay used for deltaF hint,"[1000000,0.010]","N/m,s",assumption,HTML L463 L642,inspected,ΔF≈k_eff·v·τ. 표시용 예시,가상 plant에 별도 값. 실제 강성 및 센서 지연 식별,"WP02,WP04"
+A037,plant.thermal RC and maximum wattages,NULL,"K/W,J/K,W",assumption,"MODEL_INTERFACE.md, 식별 전 비움",unverified,Head·Stage 실사용 값 미확정,Power step·열용량 근사·독립 로그 검증,WP04
+A038,plant.z.k_eff_n_m and thermal gap coefficients,NULL,"N/m,m/K",assumption,"MODEL_INTERFACE.md, CWR 확인 전 비움",unverified,솔버 상대 UZ·실물 근거 부족,기존 열팽창 프로브와 다중 온도/하중 FEA,WP02
+A039,plant.sensors delay filter bias sigma lsb,NULL,"s,K,N",assumption,"MODEL_INTERFACE.md, 센서 사양 미확보",unverified,모의 주입에는 시나리오 값만 기록,사양 및 센서 무하중·열전대 교정,WP04
+A040,control.period_s,0.010,s,proposed_target,PBL p.9 10 ms feedback 및 v5 설계 초안,inspected,고정 모의 tick. 하드웨어 실시간성 미확인,tick 간격·지연 및 안정성 평가,WP04
+A041,risk liquid fractions,"[0.001,0.999]",1,assumption,"HTML L404–406, L1395–1414",reproduced,HOLD onset과 full 판정은 각각 값 초과 시점,시간 해상도·교차 보간 및 정책 버전 관리,WP03
+A042,risk.min_dwell_s and compression thresholds,"[2,0.10,0.15]","s,1,1",literature_proxy,"HTML L1393, DOC §6, Cheung et al. 2012 DOI 10.1109/EMAP.2012.6507900",inspected,유사 공정 참고와 교육 임계 혼합,동일 공정의 접합/절단/연속성 데이터,WP03
+A043,risk.clearance_m and legacy squeeze and bridge diameters,"[0.000030,0.000100,0.000130]",m,assumption,HTML L1393–1394 및 L1423–1430,reproduced,동심·대칭·정렬 가정. 최종 포락 직경 비교,실제 pad pitch·유동 및 편심 반영 검토,WP03
+A044,risk shape profile and constant volume,pinned_sine,model,assumption,"HTML L1285–1305, DOC §4–5, Josell et al. NIST 개념 참조",reproduced,고정 접촉선 반경과 원통 초기 부피. 측정된 솔더 형상 미확인,실제 접촉각·SEM 및 모델 다양성 검증,WP03
+A045,solver model equations heat and capillary squeeze,enthalpy_backward_euler_and_parallel_plate,model,prior_code,"HTML L315–412 및 L1313–1352, DOC §3–5",reproduced,"1D 에너지 균형과 윤곽 최소에너지, Stefan–Reynolds 평행판 근사",잔차·스텝·비교 기준 수식 검토,WP03
+A046,safety limits and recovery gates,NULL,"K,N,m,s",assumption,"MODEL_INTERFACE.md, 장비 안전 사양 미확보",unverified,시연용 fault 주입은 모의 한계와 명시적 출처 사용,시나리오·장비별 설정 확인,WP04
+A047,alignment RSS before and after margin,"[4.9895991823e-7,7.4843987734e-7]",m,code_reproduction,PPT #12 및 이번 감사 재산술,reproduced,설계 예산. 상관·통계형식 미확정,반복 측정 분포와 장비·비전 교정,WP02
+A048,legacy ui angular radius of overlap prediction,0.004,m,assumption,HTML L462. PPT #12 RSS에는 별도 반경 0.005 m,inspected,혼용 금지. 시편/비전 위치 기준을 독립 정의,실제 fiducial 위치와 위험 모델 관계 확인,"WP03,WP05"
+A049,nominal HOLD tail tracking targets,"[2,0.5]","K,N",proposed_target,REQUIREMENTS_TRACEABILITY.md T-02,unverified,v5 모의 목표 초안. 참고 구간 마지막 25%,실험 등록 후 비교 케이스 실행,"WP04,WP06"
+A050,thermal plant one pole and linear contact,lumped_RC_and_linear_contact,model,proposed_target,"MODEL_INTERFACE.md 방정식, 열 RC 에너지 균형과 선형 탄성",unverified,FEA 경계와 실측으로 식별하기 전 모의 모델,잔차·동특성·주파수·접촉 포화 검증,"WP02,WP04"
