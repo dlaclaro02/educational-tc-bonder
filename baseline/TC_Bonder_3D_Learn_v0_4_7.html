@@ -1,0 +1,1902 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>TC Bonder 3D Learn v4.7 · Final result popup</title>
+<style>
+:root{--ink:#102e40;--muted:#688696;--cyan:#07a5ce;--cyan2:#13bedc;--navy:#102a40;--ok:#29a987;--warn:#e6a04e;--glass:rgba(247,252,255,.9);--edge:rgba(94,141,161,.27)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,Pretendard,"Noto Sans KR","Segoe UI",Arial,sans-serif;color:var(--ink);background:#d9e7ed}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #62dafa;outline-offset:2px}
+#world{position:fixed;inset:0;z-index:1}#world canvas{display:block;width:100%;height:100%;cursor:grab}#world canvas.is-hot{cursor:pointer}#world canvas.is-dragging{cursor:ew-resize}
+#atmosphere{position:fixed;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(247,253,255,.1),transparent 17%,transparent 76%,rgba(218,233,240,.12));}
+#loading{position:fixed;inset:0;background:linear-gradient(135deg,#f0f9fc,#dce9f1);z-index:50;display:grid;place-items:center;text-align:center;padding:30px;transition:opacity .35s}#loading.hide{opacity:0;pointer-events:none}#loading .spinner{height:45px;width:45px;border:3px solid #cce0e9;border-top-color:var(--cyan);border-radius:50%;margin:0 auto 20px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.hud{position:fixed;z-index:5;pointer-events:none}.hud>*{pointer-events:auto}
+#brand{top:25px;left:34px;display:flex;align-items:center;gap:13px}#brand .brand-mark{width:37px;height:37px;background:#0d6687;display:grid;place-items:center;color:white;border:1px solid #34b3cf;border-radius:10px;box-shadow:0 5px 20px #11769c2a;font-size:22px;font-weight:900}#brand .brand-name{font-size:15px;letter-spacing:.11em;font-weight:900}#brand .brand-sub{font-size:10px;letter-spacing:.19em;margin-top:4px;color:#5d7f90;font-weight:750}#brand .mode{margin-left:18px;background:#def6fa;border:1px solid #9fd7e4;border-radius:6px;padding:6px 10px;font-size:10px;letter-spacing:.12em;font-weight:800;color:#1980a0}
+#steps{right:30px;top:25px;text-align:right;min-width:205px}#steps .step-label{letter-spacing:.11em;text-transform:uppercase;font-size:10px;color:#638497;font-weight:800}#steps .step-number{margin-top:5px;font-weight:900;font-size:22px;letter-spacing:.03em;color:#0e3348}#steps .step-number small{font-size:12px;color:#7a96a3;font-weight:700}#step-dots{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}#step-dots b{height:4px;width:20px;background:#b7ced8;border-radius:3px;transition:background .2s}#step-dots b.done{background:#61bea8}#step-dots b.active{background:#03a6d2}
+#breadcrumb{left:34px;top:100px;background:rgba(255,255,255,.74);border:1px solid rgba(139,178,192,.3);border-radius:7px;padding:7px 11px;backdrop-filter:blur(12px);font-size:10px;letter-spacing:.14em;color:#668798;font-weight:750}
+#assistant{left:29px;bottom:32px;display:flex;align-items:flex-end;gap:10px;max-width:440px;pointer-events:none}#assistant img{height:104px;width:99px;object-fit:contain;filter:drop-shadow(0 8px 8px #3261782b);flex:none}#speech{width:315px;min-height:112px;padding:16px 19px;background:rgba(250,253,255,.94);backdrop-filter:blur(16px);border:1px solid #b1d9e5;border-radius:16px 16px 16px 5px;box-shadow:0 10px 35px #2b57762a;pointer-events:auto}#speech .assistant-name{font-size:10px;letter-spacing:.16em;font-weight:900;color:#1598b7;margin-bottom:8px}#speech .assistant-main{font-size:15px;font-weight:850;line-height:1.5}#speech .assistant-explain{margin-top:7px;font-size:11px;line-height:1.55;color:#5d7988}#speech .assistant-hint{font-size:11px;line-height:1.5;color:#bb6a2c;margin-top:8px;font-weight:750;display:none}#speech.hint .assistant-hint{display:block}
+#actions{right:31px;bottom:34px;display:flex;gap:7px;align-items:center;pointer-events:auto}button.glass-btn{border:1px solid #bbd3dd;background:rgba(255,255,255,.85);padding:11px 14px;border-radius:9px;box-shadow:0 4px 19px #30567520;color:#174358;font-size:11px;letter-spacing:.025em;font-weight:850;backdrop-filter:blur(15px)}button.glass-btn:hover{background:#fff;border-color:#7cb9ce}button.glass-btn.primary{background:#0c7596;color:white;border-color:#0d8db5}
+#live-strip{position:fixed;z-index:4;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:3px;padding:7px 8px;border:1px solid rgba(153,188,201,.57);border-radius:11px;background:rgba(250,253,254,.85);backdrop-filter:blur(12px);box-shadow:0 5px 22px #44677914;pointer-events:none}#live-strip .readout{padding:2px 13px;border-right:1px solid #cbdfe7;min-width:94px}#live-strip .readout:last-child{border:0}#live-strip span{display:block;color:#6d91a1;font-size:9px;font-weight:800;letter-spacing:.07em}#live-strip b{display:block;margin-top:3px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+#tooltip{position:fixed;z-index:12;pointer-events:none;background:#12384f;color:#fff;font-size:11px;padding:8px 11px;border-radius:6px;transform:translate(13px,13px);opacity:0;transition:opacity .1s;white-space:nowrap}#tooltip.show{opacity:1}
+#world-tags{position:fixed;inset:0;z-index:4;pointer-events:none}#world-tags .world-tag{position:absolute;background:rgba(242,251,255,.85);border:1px solid rgba(101,177,197,.65);color:#2d708d;border-radius:5px;padding:5px 7px;letter-spacing:.06em;font-size:9px;font-weight:850;box-shadow:0 2px 8px #24536c18;backdrop-filter:blur(8px);opacity:0;transition:opacity .25s;transform:translate(-50%,-50%);white-space:nowrap}#world-tags .world-tag.show{opacity:1}#world-tags .world-tag:before{content:"";position:absolute;top:50%;left:-6px;width:5px;border-top:1px solid #5caac2}
+#magnifier{position:fixed;z-index:8;left:50%;top:50%;width:49px;height:49px;border-radius:100px;display:none;place-items:center;background:#fff;color:#0e83a6;border:2px solid #64d0e2;font-size:23px;box-shadow:0 5px 20px #078bb54e;animation:floatup 2s ease-in-out infinite;cursor:pointer}#magnifier:after{content:"MICROSCOPE";position:absolute;left:55px;top:50%;transform:translateY(-50%);background:#e7fbff;padding:7px;border:1px solid #78d6e6;border-radius:5px;color:#1382a6;letter-spacing:.08em;font-size:9px;font-weight:900;white-space:nowrap}@keyframes floatup{50%{translate:0 -5px}}#magnifier.show{display:grid}
+.overlay-panel{position:fixed;z-index:15;background:rgba(247,252,255,.97);border:1px solid #a7ccdb;border-radius:15px;box-shadow:0 17px 55px #123d5460;backdrop-filter:blur(24px);color:var(--ink);overflow:hidden}.hidden{display:none!important}
+#hmi{right:26px;top:123px;width:402px;max-height:calc(100vh - 235px);display:flex;flex-direction:column}#hmi .panel-header{background:#12364b;color:white;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;flex:none}#hmi .panel-header b{font-size:12px;letter-spacing:.16em}#hmi .panel-header small{font-size:9px;color:#8de4f4;letter-spacing:.1em}button.icon-btn{background:transparent;border:0;color:inherit;font-size:22px;line-height:1;padding:2px 4px}#hmi .panel-sub{display:flex;gap:5px;background:#e6f1f5;border-bottom:1px solid #bed6e0;padding:7px 10px}#hmi .panel-sub button{flex:1;background:transparent;color:#628292;border:1px solid transparent;border-radius:6px;padding:9px 3px;font-size:10px;font-weight:850;letter-spacing:.08em}#hmi .panel-sub button.selected{background:#fff;color:#0a7d9e;border-color:#93c2d1;box-shadow:0 2px 7px #194c611b}#hmi .pane{padding:16px 18px 18px;overflow-y:auto;min-height:180px}#hmi .control-title{font-size:10px;color:#66899a;letter-spacing:.12em;font-weight:900;margin-bottom:12px}#hmi .control-note{font-size:11px;line-height:1.55;color:#648291;margin:9px 0 0}#hmi .value-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #d5e5eb}#hmi .value-line .name{font-size:12px;font-weight:800}#hmi .value-line .unit{font-size:10px;color:#698e9d}#hmi .value-line b{font-size:14px;color:#146d89;font-variant-numeric:tabular-nums}#hmi button.op{border:1px solid #7bb5c9;background:#fff;color:#146581;font-weight:900;border-radius:8px;padding:11px 14px;font-size:11px}#hmi button.op:disabled{opacity:.33;cursor:not-allowed}#hmi button.op.blue{background:#057fa6;color:#fff;border-color:#057fa6}#hmi button.op.green{background:#1b947c;color:white;border-color:#1b947c}#hmi button.op.danger{background:#fff5ee;color:#bc692f;border-color:#e1ad81}#hmi .command-row{display:flex;gap:8px;margin-top:12px}#hmi .command-row button{flex:1}#hmi .status-chip{border-radius:7px;border:1px solid #c2dbe4;background:#edf6f9;padding:10px;font-size:10px;letter-spacing:.04em;font-weight:800;color:#457789}#hmi .status-chip.on{border-color:#92d8bf;background:#e1f9ed;color:#16876f}#hmi .six-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}#hmi .six-buttons button{padding:12px 5px}#hmi .range-line{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#4a8294;margin:6px 0 3px}#hmi .target-range{font-weight:800;color:#208d72;background:#e5f9ef;border-radius:5px;font-size:10px;padding:7px 9px;margin-top:8px}#hmi input[type=range]{width:100%;accent-color:#079aba;cursor:pointer;margin:10px 0 4px}#hmi .bond-input{margin:15px 0 18px}#hmi .bond-input:first-child{margin-top:0}#hmi .bond-input label{display:flex;align-items:baseline;justify-content:space-between;font-weight:850;font-size:12px}#hmi .bond-input label b{color:#057fa1;font-size:19px}#hmi .soft-note{background:#edf4f7;padding:10px;border-radius:7px;margin-top:10px;font-size:10px;line-height:1.55;color:#66899a}#vision-canvas{width:100%;height:194px;background:#051f2d;border:1px solid #345b6e;border-radius:8px;display:block;margin:10px 0}
+#micro{position:fixed;z-index:14;right:26px;top:100px;width:min(370px,28vw);height:260px;background:#091b2a;border:1px solid #36728c;border-radius:12px;box-shadow:0 11px 42px #092c4560;display:none;flex-direction:column;overflow:hidden;transition:all .26s ease}#micro.visible{display:flex}#micro .micro-head{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#12354b;color:#d3eff7;padding:10px 13px;font-size:10px;letter-spacing:.12em;font-weight:900;flex:none}#micro .micro-head .micro-ctrl{display:flex;gap:5px}#micro .micro-head button{font-size:12px;color:#e0f7ff;background:#29556e;border:1px solid #4f8196;border-radius:4px;padding:4px 7px}#micro #micro-canvas{flex:1;display:block;min-height:0;width:100%;cursor:zoom-in}#micro .micro-bottom{display:flex;justify-content:space-between;background:#102d40;padding:7px 12px;font-size:10px;color:#a1cad8;flex:none}#micro .micro-note{position:absolute;left:13px;bottom:37px;font-size:9px;color:#b7cbd8;pointer-events:none}#micro-scrim{position:fixed;inset:0;background:rgba(4,22,33,.88);z-index:13;display:none}#micro-scrim.visible{display:block}#micro.full{inset:5vh 6vw 5vh 6vw;width:auto;height:auto;z-index:18;border-radius:14px}#micro.full .micro-head{font-size:14px;padding:17px 24px}#micro.full .micro-note{font-size:11px;bottom:52px;left:23px}#micro.full .micro-bottom{font-size:12px;padding:14px 25px}#micro.full #micro-canvas{cursor:default}
+#completion{position:fixed;z-index:30;inset:0;background:rgba(11,37,52,.4);display:none;place-items:center;backdrop-filter:blur(5px)}#completion.visible{display:grid}#completion .finish-box{background:#f8fcfe;border:1px solid #9dc9d8;border-radius:18px;padding:36px 39px;max-width:480px;box-shadow:0 20px 90px #04243a45;text-align:center}#completion .finish-mark{font-size:36px;color:#139e85;font-weight:900}#completion h2{font-size:26px;margin:11px 0 8px}#completion p{font-size:13px;line-height:1.8;color:#6a8999;margin:10px 0 22px}
+#footer-note{position:fixed;z-index:4;left:32px;bottom:9px;pointer-events:none;font-size:9px;color:#6c94a5;letter-spacing:.025em}
+@media(max-width:1180px){#live-strip{bottom:158px;left:auto;right:25px;transform:none}#actions{bottom:109px}#hmi{width:350px}#assistant{bottom:20px}#speech{max-width:290px}#micro{width:340px}}
+@media(max-width:680px){#brand{top:12px;left:13px;gap:7px}#brand .brand-name{font-size:11px}#brand .brand-sub{font-size:8px}#brand .mode{display:none}#steps{top:12px;right:12px;min-width:120px}#steps .step-number{font-size:15px}#steps .step-label{font-size:8px}#step-dots b{width:10px}#breadcrumb{top:68px;left:13px}#assistant{left:10px;bottom:64px;gap:4px}#assistant img{width:57px;height:65px}#speech{width:230px;min-height:0;padding:10px 12px}#speech .assistant-main{font-size:12px}#speech .assistant-explain{font-size:10px}#actions{right:10px;bottom:14px;gap:4px}button.glass-btn{padding:8px;font-size:9px}#live-strip{right:8px;bottom:225px;padding:4px}#live-strip .readout{min-width:62px;padding:3px 6px}#live-strip b{font-size:10px}#live-strip span{font-size:7px}#footer-note{display:none}#hmi{top:89px;right:10px;left:10px;width:auto;max-height:calc(100vh - 198px)}#micro{top:80px;right:9px;width:min(340px,92vw);height:225px}#micro.full{inset:9vh 2vw}}
+
+/* v0.3 evidence and literature controls: light overlays, no dashboard cards */
+.evidence{display:inline-block;padding:3px 6px;border-radius:5px;font-size:9px;font-weight:900;letter-spacing:.01em;color:#405d6f;background:#e6edf2;border:1px solid #c4d8e1;vertical-align:baseline}
+.provenance-note{font-size:10px;color:#587f8e;line-height:1.58;margin:6px 0 12px}
+.metric-mini{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:10px;padding:8px 0;border-bottom:1px solid #dce8ed}
+.metric-mini strong{color:#116d88;font-variant-numeric:tabular-nums}
+#hmi .bond-input .target-range{color:#37758b;background:#e9f3f7;font-weight:700}
+#hmi .control-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#hmi .subtle-line{border-top:1px dashed #b9d4de;margin:12px 0}
+#hmi .confirm-button{width:100%;margin:9px 0 4px}
+#hmi .input-science{font-size:10px;color:#51798a;line-height:1.6;margin-top:7px}
+#hmi .control-note strong{color:#22526b}
+#hmi .mini-toggle{display:flex;align-items:center;gap:7px;font-size:11px;color:#547b8b;cursor:pointer}
+#hmi .mini-toggle input{accent-color:#167d9d}
+#micro .micro-note{max-width:94%;line-height:1.3}
+#micro-details{display:none;position:absolute;z-index:1;left:20px;top:75px;max-width:260px;background:rgba(4,22,34,.86);color:#d5f0f7;padding:15px 16px;border:1px solid #3c7088;border-radius:9px;font-size:12px;line-height:1.7;pointer-events:none}
+#micro.full #micro-details{display:block}
+#micro-details .detail-heading{font-size:10px;color:#92c9dc;letter-spacing:.12em;font-weight:900;margin-bottom:7px}
+#micro-details .spec-line{font-weight:750}
+#micro-details .assumption{color:#eec9a5;font-size:10px;margin-top:10px;line-height:1.5}
+#micro-metrics{position:absolute;z-index:1;right:19px;top:68px;font-size:11px;color:#b8dce9;text-align:right;background:rgba(4,23,38,.76);padding:9px;border-radius:6px;line-height:1.65;pointer-events:none}
+#micro:not(.full) #micro-metrics{top:39px;right:7px;font-size:8px;padding:5px;background:rgba(4,23,38,.53)}
+#micro-metrics strong{color:#e6f6fb}
+#micro-progress{position:absolute;left:12px;right:12px;bottom:32px;height:3px;background:#31526a;pointer-events:none}
+#micro-progress-fill{height:100%;background:#65c7dd;width:0%;transition:width .1s}
+#micro.full #micro-progress{bottom:46px;left:22px;right:22px;height:5px}
+#live-strip .readout{min-width:88px}
+#micro .micro-bottom{gap:10px}
+@media(max-width:760px){#micro.full #micro-details{left:9px;top:56px;max-width:195px;padding:7px 9px;font-size:10px}#micro.full #micro-metrics{right:8px;top:55px;font-size:9px}}
+
+/* v0.4: microscope is an always-available upper-left live educational cross-section */
+#micro{left:26px;right:auto;top:139px;width:clamp(285px,24vw,405px);height:278px;box-shadow:0 13px 42px #092c4555}
+#micro.full{left:6vw;right:6vw;top:5vh;width:auto;height:auto}
+#micro:not(.full) #micro-metrics{max-width:235px;line-height:1.35;font-size:8px;right:5px;top:38px}
+#micro:not(.full) .micro-note{font-size:8px;bottom:43px}
+#micro-reopen{position:fixed;z-index:10;left:26px;top:140px;background:#123a50;color:#e2f7ff;border:1px solid #59b1ca;border-radius:8px;padding:9px 13px;box-shadow:0 4px 15px #0c304b35;font-size:11px;font-weight:850}
+#micro-reopen.hidden{display:none}
+#micro .micro-head{gap:5px}
+#micro-status{color:#a8dbe8;font-size:9px;font-weight:800;letter-spacing:0;white-space:nowrap}
+#micro-state-info{position:absolute;left:8px;top:43px;background:rgba(5,25,39,.78);color:#bce9f3;font-size:9px;border-radius:5px;padding:5px 7px;pointer-events:none;max-width:51%;line-height:1.4}
+#micro.full #micro-state-info{left:28px;top:auto;bottom:110px;font-size:12px;max-width:380px;padding:9px 12px}
+#thermal-chart{width:100%;height:116px;display:block;background:#f5fbfc;border:1px solid #cfe3ec;border-radius:7px;margin:10px 0}
+#hmi .thermal-values{border:1px solid #d6e9ee;background:#eef8fa;border-radius:8px;padding:6px 10px;margin-top:8px}
+#hmi .thermal-values .metric-mini{padding:7px 0}
+#hmi .thermal-values .metric-mini:last-child{border:0}
+#hmi .thermal-caution{font-size:10px;line-height:1.55;color:#6b7583;margin:9px 0 0}
+@media(max-width:680px){#micro{top:97px;left:10px;right:auto;width:min(300px,88vw);height:215px}#micro-reopen{top:96px;left:10px}#micro.full{left:2vw;right:2vw;top:9vh;width:auto;height:auto}#micro-status{font-size:8px}#micro:not(.full) #micro-metrics{display:none}}
+
+/* v4.1 requested change: reposition existing microscope into highlighted lower-left zone.
+   Fullscreen remains controlled by #micro.full and is NOT affected. */
+#micro:not(.full){
+  left:clamp(12px,2vw,26px);right:auto;
+  top:52vh;
+  width:min(345px,25vw,46vh);
+  height:min(195px,22vh);
+  min-height:116px;
+}
+#micro-reopen{left:clamp(12px,2vw,26px);top:52vh;}
+#micro:not(.full) .micro-head{padding:7px 10px;min-height:31px;}
+#micro:not(.full) .micro-note{font-size:7px;bottom:34px;left:8px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;}
+#micro:not(.full) .micro-bottom{padding:5px 8px;font-size:8px;}
+#micro:not(.full) #micro-metrics{font-size:7px;right:4px;top:34px;}
+#micro:not(.full) #micro-state-info{font-size:8px;left:5px;top:37px;}
+@media(max-width:680px){
+  #micro:not(.full){left:10px;top:min(49vh,calc(100vh - 240px));width:min(265px,58vw);height:min(168px,26vh);min-height:118px;}
+  #micro-reopen{left:10px;top:min(49vh,calc(100vh - 240px));}
+}
+
+/* v4.3 · uncluttered Microscope View, without modifying the HMI/readouts elsewhere.
+   Retain the header title/melting status and expand/close controls. */
+#micro #micro-state-info,
+#micro #micro-details,
+#micro #micro-metrics,
+#micro .micro-note,
+#micro #micro-progress,
+#micro .micro-bottom { display:none !important; }
+#micro #micro-canvas { flex:1 1 auto; height:calc(100% - 31px); min-height:0; }
+#micro:not(.full) .micro-head { min-height:31px; }
+#micro.full #micro-canvas { height:calc(100% - 52px); }
+/* v4.5: physics-model metrics live only in the HMI; microscope interior remains clean. */
+#physical-results{border:1px solid #d6e8ef;background:#f2fafb;border-radius:10px;padding:11px 10px;margin:11px 0;color:#244e63}
+#physical-results .control-title{margin:0 0 8px;font-size:11px}
+.physical-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.physical-stat{padding:8px;border:1px solid #dceaf0;background:white;border-radius:7px;min-width:0}
+.physical-stat small{display:block;font-size:9px;color:#6b8a99;font-weight:800;line-height:1.4;letter-spacing:.025em}
+.physical-stat b{display:block;margin-top:3px;color:#0d506f;font-size:15px}
+.physical-compare{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:700;cursor:pointer;margin:12px 1px 4px}
+.physical-compare input{accent-color:#0a8cb6}
+.physical-compare-result{font-weight:800;font-size:11px;color:#14819a;margin:4px 0}
+.physical-sensitivity{border-top:1px solid #d2e1e7;margin:9px 0 4px;padding-top:8px;font-size:10px;line-height:1.7;font-weight:600;color:#376879}
+.physical-note,.physical-method{font-size:10px;line-height:1.55;color:#607e8c}
+.physical-method{border-top:1px solid #d2e1e7;margin-top:10px;padding-top:8px}
+.physical-method summary{cursor:pointer;font-size:11px;color:#235e74;font-weight:700}
+.physical-method p{margin:7px 0}
+.physical-method a{color:#087caa}
+
+
+/* v4.7: Result is disclosed only AFTER HOLD. No pre-HOLD JOINT RISK ASSESSMENT panel. */
+#defect-modal{position:fixed;inset:0;z-index:39;display:grid;place-items:center;padding:16px;background:rgba(5,23,36,.68);backdrop-filter:blur(5px)}
+#defect-modal.hidden{display:none!important}
+#defect-dialog{box-sizing:border-box;width:min(700px,94vw);max-height:calc(100dvh - 32px);overflow:hidden;display:flex;flex-direction:column;background:#f4fafc;border-radius:16px;border:1px solid #b3cfda;box-shadow:0 22px 70px #0517259c;color:#13374a}
+#defect-dialog .defect-dialog-head{padding:12px 17px;background:#173a51;color:#fff;display:flex;align-items:center;gap:11px;flex:none}
+#defect-dialog[data-level="ok"] .defect-dialog-head{border-top:4px solid #42b995}
+#defect-dialog[data-level="warning"] .defect-dialog-head{border-top:4px solid #e8a647}
+#defect-dialog[data-level="danger"] .defect-dialog-head{border-top:4px solid #d97940}
+#defect-dialog[data-level="critical"] .defect-dialog-head{border-top:4px solid #dd4144}
+#defect-alert-icon{font-size:22px;line-height:1;flex:none}
+#defect-dialog .defect-dialog-title{flex:1;min-width:0;font-size:15px;font-weight:900;line-height:1.25}
+#defect-dialog .defect-dialog-subtitle{font-size:10px;color:#b9dbe8;margin-top:3px;font-weight:500}
+#defect-dialog .defect-x{border:0;background:rgba(255,255,255,.13);color:#fff;font-size:23px;border-radius:7px;width:32px;height:32px;flex:none;cursor:pointer}
+#defect-dialog-body{box-sizing:border-box;padding:13px 18px 8px;display:flex;flex-direction:column;gap:9px;min-height:0;flex:0 1 auto;overflow-y:auto}
+#defect-dialog-body .result-recipe{padding:9px 12px;background:#e4f1f5;border-radius:8px;font-size:12px;line-height:1.45}
+#defect-dialog-body .result-eyebrow{display:block;font-size:10px;letter-spacing:.06em;font-weight:900;color:#577889;margin-bottom:3px}
+#defect-dialog-body .result-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#defect-dialog-body .result-stat{padding:8px 11px;background:#fff;border:1px solid #deebee;border-radius:7px;font-size:10px;line-height:1.3;color:#60798a;min-width:0}
+#defect-dialog-body .result-stat b{display:block;font-size:17px;color:#154e66;margin-top:3px;line-height:1.2;font-variant-numeric:tabular-nums}
+#defect-dialog-body .result-explanation{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#defect-dialog-body .result-explanation>div{border:1px solid #dbe7ed;background:#fff;border-radius:8px;padding:9px 11px;min-width:0}
+#defect-dialog-body .result-explanation p{font-size:11px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+#defect-dialog-body .result-disclaimer{margin:0;color:#796d56;font-size:10px;line-height:1.4}
+#defect-dialog-body .result-validation{font-size:10px;color:#97612a;background:#fff5de;padding:6px 8px;border-radius:6px}
+#defect-dialog-foot{display:flex;justify-content:flex-end;padding:3px 18px 13px;flex:none}
+#defect-dialog-foot button{padding:10px 20px;border:0;border-radius:8px;background:#0b7291;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
+#result-review[hidden]{display:none!important}
+#result-review{margin-top:9px;font-size:11px}
+/* On small/short screens, preserve all content instead of clipping it. */
+@media(max-width:520px){#defect-dialog{width:96vw}#defect-dialog .defect-dialog-head{padding:10px 12px}#defect-dialog .defect-dialog-title{font-size:12px}#defect-dialog-body{padding:10px 12px 6px;gap:7px}#defect-dialog-body .result-explanation{grid-template-columns:1fr;gap:6px}#defect-dialog-body .result-stat b{font-size:15px}#defect-dialog-foot{padding:3px 12px 10px}}
+@media(max-height:510px){#defect-dialog-body{overflow-y:auto}#defect-dialog{max-height:calc(100dvh - 16px)}#defect-modal{padding:8px}}
+</style>
+</head>
+<body>
+<div id="world" aria-label="WebGL 기반 3D TC Bonder 장비 공간"></div>
+<div id="atmosphere"></div>
+<div id="loading"><div><div class="spinner"></div><strong>TC BONDER · WORKSTATION</strong><p id="load-text" style="font-size:12px;color:#638395;margin-top:12px">3D 장비실을 준비하고 있습니다.</p></div></div>
+<header id="brand" class="hud"><div class="brand-mark">T</div><div><div class="brand-name">TC BONDER <span style="color:#159dc1">/</span> EDU LAB</div><div class="brand-sub">LITERATURE-GROUNDED WORKSTATION · v4.7</div></div><span class="mode">LEARN MODE</span></header>
+<div id="breadcrumb" class="hud">CLEANROOM 01 &nbsp;/&nbsp; STATION TCB-01 &nbsp;/&nbsp; EQUIPMENT ONLINE</div>
+<div id="steps" class="hud"><div class="step-label">TRAINING SEQUENCE <span id="step-count">01 / 08</span></div><div class="step-number"><span id="step-title">PICK-UP</span> <small>● LEARN</small></div><div id="step-dots"></div></div>
+<div id="world-tags"><span id="tag-chamber" class="world-tag">BONDING CHAMBER</span><span id="tag-hmi" class="world-tag">TOUCH HMI</span><span id="tag-vision" class="world-tag">VISION CAMERA</span></div>
+<button id="magnifier" title="접합부 현미경 열기" aria-label="접합부 현미경 열기">⌕</button>
+<div id="tooltip"></div>
+<div id="assistant" class="hud"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuyYpOumrOyngOuEkCDqtZDsnKHsmqkg66Gc67SHIOuPhOyasOuvuCDrqqjrpqwiPgogPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJmIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VjZmNmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JiZWJmNCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJlYXIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjOTNkNWU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjZhYWM5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiA8ZWxsaXBzZSBjeD0iOTAiIGN5PSIxNzgiIHJ4PSI1NyIgcnk9IjkiIGZpbGw9IiMwZDNlNWEiIG9wYWNpdHk9Ii4xNCIvPgogPGcgc3Ryb2tlPSIjMzY3MDhlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogPHBhdGggZD0iTTUzIDQ1IDQwIDhxLTItOCA3LTZsMjcgMzNNMTI2IDQ2bDEzLTM4cTItOC03LTZsLTI3IDMzIiBmaWxsPSJ1cmwoI2VhcikiLz4KIDxyZWN0IHg9IjQ3IiB5PSIxMzAiIHdpZHRoPSI4NiIgaGVpZ2h0PSI0NSIgcng9IjIxIiBmaWxsPSIjODRjY2RlIi8+CiA8cGF0aCBkPSJNNDUgMTQycS0yNC05LTI0IDEyIDEgMTcgMjYgOW04OC0yMXEyNC05IDI0IDEyLTEgMTctMjYgOSIgZmlsbD0iI2FjZGNlOSIvPgogPHJlY3QgeD0iMjEiIHk9IjQwIiB3aWR0aD0iMTM4IiBoZWlnaHQ9IjExNSIgcng9IjUyIiBmaWxsPSJ1cmwoI2YpIi8+CiA8cmVjdCB4PSIzNSIgeT0iNjUiIHdpZHRoPSIxMTAiIGhlaWdodD0iNjciIHJ4PSIyOCIgZmlsbD0iIzE2M2U1OSIgc3Ryb2tlPSIjNDA4OWE0IiBzdHJva2Utd2lkdGg9IjMiLz4KIDxlbGxpcHNlIGN4PSI2NSIgY3k9Ijk5IiByeD0iOSIgcnk9IjEzIiBmaWxsPSIjYmFmYWZmIiBzdHJva2U9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMTE1IiBjeT0iOTkiIHJ4PSI5IiByeT0iMTMiIGZpbGw9IiNiYWZhZmYiIHN0cm9rZT0ibm9uZSIvPgogPHBhdGggZD0iTTgwIDExM3ExMCAxMSAyMCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNiYWZhZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiA8Y2lyY2xlIGN4PSI0MyIgY3k9IjEyNSIgcj0iOCIgZmlsbD0iI2ZmYjVhNyIgb3BhY2l0eT0iLjg0IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzgiIGN5PSIxMjUiIHI9IjgiIGZpbGw9IiNmZmI1YTciIG9wYWNpdHk9Ii44NCIgc3Ryb2tlPSJub25lIi8+CiA8Y2lyY2xlIGN4PSI5MCIgY3k9IjM0IiByPSI5IiBmaWxsPSIjNjVkN2M5Ii8+PHBhdGggZD0iTTkwIDMzdi05IiBmaWxsPSJub25lIi8+CiA8cGF0aCBkPSJNNzAgMTY2aDQwIiBzdHJva2U9IiNlOGZhZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiA8L2c+Cjwvc3ZnPgo=" alt="오리지널 튜토리얼 도우미 모리"><div id="speech"><div class="assistant-name">MORI · PAPER-BASED TRAINING ASSISTANT</div><div id="assistant-main" class="assistant-main">먼저 Die를 잡아볼까?</div><div id="assistant-explain" class="assistant-explain">오른쪽 HMI를 클릭해서 VACUUM ON을 눌러줘.</div><div id="assistant-hint" class="assistant-hint"></div></div></div>
+<div id="live-strip"><div class="readout"><span>HEAD / STAGE SET</span><b id="live-boundary">320 / 100°C</b></div><div class="readout"><span>JOINT TEMP · MODEL</span><b id="live-temp">100.0°C</b></div><div class="readout"><span>FORCE</span><b id="live-force">0.0 N</b></div><div class="readout"><span>GAP / Z</span><b id="live-z">1.80 mm</b></div><div class="readout"><span>VACUUM</span><b id="live-vac">OFF</b></div></div>
+<div id="actions" class="hud"><button class="glass-btn" id="btn-chamber">◎ CHAMBER</button><button class="glass-btn primary" id="btn-hmi">▣ OPEN HMI</button><button class="glass-btn" id="btn-reset">↻ RESET</button></div>
+<div id="footer-note">GENERIC TC BONDER · EDUCATIONAL SCHEMATIC · REFERENCE: HYUN ET AL. (2023) · NOT YIELD / PROCESS WINDOW</div>
+<section id="hmi" class="overlay-panel hidden" aria-label="산업용 HMI 터치패널"><header class="panel-header"><div><b>TCB-01 &nbsp; | &nbsp; OPERATOR HMI</b><br><small>TOUCH CONTROL · EDUCATIONAL</small></div><button class="icon-btn" id="hmi-close" aria-label="HMI 닫기">×</button></header><nav class="panel-sub" aria-label="HMI 조작 탭"><button data-tab="vacuum" class="selected">01 PICK-UP</button><button data-tab="vision">02 VISION</button><button data-tab="motion">03 Z / STAGE</button><button data-tab="bond">04 BOND</button></nav><div class="pane" id="pane-vacuum"><div class="control-title">VACUUM PICK-UP CONTROL</div><div class="status-chip" id="vac-state">● VACUUM OFF · DIE NOT HELD</div><div class="value-line"><span class="name">Vacuum chuck</span><b id="vac-percent">OFF</b></div><div class="command-row"><button class="op blue" id="vac-on">VACUUM ON</button><button class="op" id="vac-off">VACUUM OFF</button></div><p class="control-note">진공 척이 Die를 잡아 Bonding Head에 고정해. 실제 장비에서는 진공 흡착 확인이 필요해.</p></div>
+<div class="pane hidden" id="pane-vision">
+ <div class="control-title">VISION ALIGNMENT CONSOLE <span class="evidence">C · 기하 모델</span></div>
+ <div class="command-row"><button class="op blue" id="vision-on">◉ VISION CAMERA ON</button></div>
+ <canvas id="vision-canvas" width="340" height="194" aria-label="X Y θ와 4 mm 반경 회전 오차 시각화"></canvas>
+ <div class="status-chip" id="align-state">VISION STANDBY</div>
+ <div class="value-line"><span class="unit">ΔX</span><b id="dx">+2.0 μm</b><span class="unit">ΔY</span><b id="dy">−1.5 μm</b><span class="unit">θ</span><b id="dt">+0.010°</b></div>
+ <div class="six-buttons"><button class="op" data-jog="x-">X −</button><button class="op" data-jog="x+">X +</button><button class="op" data-jog="y-">Y −</button><button class="op" data-jog="y+">Y +</button><button class="op" data-jog="t-">θ −</button><button class="op" data-jog="t+">θ +</button></div>
+ <div class="metric-mini"><span>중심거리 d = √(ΔX² + ΔY²)</span><strong id="center-dist">0.00 μm</strong></div>
+ <div class="metric-mini"><span>원형 겹침면적 (C)</span><strong id="overlap">100.0%</strong></div>
+ <div class="metric-mini"><span>회전 가장자리 변위 (C/D)</span><strong id="theta-offset">0.00 μm</strong></div>
+ <p class="input-science">ΔX/Y ±5 μm · θ ±0.02° <span class="evidence">D · 교육용 입력범위</span><br>정렬 목표: 0 / 0 / 0 (이상적 중심 일치, 실제 공차 아님). 원형 패드 직경 = bump 직경 75 μm는 <strong>가정</strong>. θ 계산 반경 4 mm도 <strong>가정</strong>.</p>
+ <div class="status-chip">Geometric overlap only — not bonding yield</div>
+ </div>
+<div class="pane hidden" id="pane-motion">
+ <div class="control-title">Z-AXIS · SOFT LANDING <span class="evidence">D · 설계 가정</span></div>
+ <div class="value-line"><span class="name">Head ↔ substrate gap</span><b id="gap-readout">1.80 mm</b></div>
+ <div class="status-chip" id="contact-state">● NOT IN CONTACT</div>
+ <div class="bond-input"><label>vZ · 접촉 직전 접근속도 <b id="vz-set-label">0.05 mm/s</b></label><input id="vz-slider" type="range" min="0.01" max="0.10" step="0.01" value="0.05"><div class="target-range" id="vz-range">Educational input range 0.01–0.10 mm/s · 기본 0.05 mm/s (D)</div></div>
+ <div class="metric-mini"><span>접촉 직전 0.2 mm 예상 접근시간 (C/D)</span><strong id="approach-est">4.0 s</strong></div>
+ <div class="metric-mini"><span>제어 지연 추가하중 ΔF (C/D)</span><strong id="overshoot-est">0.50 N</strong></div>
+ <div class="command-row"><button class="op" id="z-up">▲ Z UP</button><button class="op blue" id="z-down">▼ Z DOWN</button></div>
+ <p class="input-science">0.2 mm는 문서의 접근시간 계산 <strong>예제 거리</strong>이며 실제 최초 접촉 위치가 아니야. 접근속도를 바꾸면 접촉 직전 Head가 그 속도로 내려와.<br>ΔF≈k_eff × vZ × τ · k_eff=1 N/μm, τ=10 ms <span class="evidence">D · 가정값</span></p>
+ <div class="soft-note">접촉 센서/접근시간/가상 힘 변화는 학습용 단순 모델이고 실제 장비의 응답·파손률을 예측하지 않아.</div>
+ </div>
+<div class="pane hidden" id="pane-bond">
+ <div class="control-title">HEATER CONTROL · MATERIAL THERMAL MODEL <span class="evidence">재료물성 + 가정</span></div>
+ <p class="provenance-note">Hyun et al. (2023)의 Cu Pillar/Sn-2.5Ag/ENEPIG–BT 구조로 솔더 온도를 계산합니다. Head 320°C / Stage 100°C는 Kim et al. (2021)의 <b>유사 시편 히터 설정 사례</b>이고, 10N/20s는 Hyun 조건입니다. 이 조합은 하나의 논문에서 공동 검증된 최적 레시피가 아닙니다.</p>
+ <div class="bond-input"><label>HEAD TEMPERATURE <b id="head-set-label">320°C</b></label><input id="head-slider" type="range" min="250" max="350" step="5" value="320"><div class="target-range">Educational input 250–350°C (D) · Kim(2021) head setting 320°C</div></div>
+ <div class="bond-input"><label>STAGE TEMPERATURE <b id="stage-set-label">100°C</b></label><input id="stage-slider" type="range" min="50" max="150" step="5" value="100"><div class="target-range">Educational input 50–150°C (D) · Kim(2021) stage 80 / 100°C</div></div>
+ <div class="thermal-values">
+   <div class="metric-mini"><span>Joint Temperature · 현재 솔더 노드</span><strong id="joint-temp-prediction">—</strong></div>
+   <div class="metric-mini"><span>Peak Joint Temperature · 모델 계산</span><strong id="peak-joint-prediction">—</strong></div>
+   <div class="metric-mini"><span>Estimated Solder Melting Start</span><strong id="melt-onset">—</strong></div>
+   <div class="metric-mini"><span>Estimated Full Melting</span><strong id="melt-full">—</strong></div>
+   <div class="metric-mini"><span>Solder liquid fraction</span><strong id="liquid-readout">0%</strong></div>
+ </div>
+ <canvas id="thermal-chart" width="340" height="116" aria-label="헤드 스테이지 솔더 접합부 온도 경향 그래프"></canvas>
+ <section id="physical-results" aria-label="물리 기반 솔더 형상 계산 결과">
+  <div class="control-title">SOLDER DEFORMATION · PHYSICS-INSPIRED <span class="evidence">근사 모델 / 비검증</span></div>
+  <div class="physical-result-grid">
+   <div class="physical-stat"><small>INITIAL HEIGHT</small><b>30.0 µm</b></div>
+   <div class="physical-stat"><small>FINAL HEIGHT · PREDICTED</small><b id="physical-final-h">—</b></div>
+   <div class="physical-stat"><small>HEIGHT REDUCTION</small><b id="physical-final-d">—</b></div>
+   <div class="physical-stat"><small>FINAL WIDTH · EQUIVALENT</small><b id="physical-final-w">—</b></div>
+   <div class="physical-stat"><small>CURRENT HEIGHT</small><b id="physical-current-h">—</b></div>
+   <div class="physical-stat"><small>EQUILIBRIUM / HOLD</small><b id="physical-eq">—</b></div>
+   <div class="physical-stat"><small>ACTIVE LIQUID-FLOW TIME</small><b id="physical-flow-time">—</b></div>
+   <div class="physical-stat"><small>MODEL STATUS</small><b style="font-size:11px">ASSUMED · UNCALIBRATED</b></div>
+  </div>
+  <label class="physical-compare"><input id="compare-reference" type="checkbox"> 기준 레시피의 최종 솔더 윤곽선 겹쳐 보기 (동일 축척)</label>
+  <div class="physical-compare-result" id="physical-reference-diff">기준과 압축률 차이: —</div>
+  <div class="physical-sensitivity" id="physical-sensitivity">변수별 압축률 영향 계산 중...</div>
+  <p id="physical-assumption-note" class="physical-note">가정: 하중 지지 범프 2,000개, 분담률 5%, HOLD 제어속도 상한 0.6 µm/s. 문헌 근거 물리식과 미검증 장비 가정을 결합한 교육용 결과이며 실측 압축률이 아닙니다.</p>
+  <details class="physical-method"><summary>MODEL INFORMATION · 모델 가정 / 불확실성 / 출처</summary>
+   <p>표면에너지(측면 자유표면) + 외부 하중으로 평형 높이를 구하고, 점성 squeeze-flow 속도와 별도로 가정한 HOLD Z 제어속도 중 작은 값으로 변형을 제한합니다. 패드 접촉선은 고정된다고 가정하며 정확한 접촉각·자유계면 CFD·실험 기반 Z 응답은 포함하지 않습니다.</p>
+   <p>기본 가정: N=2,000, 하중 분담률 η=0.05, 제어속도 상한 0.6 µm/s, 최소 솔더 높이 12 µm, 유사 Sn계 합금 점도 0.002 Pa·s, 표면장력 0.431 N/m. 부분 용융 이동도 β²는 가정입니다.</p>
+   <p id="physical-uncertainty">가정 민감도 계산 중...</p>
+   <p>교육용 위험 경계(실측 불량 기준 아님): 완전 용융 여부, 완전 용융 후 유지 2초, 높이 감소율 10% 미만 / 10~15% 경계, 솔더 최대 직경 100 µm Squeeze-out 경고, 130 µm 대칭 기하학적 범프 접촉. 온도 불균일, 젖음, 산화막 및 실제 하중 분포의 영향을 모두 검증한 모델이 아닙니다.</p>
+   <p>물리 이론: <a href="https://www.nist.gov/publications/misaligned-flip-chip-solder-joints-prediction-and-experimental-determination-lateral" target="_blank" rel="noopener noreferrer">Josell et al., NIST (2002)</a> (표면에너지 기반 힘–변위). 유사 합금 물성은 <a href="https://www.mdpi.com/1996-1944/10/1/1" target="_blank" rel="noopener noreferrer">Materials (2017)</a> 참고용이며 정확한 Sn-2.5Ag 직접 측정값이 아닙니다.</p>
+  </details>
+  <p class="physical-note">비용융이면 액체 유동 압축률은 0%입니다. 교육용 불량 판정은 HOLD 종료 뒤 결과창에서만 공개됩니다.</p>
+ </section>
+ 
+
+
+ <p class="thermal-caution">모든 용융시간은 <b>물성 근사 + 접촉 열저항·헤드 상승시간 가정</b>을 포함한 모델 예측입니다. 실측 온도나 접합 성공 판정이 아닙니다.</p>
+ <div class="bond-input"><label>TOTAL FORCE F <b id="force-set-label">10 N</b></label><input id="force-slider" type="range" min="6" max="14" step="0.1" value="10"><div class="target-range" id="force-range">Educational input range 6–14 N (D) · Literature reference ≈10 N (A)</div></div>
+ <div class="bond-input"><label>BONDING TIME t <b id="time-set-label">20 s</b></label><input id="time-slider" type="range" min="10" max="30" step="1" value="20"><div class="target-range" id="time-range">Educational input range 10–30 s (D) · Literature reference 20 s (A)</div></div>
+ <div class="command-row"><button class="op" id="load-reference">↻ 교육용 프리셋 불러오기</button><button class="op blue" id="apply-recipe">✓ 설정 조건 적용</button></div>
+ <div class="status-chip" id="recipe-state">● 조건을 적용하고 공정 변화를 관찰해줘</div>
+ <p class="input-science" id="recipe-feedback">용융 시간은 모델 추정이며, 이 입력 구간은 실험으로 검증된 공정창이 아닙니다.</p>
+ <div class="subtle-line"></div>
+ <div class="control-title">HOLD · STABILIZE <span class="evidence">D · 모식 동작</span></div>
+ <label class="mini-toggle"><input id="demo-fast" type="checkbox"> Fast Demo 4× (시연 가속, 실제 공정시간과 다름)</label>
+ <div class="command-row"><button class="op green" id="hold-start">▶ START HOLD</button><button class="op" id="cool-start">❄ START COOL</button></div>
+ <div class="value-line"><span class="name">Simulated bonding time</span><b id="hold-time">0.0 / 20 s</b></div>
+ <button type="button" class="op blue" id="result-review" hidden>▣ HOLD 최종 결과 다시 보기</button>
+ <p class="control-note">정성적 경향: <strong>높은 T</strong>는 확산·열변형 가능성, <strong>높은 F</strong>는 솔더 변형·브리징 가능성, <strong>긴 t</strong>는 열 노출 증가 가능성. 용융 이후의 젖음/IMC/보이드는 별도의 교육용 시각화이며 실제 두께·Void율·수율을 예측하지 않아. <span class="evidence">B · 물리적 경향</span></p>
+ </div></section>
+<button id="micro-reopen" class="hidden" aria-label="현미경 다시 열기">⌕ MICROSCOPE 열기</button><div id="micro-scrim"></div><div id="micro" role="region" aria-label="접합부 확대 현미경"><div class="micro-head"><span>⌕ &nbsp; MICROSCOPE VIEW <span id="micro-status">SOLID</span></span><div class="micro-ctrl"><button id="micro-expand" aria-label="현미경 전체화면">⤢</button><button id="micro-close" aria-label="현미경 닫기">×</button></div></div><canvas id="micro-canvas" title="클릭하면 전체 현미경 화면으로 확대"></canvas><div id="micro-state-info">현재 공정: PICK-UP · 고체 솔더<br>이미지는 교육용 모식도</div><div id="micro-details"><div class="detail-heading">SPECIMEN CROSS-SECTION · A / D</div><div class="spec-line">Si Die</div><div>↓ Cu Pillar — 30 μm</div><div>↓ Sn-2.5Ag solder cap — 30 μm</div><div>↓ ENEPIG Pad (Ni/Pd/Au)</div><div class="spec-line">BT Substrate</div><div class="assumption">Bump Ø75 μm · pitch 130 μm: 문헌 사양 (A).<br>표시된 3개 bump 수, pad 직경(75 μm 가정), 층 두께/칩 두께는 실측 형상 아님 (D).</div></div><div id="micro-metrics"></div><span class="micro-note">Educational cross-section · assumed heat transfer / shape · NOT SEM or validated FEA</span><div id="micro-progress"><div id="micro-progress-fill"></div></div><div class="micro-bottom"><span id="micro-phase">CONTACT VIEW</span><span id="micro-values">25°C &nbsp; / &nbsp; 0 N</span></div></div>
+
+<div id="defect-modal" class="hidden" aria-hidden="true">
+ <div id="defect-dialog" data-level="warning" role="dialog" aria-modal="true" aria-labelledby="defect-alert-title">
+  <div class="defect-dialog-head"><span id="defect-alert-icon" aria-hidden="true">⚠</span><div class="defect-dialog-title"><span id="defect-alert-title">PROCESS RISK</span><div class="defect-dialog-subtitle" id="defect-alert-subtitle">교육용 최종 결과 · 실제 검증 아님</div></div><button type="button" class="defect-x" id="defect-alert-x" aria-label="위험 안내 닫기">×</button></div>
+  <div id="defect-dialog-body"></div>
+  <div id="defect-dialog-foot"><button type="button" id="defect-alert-close">확인 · 공정 계속</button></div>
+ </div>
+</div>
+<div id="completion"><div class="finish-box"><div class="finish-mark">✓</div><h2>Bonding cycle complete!</h2><p>Die Pick-up → Alignment → Approach → Contact → Heat & Force → Hold → Stabilize → Release를 직접 조작했어.<br>10N / 20초는 Hyun et al. (2023)의 조건이고 Head 320°C / Stage 100°C는 Kim et al. (2021)의 유사 시편 조건이야. 조합된 레시피는 검증되지 않았어. 불량 위험 표시는 수학 모델과 교육용 경계에 따른 경고이며, 실험적 접합 불량·수율을 검증하지 않아.</p><div id="completion-risk" style="font-size:12px;font-weight:850;color:#946027;margin:10px 0">접합 상태: 계산 중</div><button id="finish-risk" class="glass-btn">▣ 접합 상태 자세히</button> <button id="finish-restart" class="glass-btn primary">↻ RESTART LEARN MODE</button></div></div>
+<script>
+/*
+ * TC Bonder — material-based 1-D equivalent thermal network v2
+ * Hyun et al. (2023) geometry, surrogate properties where exact data unavailable.
+ * SI units internally. No external dependencies. Copyright-free original implementation.
+ * Does NOT predict solder joint yield, wetting, IMC, voids, or experimentally validated T_joint.
+ */
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.TCBMaterialThermal = api;
+})(typeof self !== 'undefined' ? self : this, function() {
+  'use strict';
+  const mu = x => x * 1e-6;
+  const MATERIALS = Object.freeze({
+    Si: {k:148, rho:2330, cp:712, source:'AIST; process heat transfer reference, RT'},
+    Cu: {k:399, rho:8960, cp:385, source:'Engineering heat-transfer reference, RT'},
+    Sn25Ag: {k:60, rho:7400, cp:230, latent:64000, solidus:221, liquidus:226, source:'Sn-Ag near-alloy surrogate; NOT measured Sn-2.5Ag'},
+    Ni: {k:90.7, rho:8900, cp:440, source:'Elemental nickel, approximate RT'},
+    Pd: {k:71.8, rho:12020, cp:240, source:'Elemental palladium, approximate RT'},
+    Au: {k:317, rho:19300, cp:129, source:'Elemental gold, approximate RT'},
+    BT: {k:0.7, rho:2000, cp:900, source:'Mitsubishi Gas Chemical BT laminate (similar grade, not exact Hyun substrate)'}
+  });
+  const DEFAULTS = Object.freeze({
+    headC:320, stageC:100, ambientC:25, durationS:20, outputStepS:0.05,
+    headRiseS:3.0, // optional exponential temperature boundary ramp time, ASSUMED
+    chipThicknessUm:200, // NOT given in Hyun 2023
+    padThicknessUm:18, // NOT given in Hyun 2023
+    bumpDiameterUm:75, bumpPitchUm:130, cuThicknessUm:30, solderThicknessUm:30,
+    btThicknessUm:300, niThicknessUm:5.0, pdThicknessUm:0.10, auThicknessUm:0.10,
+    hHead:4500, hStage:7500, hJoint:300000, // unmeasured W/(m2 K)
+    solderK:60, solderCp:230, solderRho:7400, solderLatent:64000,
+    solidusC:221, liquidusC:226, btK:0.7, btCp:900, btRho:2000,
+    contactQuality:1,
+    // For this model the head touches the chip and the stage holds the substrate for the entire timeline.
+    // 1-D unit-cell assumption: chip and BT area = pitch^2; bump/pad area = pi*(diameter/2)^2.
+  });
+  function clamp(x,a,b) { return Math.max(a,Math.min(b,x)); }
+  function validate(cfg) {
+    const checks = ['headC','stageC','ambientC','durationS','outputStepS','headRiseS','chipThicknessUm','padThicknessUm',
+      'bumpDiameterUm','bumpPitchUm','cuThicknessUm','solderThicknessUm','btThicknessUm','niThicknessUm','pdThicknessUm','auThicknessUm',
+      'hHead','hStage','hJoint','solderK','solderCp','solderRho','solderLatent','solidusC','liquidusC','btK','btCp','btRho','contactQuality'];
+    for (const key of checks) if (!Number.isFinite(cfg[key])) throw new Error(key+' must be finite');
+    for (const key of ['chipThicknessUm','padThicknessUm','bumpDiameterUm','bumpPitchUm','cuThicknessUm','solderThicknessUm','btThicknessUm',
+      'niThicknessUm','pdThicknessUm','auThicknessUm','hHead','hStage','hJoint','solderK','solderCp','solderRho','solderLatent','btK','btCp','btRho'])
+      if (cfg[key] <= 0) throw new Error(key+' must be positive');
+    if (cfg.durationS<=0 || cfg.durationS>180 || cfg.outputStepS<=0 || cfg.headRiseS<0 || cfg.contactQuality<=0) throw new Error('invalid time/contact parameters');
+    if (cfg.liquidusC<=cfg.solidusC) throw new Error('liquidus must exceed solidus');
+    if (cfg.bumpPitchUm <= cfg.bumpDiameterUm) throw new Error('pitch must exceed bump diameter for this unit-cell model');
+  }
+  function layersFrom(c) {
+    const Ab=Math.PI*Math.pow(mu(c.bumpDiameterUm)/2,2);
+    const Ac=Math.pow(mu(c.bumpPitchUm),2);
+    const layer=(name, material, um, area, extra={})=>{
+      const L=mu(um), k=extra.k||material.k, cp=extra.cp||material.cp, rho=extra.rho||material.rho;
+      return {name,L,A:area,k,cp,rho,mass:rho*area*L, R:L/(k*area), C:rho*area*L*cp, latent:extra.latent||0};
+    };
+    const nodes = [
+      layer('Si chip',MATERIALS.Si,c.chipThicknessUm,Ac),
+      layer('Cu pillar',MATERIALS.Cu,c.cuThicknessUm,Ab),
+      layer('Sn-2.5Ag solder',MATERIALS.Sn25Ag,c.solderThicknessUm,Ab,{
+        k:c.solderK,cp:c.solderCp,rho:c.solderRho,latent:c.solderLatent}),
+      layer('Cu pad',MATERIALS.Cu,c.padThicknessUm,Ab),
+      layer('BT upper half',MATERIALS.BT,c.btThicknessUm/2,Ac,{k:c.btK,cp:c.btCp,rho:c.btRho}),
+      layer('BT lower half',MATERIALS.BT,c.btThicknessUm/2,Ac,{k:c.btK,cp:c.btCp,rho:c.btRho})
+    ];
+    const rENEPIG=mu(c.niThicknessUm)/(MATERIALS.Ni.k*Ab)+mu(c.pdThicknessUm)/(MATERIALS.Pd.k*Ab)+mu(c.auThicknessUm)/(MATERIALS.Au.k*Ab);
+    // high-conductivity thin ENEPIG layers are treated as a composite massless resistance to avoid artificial numerical stiffness.
+    const rs=[];
+    for(let i=0;i<nodes.length-1;i++){
+      let r=nodes[i].R/2 + nodes[i+1].R/2;
+      if(i===2) r+=rENEPIG+1/(c.hJoint*c.contactQuality*Ab);
+      rs.push(r);
+    }
+    const Rtop=1/(c.hHead*Ac)+nodes[0].R/2;
+    const Rbottom=1/(c.hStage*Ac)+nodes[nodes.length-1].R/2;
+    return {nodes,betweenConductances:rs.map(r=>1/r),Gtop:1/Rtop,Gbottom:1/Rbottom, Ab,Ac,rENEPIG,Rtop,Rbottom, Rs:rs};
+  }
+  function liquidFraction(T,c) {return clamp((T-c.solidusC)/(c.liquidusC-c.solidusC),0,1);}
+  function heatContent(node,T,c) {
+    return node.mass*(node.cp*T + (node.latent ? node.latent*liquidFraction(T,c):0));
+  }
+  function dHdT(node,T,c) {
+    return node.mass*(node.cp + (node.latent && T>c.solidusC && T<c.liquidusC ? node.latent/(c.liquidusC-c.solidusC):0));
+  }
+  function solveTridiagonal(a,b,d,r) {
+    const n=b.length; const cp=Array(n).fill(0),dp=Array(n).fill(0),x=Array(n).fill(0);
+    if(Math.abs(b[0])<1e-30) throw Error('singular thermal solver');
+    cp[0]=d[0]/b[0];dp[0]=r[0]/b[0];
+    for(let i=1;i<n;i++) {
+      const den=b[i]-a[i]*cp[i-1];
+      if(Math.abs(den)<1e-30) throw Error('singular thermal solver');
+      cp[i]=i<n-1?d[i]/den:0;
+      dp[i]=(r[i]-a[i]*dp[i-1])/den;
+    }
+    x[n-1]=dp[n-1];
+    for(let i=n-2;i>=0;i--) x[i]=dp[i]-cp[i]*x[i+1];
+    return x;
+  }
+  function implicitStep(old,dt,head,stage,net,c) {
+    const n=old.length, x=old.slice(),g=net.betweenConductances;
+    for(let iter=0;iter<36;iter++){
+      const a=Array(n).fill(0),b=Array(n).fill(0),d=Array(n).fill(0),res=Array(n).fill(0);
+      for(let i=0;i<n;i++){
+        const gl=i>0?g[i-1]:0,gr=i<n-1?g[i]:0;
+        const gb=(i===0?net.Gtop:0)+(i===n-1?net.Gbottom:0);
+        const source=(i===0?net.Gtop*head:0)+(i===n-1?net.Gbottom*stage:0);
+        const flux=gl*(i>0?x[i-1]-x[i]:0)+gr*(i<n-1?x[i+1]-x[i]:0)+source-gb*x[i];
+        res[i]=heatContent(net.nodes[i],x[i],c)-heatContent(net.nodes[i],old[i],c)-dt*flux;
+        a[i]=-dt*gl; d[i]=-dt*gr;
+        b[i]=dHdT(net.nodes[i],x[i],c)+dt*(gl+gr+gb);
+      }
+      const maxRes=Math.max(...res.map(Math.abs));
+      const dx=solveTridiagonal(a,b,d,res.map(v=>-v));
+      // Damped nonlinear enthalpy solve, avoid jumping far across 221-226 °C mushy region.
+      const biggest=Math.max(...dx.map(v=>Math.abs(v)));
+      const scale=biggest>8?8/biggest:1;
+      for(let i=0;i<n;i++)x[i]+=dx[i]*scale;
+      if(biggest*scale<1e-7 || maxRes<1e-14)break;
+      if(iter===35)throw Error('Enthalpy solver failed to converge: reduce outputStepS');
+    }
+    return x;
+  }
+  function simulate(input={}) {
+    const c={...DEFAULTS,...input};validate(c);
+    const net=layersFrom(c); let temp=net.nodes.map(()=>c.stageC);
+    const steps=Math.ceil(c.durationS/c.outputStepS),out=[];
+    function headAt(t) {return c.headRiseS===0?c.headC:c.stageC+(c.headC-c.stageC)*(1-Math.exp(-t/c.headRiseS));}
+    function capture(t){
+      const f=liquidFraction(temp[2],c);
+      return {t:Number(t.toFixed(7)),head:headAt(t),stage:c.stageC,si:temp[0],cu:temp[1],joint:temp[2],pad:temp[3],btTop:temp[4],btBottom:temp[5],liquidFraction:f};
+    }
+    out.push(capture(0));
+    let cum=0;
+    for(let i=0;i<steps;i++){
+      const dt=Math.min(c.outputStepS,c.durationS-cum); if(dt<=1e-10)break;
+      const next=cum+dt;
+      temp=implicitStep(temp,dt,headAt(next),c.stageC,net,c);
+      cum=next;out.push(capture(cum));
+    }
+    const meltOnset=out.find(p=>p.liquidFraction>1e-3);
+    const fullMelt=out.find(p=>p.liquidFraction>0.999);
+    const peaks=out.reduce((prev,p)=>Math.max(prev,p.joint),-Infinity);
+    return {settings:c, geometry:net, samples:out,
+      result:{finalJoint:out[out.length-1].joint,peakJoint:peaks,
+        finalLiquidFraction:out[out.length-1].liquidFraction,
+        meltOnsetS:meltOnset?meltOnset.t:null,fullMeltS:fullMelt?fullMelt.t:null,
+        modelType:'1D equivalent finite-volume enthalpy RC, uncalibrated',
+        caveat:'Thermal feasibility proxy only; no wetting/oxide/force/IMC/yield prediction.'}};
+  }
+  const PRESETS={
+    'Kim 2021 P1 · 80°C stage ·35s':{headC:320,stageC:80,durationS:35},
+    'Kim 2021 P2-2 ·100°C stage ·35s':{headC:320,stageC:100,durationS:35},
+    'Kim 2021 P3 ·100°C stage ·15s':{headC:320,stageC:100,durationS:15},
+    'Illustrative Hyun 20s + Kim heater setpoints':{headC:320,stageC:100,durationS:20}
+  };
+  function csv(sim){
+    const keys=['t','head','stage','si','cu','joint','pad','btTop','btBottom','liquidFraction'];
+    return keys.join(',')+'\n'+sim.samples.map(p=>keys.map(k=>Number(p[k]).toFixed(6)).join(',')).join('\n');
+  }
+  return {MATERIALS,DEFAULTS,PRESETS,simulate,layersFrom,liquidFraction,csv};
+});
+
+const TCBMaterialThermal = window.TCBMaterialThermal;
+'use strict';
+/* ==========================================================================
+   TC BONDER LEARN v0.3 · SOURCE-CLASSIFIED CONFIG
+   A: same-specimen literature (Hyun et al., 2023, R1)
+   B: physical trends from similar materials, not numerical predictions
+   C: mathematical / geometry models with explicitly stated premises
+   D: educational input and visualization assumptions
+   MachineModel and UI are shared and are reusable by future modes.
+   ========================================================================== */
+const CONFIG = Object.freeze({
+ version:'0.4.6',
+ specimen:{
+  die:'Si chip',interconnect:'Cu pillar / Sn-2.5Ag solder cap',padSurface:'ENEPIG (Ni/Pd/Au)',substrate:'BT',
+  bumpDiameterUm:75,bumpPitchUm:130,bumpHeightUm:60,cuPillarUm:30,solderCapUm:30,
+  substrateMm:[15,15,0.3],source:'A · R1',
+  // Pad diameter & displayed bump count are NOT established by the source study.
+  assumedPadDiameterUm:75,displayedBumps:3,padSource:'D · equal circular diameter assumption'
+ },
+ referenceRecipe:{headSettingC:320,stageSettingC:100,peakMeasuredTemperatureC:267.8,totalForceN:10,bondingTimeS:20,forceApproximate:true,source:'teaching combination: Kim2021 heater inputs + Hyun2023 force/time; NOT experimentally validated as one profile'},
+ educationalInputRange:{
+  headTemperatureC:{min:250,max:350,step:5,source:'D'},
+  stageTemperatureC:{min:50,max:150,step:5,source:'D'},
+  totalForceN:{min:6,max:14,step:0.1,source:'D'},
+  bondingTimeS:{min:10,max:30,step:1,source:'D'},
+  deltaXUm:{min:-5,max:5,step:0.5,source:'D'},
+  deltaYUm:{min:-5,max:5,step:0.5,source:'D'},
+  thetaDeg:{min:-0.02,max:0.02,step:0.005,source:'D'},
+  vZMmS:{min:0.01,max:0.10,step:0.01,source:'D'}
+ },
+ models:{
+  rotationRadiusUmAssumed:4000, // R1 does not establish chip radius; R7 small-angle geometry
+  approachExampleMm:0.2, // R1-based DESIGN NOTE §3.7 illustrative distance, not measured gap
+  effectiveStiffnessNPerUmAssumed:1,controlDelaySAssumed:0.010, // R6 concept / DESIGN NOTE example
+  alignmentTargetUm:0, // ideal zero, NOT a tolerance
+  simulatedCoolingDurationS:5,ambientTempC:25, // demo only, NOT verified thermal cycle
+  heatVisualRatePerSec:1.1,forceVisualRatePerSec:2.1, // UI animation only
+  fastDemoFactor:4,
+ },
+ process:{
+  initialTempC:25,initialGapMm:1.8, // starting workstation positions (D), not measured stand-off
+  initialAlignment:{xUm:2.0,yUm:-1.5,thetaDeg:0.010}, // tutorial exercise (D)
+  jog:{zFarMm:0.25,zRetractMm:0.30},
+  releaseRetractMm:1.1, // D: demo motion gate, not process threshold
+  visual:{headTravelWorld:0.57,stageOffsetWorldPerUm:0.012,microGapWorldPerMm:0.63,umToMicroWorld:0.012}
+ },
+ camera:{fov:45,home:[0.8,2.73,8.15],homeLook:[0,2.31,0.1],hmi:[2.6,2.74,4.27],hmiLook:[2.20,2.45,1.11],chamber:[0.07,2.75,4.65],chamberLook:[-0.1,2.47,0.17]},
+ steps:[
+  {id:'pickup',label:'PICK-UP',say:'먼저 Die를 진공으로 잡아보자!',why:'HMI에서 VACUUM ON을 눌러 Si Die를 Head에 흡착해줘. 이번 시편은 Cu Pillar / Sn-2.5Ag야.'},
+  {id:'align',label:'ALIGN',say:'이제 X / Y / θ를 0에 맞춰봐!',why:'VISION ON 후 직접 Jog해줘. 0은 이상적 정렬 목표이지 실제 안전 공차가 아니야. 원형 겹침은 기하 계산이야.'},
+  {id:'approach',label:'APPROACH',say:'접촉 직전 접근속도를 먼저 정해봐!',why:'vZ는 0.01~0.10 mm/s 교육용 범위야. Z DOWN으로 gap 0.2 mm(예제 거리)까지 이동해줘.'},
+  {id:'contact',label:'CONTACT',say:'Z DOWN으로 서서히 접촉해봐!',why:'접촉 직전은 설정한 vZ만큼 연속 하강해. 접근시간은 거리÷속도로 계산하는 예시야.'},
+  {id:'bond',label:'HEAT + FORCE',say:'Head/Stage 온도를 자유롭게 설정해보자!',why:'320°C/100°C는 Kim(2021)의 유사 시편 설정이야. 다른 온도도 설정할 수 있어. Hyun 시편의 10N/20s와 조합한 교육용 프리셋은 실측 최적조건이 아냐. 설정 적용을 누르면 HOLD로 이동해. 현미경 확대는 선택사항이야.'},
+  {id:'hold',label:'HOLD',say:'설정한 시간 동안 실제 용융시점을 관찰하자!',why:'HMI의 START HOLD를 누르면 열전달 모델 시간이 시작돼. 고상선에 도달한 뒤에만 솔더의 용융 애니메이션이 나타나. Fast Demo는 화면상 가속이야.'},
+  {id:'cool',label:'STABILIZE',say:'냉각에 따른 변화를 관찰해봐!',why:'START COOL을 눌러줘. 냉각은 모식 애니메이션이며 실제 냉각 온도나 이탈 기준은 자료에 없어.'},
+  {id:'release',label:'RELEASE',say:'마지막! Vacuum OFF → Z UP!',why:'접합부를 남기고 Head를 올려보자. 이것으로 조작 순서를 배운 거고 수율을 측정한 건 아니야.'}
+ ]
+});
+const P=CONFIG.process, R=CONFIG.referenceRecipe, E=CONFIG.educationalInputRange, M=CONFIG.models;
+const el=id=>document.getElementById(id);
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const round=(v,n=2)=>Number(v.toFixed(n));
+const within=(v,a,b)=>v>=a&&v<=b;
+const state={
+  mode:'learn',step:0,focus:'home',tab:'vacuum',paused:false,done:false,
+  vacuum:false,vision:false,x:P.initialAlignment.xUm,y:P.initialAlignment.yUm,t:P.initialAlignment.thetaDeg,
+  gap:P.initialGapMm,temperature:R.stageSettingC,headTarget:R.headSettingC,stageTarget:R.stageSettingC,headActual:R.stageSettingC,stageActual:R.stageSettingC,liquidFraction:0,thermalCurrentTime:0,
+  force:0,forceTarget:R.totalForceN,bondTime:R.bondingTimeS,vZ:0.05,
+  recipeApplied:false,approachActive:false,holdRunning:false,holdElapsed:0,cooling:false,coolingElapsed:0,demoFast:false,
+  frozenSolderShape:null, // Snapshot of last HOLD geometry to prevent re-expansion.
+  compareReference:false, defectResult:null, defectPreview:null, defectAlertShown:false,
+  released:false,microOpen:true,microFull:false,microSeen:true,microFullSeen:false,
+  history:[],lastHint:'',messageTimeout:0,autoAdvanceTime:0,originStep:0
+};
+const viewNodes={};
+let machine=null,microscope=null,renderer=null,microRenderer=null,scene=null,camera=null;
+let thermalSim=null;
+let physicalSim=null,referencePhysicalSim=null,physicalUncertainty=null,physicalSensitivity=null,defectAssumptionCases=null;
+let raycaster=null,pointer=null,interactive=[],hovered=null,dragObject=null,mouseDown=null;
+let camBase=null,camLookBase=null,lookYaw=0,lookPitch=0,visualTime=0,clockLast=0;
+const _cam=new (window.THREE ? THREE.Vector3 : class {})();
+
+
+/* Thermal engine: temperature prediction for the Hyun-style 1D unit-cell; uncalibrated. */
+const TCBThermal={
+ simulate({headSetC=320,stageSetC=100,bondTimeS=20,headRiseS=3}={}){
+  const raw=TCBMaterialThermal.simulate({headC:headSetC,stageC:stageSetC,durationS:bondTimeS,headRiseS});
+  return {raw,samples:raw.samples,firstMeltS:raw.result.meltOnsetS,fullMeltS:raw.result.fullMeltS,peakJointC:raw.result.peakJoint};
+ },
+ sampleAt(sim,t){
+  const pts=sim.samples, seconds=clamp(t,0,pts[pts.length-1].t);
+  if(seconds<=0)return pts[0];
+  let l=0,r=pts.length-1;
+  while(r-l>1){const m=(l+r)>>1;if(pts[m].t<seconds)l=m;else r=m;}
+  const a=pts[l],b=pts[r],w=(seconds-a.t)/Math.max(1e-12,b.t-a.t);
+  const out={t:seconds};
+  for(const k of ['head','stage','si','cu','joint','pad','btTop','btBottom','liquidFraction'])out[k]=a[k]+(b[k]-a[k])*w;
+  return out;
+ }
+};
+function getMeltingInfo(sim){return {meltStartTimeS:sim?.firstMeltS??null,fullMeltTimeS:sim?.fullMeltS??null,peakJointC:sim?.peakJointC??null};}
+function getCurrentThermalState(sim,elapsedTimeS){
+ const p=TCBThermal.sampleAt(sim,elapsedTimeS);
+ return {elapsedTimeS,headC:p.head,stageC:p.stage,jointC:p.joint,
+  liquidFraction:p.liquidFraction,
+  meltingState:p.liquidFraction>=.999?'FullMelt':p.liquidFraction>.001?'PartialMelt':'Solid'};
+}
+function getMicroscopeState({processStage,dx,dy,theta,force,zSpeed,thermalState}){
+ const alignmentState=(Math.abs(dx)>1e-4||Math.abs(dy)>1e-4||Math.abs(theta)>1e-5)?'Misaligned':'Aligned';
+ const forceState=force<8?'LowForce':force>12?'HighForce':'MediumForce';
+ const speedState=zSpeed<.03?'SlowApproach':zSpeed>.07?'FastApproach':'NormalSpeed';
+ const result={processStage,meltingState:thermalState.meltingState,alignmentState,forceState,speedState};
+ result.imageKey=[processStage,result.meltingState,alignmentState,forceState,speedState].join('_');
+ // 8/12N and 0.03/0.07 mm/s are EDUCATIONAL DISPLAY BINS, NOT validated failure thresholds.
+ return result;
+}
+function refreshThermalCalculation(){
+ try{
+  thermalSim=TCBThermal.simulate({headSetC:state.headTarget,stageSetC:state.stageTarget,bondTimeS:state.bondTime,headRiseS:3});
+  refreshPhysicalCalculation();
+  updateThermalState();
+  }catch(e){console.error('Thermal model error:',e);thermalSim=null;physicalSim=null;state.defectPreview=null;state.temperature=state.stageTarget;state.liquidFraction=0;}
+}
+function updateThermalState(){
+ if(!thermalSim)return;
+ let elapsed=state.step<5?0:Math.min(state.bondTime,state.holdElapsed);
+ const current=getCurrentThermalState(thermalSim,elapsed);
+ let joint=current.jointC, head=current.headC;
+ if(state.step>=6 && state.cooling){
+  // Purely illustrative cooling after hold. NOT the measured cooldown of Hyun et al.
+  const q=Math.exp(-state.coolingElapsed/1.4);
+  joint=M.ambientTempC+(joint-M.ambientTempC)*q;
+  head=M.ambientTempC+(head-M.ambientTempC)*q;
+ }else if(state.step>=7){joint=M.ambientTempC;head=M.ambientTempC;}
+ const liq=TCBMaterialThermal.liquidFraction(joint,thermalSim.raw.settings);
+ state.temperature=joint;state.headActual=head;state.stageActual=state.step>=7?M.ambientTempC:state.stageTarget;
+ state.liquidFraction=liq;state.thermalCurrentTime=elapsed;
+}
+function showTime(s){return s===null||s===undefined?'본딩 시간 내 없음':s.toFixed(2)+' s'}
+function drawThermalChart(){
+ const canvas=el('thermal-chart');if(!canvas||!thermalSim)return;
+ const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height,pad={l:32,t:12,r:9,b:18};
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#f5fbfc';ctx.fillRect(0,0,w,h);
+ const arr=thermalSim.samples,duration=state.bondTime;
+ const tempMin=Math.min(20,state.stageTarget)-10,tempMax=Math.max(state.headTarget,thermalSim.peakJointC,state.stageTarget)+10;
+ const px=t=>pad.l+(w-pad.l-pad.r)*t/duration;
+ const py=y=>h-pad.b-(h-pad.b-pad.t)*(y-tempMin)/(tempMax-tempMin);
+ ctx.strokeStyle='#dae8eb';ctx.lineWidth=1;
+ for(let i=0;i<4;i++){let yy=pad.t+(h-pad.b-pad.t)*i/3;ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();}
+ ctx.font='9px sans-serif';ctx.fillStyle='#608395';ctx.fillText(Math.round(tempMax)+'°',2,pad.t+4);ctx.fillText(Math.round(tempMin)+'°',2,h-pad.b);ctx.fillText('0',pad.l,h-4);ctx.fillText(duration+' s',w-32,h-4);
+ for(const [key,color] of [['head','#d67c4d'],['stage','#25a08d'],['joint','#1687bd']]){
+  ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
+  arr.forEach((p,i)=>i?ctx.lineTo(px(p.t),py(p[key])):ctx.moveTo(px(p.t),py(p[key])));ctx.stroke();
+ }
+ const x=px(state.thermalCurrentTime);ctx.strokeStyle='#1a4760';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.setLineDash([]);
+ ctx.font='9px sans-serif';ctx.fillStyle='#d67c4d';ctx.fillText('Head',76,10);ctx.fillStyle='#25a08d';ctx.fillText('Stage',120,10);ctx.fillStyle='#1687bd';ctx.fillText('Joint',166,10);
+}
+
+function stepInfo(){return CONFIG.steps[state.step]}
+function record(type,value){state.history.push({at:round(performance.now()/1000,2),type,value,step:stepInfo().id})}
+function speak(main,why,hint=''){
+  el('assistant-main').textContent=main;
+  el('assistant-explain').textContent=why;
+  el('assistant-hint').textContent=hint;
+  el('speech').classList.toggle('hint',!!hint);
+}
+function hint(text){
+  const info=stepInfo(); speak(info.say,info.why,text);
+  state.lastHint=text;
+  state.messageTimeout=performance.now()+4300;
+}
+function announce(text,why){speak(text,why);state.messageTimeout=performance.now()+2600}
+function updateGuide(){let info=stepInfo();speak(info.say,info.why);state.messageTimeout=0;drawTimeline()}
+function drawTimeline(){
+ el('step-title').textContent=stepInfo().label;
+ el('step-count').textContent=String(state.step+1).padStart(2,'0')+' / '+String(CONFIG.steps.length).padStart(2,'0');
+ el('step-dots').innerHTML=CONFIG.steps.map((s,i)=>`<b title="${i+1}. ${s.label}" class="${i<state.step?'done':i===state.step?'active':''}"></b>`).join('');
+}
+function enterStep(next){
+ if(state.done||next!==state.step+1||state.paused)return;
+ // Hold -> STABILIZE: save precisely the last visible solder size and die height.
+ // This avoids a spring-back when the applied force decays or the solder solidifies.
+ if(next===6 && state.step===5){
+   // The last HOLD sample can arrive between animation frames. Set the exact
+   // end-of-HOLD mesh before freezing geometry to prevent cooling rebound.
+   updateThermalState();
+   updateMicroscopeModel(1); // alpha clamps to 1 for the final HOLD frame
+   state.frozenSolderShape=captureSolderShapeAtHoldEnd();
+   state.defectResult=state.defectPreview||TCBDefectRisk.evaluate(thermalSim,physicalSim,{head:state.headTarget,stage:state.stageTarget,force:state.forceTarget,time:state.bondTime});
+ }
+ state.step=next;state.originStep=next;record('step-enter',stepInfo().id);
+ state.autoAdvanceTime=0;
+ if(next===1){setTab('vision');openHMI(true);}
+ if(next===2){state.vision=false;setTab('motion');openHMI(true);}
+ if(next===3){state.approachActive=false;setTab('motion');openHMI(true);}
+ if(next===4){setTab('bond');openHMI(true);}
+ if(next===5){setTab('bond');openHMI(true);}
+ if(next===6){setTab('bond');openHMI(true);}
+ if(next===7){state.cooling=false;setTab('vacuum');openHMI(true);}
+ updateGuide();updateUI();
+ if(next===6)showDefectOnHoldCompletion();
+}
+function pendingNext(){
+ if(state.autoAdvanceTime||state.step>=7)return;
+ state.autoAdvanceTime=performance.now()+560;
+}
+function isAligned(){return Math.abs(state.x)<1e-7&&Math.abs(state.y)<1e-7&&Math.abs(state.t)<1e-7}
+function isReferenceRecipe(){return Math.abs(state.headTarget-R.headSettingC)<0.051&&Math.abs(state.stageTarget-R.stageSettingC)<0.051&&Math.abs(state.forceTarget-R.totalForceN)<0.051&&state.bondTime===R.bondingTimeS}
+function geometricOverlapPercent(xUm,yUm){
+ const r=CONFIG.specimen.bumpDiameterUm/2,d=Math.hypot(xUm,yUm);
+ if(d>=2*r)return 0;
+ return 100*(2*r*r*Math.acos(d/(2*r))-(d/2)*Math.sqrt(4*r*r-d*d))/(Math.PI*r*r);
+}
+function rotationOffsetUm(){return 2*M.rotationRadiusUmAssumed*Math.sin(Math.abs(state.t)*Math.PI/180/2)}
+function predictedExtraForceN(){return M.effectiveStiffnessNPerUmAssumed*(state.vZ*1000)*M.controlDelaySAssumed}
+function formatSign(v,n=2){return (v>=0?'+':'')+v.toFixed(n)}
+
+function renderVision(){
+ const c=el('vision-canvas');if(!c)return;
+ const ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.fillStyle='#061f2c';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='rgba(27,102,131,.43)';ctx.lineWidth=1;
+ for(let x=0;x<w;x+=20){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let y=0;y<h;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ if(!state.vision){ctx.font='bold 14px monospace';ctx.fillStyle='#8aa8b8';ctx.textAlign='center';ctx.fillText('VISION CAMERA OFF',w/2,h/2);return}
+ // Two fiducial examples at +/-4 mm radius: NOT a validated die/chip dimension.
+ // Offset vectors use e_x ≈ ΔX - yθ and e_y ≈ ΔY + xθ (θ in radians).
+ const pxPerUm=10, thetaRad=state.t*Math.PI/180;
+ for(const sign of [-1,1]){
+   const centerX=w/2+sign*68,centerY=h/2;
+   const edgeUm=sign*M.rotationRadiusUmAssumed;
+   const shiftX=state.x*pxPerUm;
+   const shiftY=-(state.y+edgeUm*thetaRad)*pxPerUm;
+   ctx.strokeStyle='#22e4ad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(centerX,centerY,12,0,Math.PI*2);ctx.moveTo(centerX-19,centerY);ctx.lineTo(centerX+19,centerY);ctx.moveTo(centerX,centerY-19);ctx.lineTo(centerX,centerY+19);ctx.stroke();
+   ctx.strokeStyle='#ffba6d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(centerX+shiftX,centerY+shiftY,12,0,Math.PI*2);ctx.moveTo(centerX-17+shiftX,centerY+shiftY);ctx.lineTo(centerX+17+shiftX,centerY+shiftY);ctx.moveTo(centerX+shiftX,centerY-17+shiftY);ctx.lineTo(centerX+shiftX,centerY+17+shiftY);ctx.stroke();
+ }
+ ctx.textAlign='left';ctx.font='10px monospace';ctx.fillStyle='#22e4ad';ctx.fillText('PAD MARK',8,16);ctx.fillStyle='#ffc18a';ctx.fillText('TOP DIE',w-64,16);
+ ctx.fillStyle='#97bad0';ctx.fillText('r=4mm ASSUMED (D)',8,h-8);
+ if(isAligned()){ctx.textAlign='center';ctx.font='bold 13px monospace';ctx.fillStyle='#52edbf';ctx.fillText('ZERO-ALIGN TARGET',w/2,h-10)}
+}
+function renderHMI(){
+ el('vac-state').textContent=state.vacuum?'● VACUUM ON · DIE HELD':'● VACUUM OFF · DIE NOT HELD';
+ el('vac-state').classList.toggle('on',state.vacuum);el('vac-percent').textContent=state.vacuum?'ON':'OFF';
+ el('dx').textContent=formatSign(state.x,1)+' μm';el('dy').textContent=formatSign(state.y,1)+' μm';el('dt').textContent=formatSign(state.t,3)+'°';
+ el('align-state').textContent=!state.vision?'● VISION OFF':isAligned()?'✓ IDEAL ZERO-ALIGN TARGET':'● MOVE MARKS TO ZERO (not a validated tolerance)';
+ el('align-state').classList.toggle('on',state.vision&&isAligned());
+ el('center-dist').textContent=Math.hypot(state.x,state.y).toFixed(2)+' μm';
+ el('overlap').textContent=geometricOverlapPercent(state.x,state.y).toFixed(1)+'%';
+ el('theta-offset').textContent=rotationOffsetUm().toFixed(2)+' μm (r=4mm 가정)';
+ el('gap-readout').textContent=state.gap.toFixed(3)+' mm';
+ el('contact-state').textContent=state.gap<=0.00001?'✓ CONTACT EVENT (virtual sensor)':'● GAP '+state.gap.toFixed(3)+' mm (D)';
+ el('contact-state').classList.toggle('on',state.gap<=.00001);
+ el('head-set-label').textContent=state.headTarget.toFixed(0)+'°C';
+ el('stage-set-label').textContent=state.stageTarget.toFixed(0)+'°C';
+ el('force-set-label').textContent=state.forceTarget.toFixed(1)+' N';
+ el('time-set-label').textContent=state.bondTime.toFixed(0)+' s';
+ el('vz-set-label').textContent=state.vZ.toFixed(2)+' mm/s';
+ el('head-slider').value=state.headTarget;el('stage-slider').value=state.stageTarget;el('force-slider').value=state.forceTarget;el('time-slider').value=state.bondTime;el('vz-slider').value=state.vZ;
+ el('approach-est').textContent=(M.approachExampleMm/state.vZ).toFixed(1)+' s (full example distance)';
+ el('overshoot-est').textContent=predictedExtraForceN().toFixed(2)+' N (assumption)';
+ el('z-down').textContent=state.step===3?(state.approachActive?'■ STOP Z DOWN':'▼ START CONTROLLED Z DOWN'):'▼ Z DOWN';
+ el('recipe-state').textContent=state.recipeApplied?'✓ 설정된 교육용 조건 적용 완료 (접합 성공은 미검증)':isReferenceRecipe()?'● 교육용 프리셋 로딩됨 · APPLY를 눌러줘':'● 프리셋과 다른 조건 (적용 가능)';
+ el('recipe-state').classList.toggle('on',state.recipeApplied);
+ const ftrend='범프당 하중·모세관 평형·가정된 HOLD 제어속도에 따라 압축량 계산 (비검증)';
+ el('recipe-feedback').textContent='Head/Stage는 열모델 경계온도(D) · '+ftrend+' · 입력범위는 허용 공정창이 아니야.';
+ const melt=getMeltingInfo(thermalSim);
+ el('melt-onset').textContent=showTime(melt.meltStartTimeS);
+ el('melt-full').textContent=showTime(melt.fullMeltTimeS);
+ el('peak-joint-prediction').textContent=melt.peakJointC==null?'미계산':melt.peakJointC.toFixed(1)+'°C';
+ el('joint-temp-prediction').textContent=state.temperature.toFixed(1)+'°C';
+ el('liquid-readout').textContent=(100*state.liquidFraction).toFixed(1)+'%';
+ if(physicalSim){
+   const final=physicalSim.final,current=currentPhysicalShape();
+   const ref=referencePhysicalSim?.final;
+   el('physical-final-h').textContent=final.hUm.toFixed(2)+' µm';
+   el('physical-final-d').textContent=final.reductionPct.toFixed(1)+'%';
+   el('physical-final-w').textContent=final.diamUm.toFixed(1)+' µm';
+   el('physical-current-h').textContent=(current?.hUm??30).toFixed(2)+' µm';
+   el('physical-eq').textContent=final.reachedEquilibrium?'Reached · '+physicalSim.equilibriumHeightUm.toFixed(2)+' µm':'Not reached · '+physicalSim.equilibriumHeightUm.toFixed(2)+' µm';
+   el('physical-flow-time').textContent=final.flowTimeS.toFixed(2)+' s';
+   el('physical-reference-diff').textContent='기준 레시피 대비 최종 압축률 '+(final.reductionPct-(ref?.reductionPct||0)>=0?'+':'')+(final.reductionPct-(ref?.reductionPct||0)).toFixed(1)+' %p · 기준 형상 청록색 윤곽선';
+   const sens=physicalSensitivity;
+   el('physical-sensitivity').textContent=sens?`변수별 모델 영향(나머지 입력 고정) | Force 6→14 N: ${sens.forcePp.toFixed(1)} %p · Time 10→30 s: ${sens.timePp.toFixed(1)} %p · Head 250→350°C: ${sens.headPp.toFixed(1)} %p · Stage 50→150°C: ${sens.stagePp.toFixed(1)} %p. 값이 0이면 모델상 포화 또는 미용융 조건을 확인하세요.`:'민감도 계산 불가';
+   const u=physicalUncertainty;
+   el('physical-uncertainty').textContent=u?`미검증 가정 민감도 범위: 압축률 ${u.minPct.toFixed(1)}~${u.maxPct.toFixed(1)}%. 범프 수 1,000~4,000개, 분담률 3~10%, HOLD 상한속도 0.3~1.2 µm/s 조합의 예시 범위이며 신뢰구간이 아닙니다.`:'민감도 계산 불가';
+ }
+ el('compare-reference').checked=state.compareReference;
+ drawThermalChart();
+ el('hold-time').textContent=state.holdElapsed.toFixed(1)+' / '+state.bondTime.toFixed(0)+' s'+(state.demoFast?' · 4× demo':' · 1×');
+ el('result-review').hidden=!(state.step>=6&&state.defectResult);
+ el('demo-fast').checked=state.demoFast;
+ el('vac-on').disabled=state.step!==0||state.vacuum||state.paused;
+ el('vac-off').disabled=state.step!==7||!state.vacuum||state.paused;
+ el('vision-on').disabled=state.step!==1||state.vision||state.paused;
+ document.querySelectorAll('[data-jog]').forEach(b=>b.disabled=state.step!==1||!state.vision||state.paused);
+ el('z-down').disabled=![2,3].includes(state.step)||state.paused;
+ el('z-up').disabled=state.step!==7||!state.released||state.paused||state.gap>=P.initialGapMm;
+ el('vz-slider').disabled=![2,3].includes(state.step)||state.paused||state.approachActive;
+ ['head-slider','stage-slider','force-slider','time-slider'].forEach(id=>el(id).disabled=state.step!==4||state.paused);
+ el('apply-recipe').disabled=state.step!==4||state.paused||state.recipeApplied;
+ el('load-reference').disabled=state.step!==4||state.paused;
+ el('hold-start').disabled=state.step!==5||state.holdRunning||state.paused;
+ el('cool-start').disabled=state.step!==6||state.cooling||state.paused;
+ renderVision();
+}
+function updateUI(){
+ el('live-boundary').textContent=state.headTarget.toFixed(0)+' / '+state.stageTarget.toFixed(0)+'°C';
+ el('live-temp').textContent=state.temperature.toFixed(1)+'°C';
+ el('live-force').textContent=state.force.toFixed(1)+' N';
+ el('live-z').textContent=state.gap.toFixed(2)+' mm';
+ el('live-vac').textContent=state.vacuum?'ON':'OFF';
+ el('live-vac').style.color=state.vacuum?'#199c77':'#ad6d48';
+ el('micro-phase').textContent=stepInfo().label+' · Cu PILLAR / Sn-2.5Ag / ENEPIG–BT';
+ el('micro-values').textContent='Joint '+state.temperature.toFixed(1)+'°C · '+(state.liquidFraction*100).toFixed(0)+'% liquid · t '+state.thermalCurrentTime.toFixed(1)+'s';
+ el('micro-metrics').innerHTML='<strong>ΔX '+formatSign(state.x,1)+' μm · ΔY '+formatSign(state.y,1)+' μm · θ '+formatSign(state.t,3)+'°</strong><br>Geometric overlap '+geometricOverlapPercent(state.x,state.y).toFixed(1)+'% (NOT YIELD)<br>Force '+state.force.toFixed(1)+' N · vZ '+state.vZ.toFixed(2)+' mm/s';
+ const thermalState={meltingState:state.liquidFraction>=.999?'FullMelt':state.liquidFraction>.001?'PartialMelt':'Solid'};
+ const vis=getMicroscopeState({processStage:stepInfo().id,dx:state.x,dy:state.y,theta:state.t,force:state.force,zSpeed:state.vZ,thermalState});
+ el('micro').dataset.imageKey=vis.imageKey;
+ el('micro-status').textContent=thermalState.meltingState.toUpperCase();
+ el('micro-state-info').textContent=stepInfo().label+' · '+(state.gap>0?'접촉 전':vis.meltingState==='Solid'?'고체 솔더':vis.meltingState==='FullMelt'?'용융 솔더(접합 성공 미확정)':'부분 용융')+' · '+vis.alignmentState+' · '+vis.forceState+' · '+vis.speedState+' [교육용]';
+ el('micro-progress-fill').style.width=(state.step<5?0:state.step===5?state.holdElapsed/state.bondTime*100:100).toFixed(1)+'%';
+ renderHMI();
+}
+function setTab(tab){state.tab=tab;['vacuum','vision','motion','bond'].forEach(t=>el('pane-'+t).classList.toggle('hidden',t!==tab));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===tab));renderHMI()}
+function focusView(view){
+ state.focus=view;
+ const c=CONFIG.camera;
+ camBase.set(...(view==='hmi'?c.hmi:view==='chamber'?c.chamber:c.home));
+ camLookBase.set(...(view==='hmi'?c.hmiLook:view==='chamber'?c.chamberLook:c.homeLook));
+ lookYaw=0;lookPitch=0;
+}
+function openHMI(keepTab=false){
+ if(!keepTab){const tab=['vacuum','vision','motion','motion','bond','bond','bond','vacuum'][state.step];setTab(tab)}
+ el('hmi').classList.remove('hidden');
+ focusView('hmi');
+}
+function closeHMI(){el('hmi').classList.add('hidden');focusView('home')}
+function syncMicroDisplay(){
+ el('micro').classList.toggle('visible',state.microOpen);
+ el('micro').classList.toggle('full',state.microOpen&&state.microFull);
+ el('micro-scrim').classList.toggle('visible',state.microOpen&&state.microFull);
+ el('micro-reopen').classList.toggle('hidden',state.microOpen);
+ el('micro-expand').textContent=state.microFull?'↙':'⤢';
+ updateMicroSize();
+}
+function openMicro(silent=false){
+ state.microOpen=true;state.microSeen=true;state.microFull=false;
+ record('microscope','pip');syncMicroDisplay();
+ if(!silent&&state.step===4)announce('접합부가 확대됐어!','⤢를 클릭하면 현미경을 크게 볼 수 있어.');
+}
+function fullMicro(){
+ if(!state.microOpen)openMicro(true);
+ state.microFull=true;state.microFullSeen=true;
+ record('microscope','full');syncMicroDisplay();
+ // Full-screen microscope is optional and does not gate the next process step.
+}
+function collapseMicro(){state.microFull=false;syncMicroDisplay();}
+function closeMicro(){
+ state.microOpen=false;state.microFull=false;record('microscope','closed');syncMicroDisplay();
+}
+function updateMicroSize(){
+ if(!microRenderer)return;
+ const canvas=el('micro-canvas'),r=canvas.getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ const dpr=Math.min(window.devicePixelRatio||1,1.8);
+ microRenderer.setPixelRatio(dpr);microRenderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
+ const aspect=r.width/r.height;
+ // v4.3: tighter crop (~1.5x) for the actual cross-section, using a wider
+ // vertical range when the viewport is narrow so the BT/Si geometry is not clipped.
+ const halfHeight=Math.max(1.88,3.0/aspect);
+ microscope.camera.left=-halfHeight*aspect;microscope.camera.right=halfHeight*aspect;
+ microscope.camera.top=halfHeight;microscope.camera.bottom=-halfHeight;
+ microscope.camera.updateProjectionMatrix();
+}
+function routeAction(action){
+ if(state.paused&&action!=='estop'){hint('EMERGENCY STOP이 활성화됐어! 빨간 버튼을 다시 눌러 해제해줘.');return}
+ record('3d-click',action);
+ if(action==='hmi'){openHMI();return}
+ if(action==='chamber'||action==='head'||action==='stage'){closeHMI();focusView('chamber');return}
+ if(action==='vision'){openHMI(true);setTab('vision');if(state.step===1)turnVisionOn();return}
+ if(action==='bond-microscope'){
+   if(!state.microOpen)openMicro();
+   else if(!state.microFull)fullMicro();
+   else collapseMicro();
+   return;
+ }
+ if(action==='vacuum'){openHMI(true);setTab('vacuum');if(state.step===0)turnVacuumOn();else if(state.step===7)turnVacuumOff();else hint('현재 단계에서는 진공 상태를 유지해야 해!');return}
+ if(action==='temp-knob'||action==='force-knob'){openHMI(true);setTab('bond');return}
+ if(action==='estop'){
+   state.paused=!state.paused;machine.estop.material.color.setHex(state.paused?0x840d17:0xd83d42);
+   announce(state.paused?'EMERGENCY STOP 활성화':'EMERGENCY STOP 해제',state.paused?'실습 동작이 일시 정지됐어. 빨간 버튼을 다시 클릭해 복귀해.':'다시 실습을 진행할 수 있어.');
+   updateUI();return;
+ }
+}
+function turnVacuumOn(){if(state.step!==0||state.vacuum||state.paused)return;state.vacuum=true;record('vacuum','on');announce('좋아! Vacuum ON 성공!','픽업 트레이 위의 Die가 Head에 흡착되고 본딩 위치로 이동해.');updateUI();pendingNext()}
+function turnVacuumOff(){if(state.step!==7||!state.vacuum||state.paused){hint('접합 안정화 후 RELEASE 단계에서 진공을 해제할 수 있어.');return}state.vacuum=false;state.released=true;record('vacuum','off');announce('Die가 접합부에 남았어!','이제 Z UP으로 Head를 들어 올려보자.');setTab('motion');updateUI()}
+function turnVisionOn(){if(state.step!==1||state.paused)return;state.vision=true;record('vision','on');announce('VISION CAMERA ON!','초록 마크는 substrate, 주황 마크는 die야. X/Y/θ로 맞춰줘.');updateUI()}
+function jog(axis,dir){
+ if(state.step!==1||!state.vision||state.paused){hint('ALIGN 단계에서 VISION을 먼저 켜줘.');return}
+ const bounds=axis==='x'?E.deltaXUm:axis==='y'?E.deltaYUm:E.thetaDeg;
+ const old=axis==='x'?state.x:axis==='y'?state.y:state.t;
+ const newValue=round(clamp(old+dir*bounds.step,bounds.min,bounds.max),axis==='t'?3:1);
+ if(axis==='x')state.x=newValue;else if(axis==='y')state.y=newValue;else state.t=newValue;
+ record('jog',axis+':'+newValue);
+ if(isAligned()){announce('0점 정렬 목표 달성!','실제 장비의 공차 검증이 아니라 이상적 정렬 연습이야.');pendingNext()}
+ updateUI();
+}
+function zJog(dir){
+ if(state.paused)return;
+ if(dir<0){
+   if(state.step===2){
+     state.gap=round(Math.max(M.approachExampleMm,state.gap-P.jog.zFarMm),3);
+     record('coarse-z',state.gap);
+     if(state.gap<=M.approachExampleMm+1e-7){announce('접촉 직전 구간에 도착했어!','0.2 mm는 문서 계산용 예제 거리야. 이제 설정한 vZ로 하강해보자.');pendingNext()}
+   }else if(state.step===3){
+     state.approachActive=!state.approachActive;
+     record('approach-motion',state.approachActive?'start':'pause');
+     announce(state.approachActive?'Controlled Z DOWN 시작!':'Z 이동을 정지했어.','vZ='+state.vZ.toFixed(2)+' mm/s · 예제거리÷접근속도 공식 적용');
+   }else hint('지금은 Z DOWN 단계가 아니야.');
+ }else{
+   if(state.step!==7||!state.released){hint('RELEASE 단계에서 Vacuum OFF 후 Head를 올려줘.');return}
+   state.gap=round(Math.min(P.initialGapMm,state.gap+P.jog.zRetractMm),3);record('z-up',state.gap);
+   if(state.gap>=P.releaseRetractMm&&!state.done)finishLearn();
+ }
+ updateUI();
+}
+function setApproachSpeed(value){
+ if(![2,3].includes(state.step)||state.paused||state.approachActive)return;
+ state.vZ=round(clamp(value,E.vZMmS.min,E.vZMmS.max),2);
+ record('set-vZ',state.vZ);updateUI();
+}
+function setRecipe(key,value){
+ if(state.step!==4||state.paused){hint('HEAT + FORCE 단계에서 설정할 수 있어.');return}
+ const bounds=key==='head'?E.headTemperatureC:key==='stage'?E.stageTemperatureC:key==='force'?E.totalForceN:E.bondingTimeS;
+ const input=clamp(value,bounds.min,bounds.max);
+ if(key==='head')state.headTarget=Math.round(input);
+ else if(key==='stage')state.stageTarget=Math.round(input);
+ else if(key==='force')state.forceTarget=round(input,1);
+ else state.bondTime=Math.round(input);
+ state.recipeApplied=false;record('recipe-'+key,input);
+ refreshThermalCalculation();updateUI();
+}
+function loadReference(){
+ if(state.step!==4||state.paused)return;
+ state.headTarget=R.headSettingC;state.stageTarget=R.stageSettingC;
+ state.forceTarget=R.totalForceN;state.bondTime=R.bondingTimeS;
+ state.recipeApplied=false;record('teaching-preset-loaded',true);
+ refreshThermalCalculation();
+ announce('교육용 프리셋을 불러왔어!','Head/Stage는 Kim(2021) 유사 시편 조건이고 10N/20초는 Hyun(2023)의 조건이야. 한 시편에서 함께 검증된 조합은 아냐.');
+ updateUI();
+}
+function applyReference(){
+ if(state.step!==4||state.paused)return;
+ state.recipeApplied=true;
+ record('apply-educational-settings',{head:state.headTarget,stage:state.stageTarget,F:state.forceTarget,t:state.bondTime});
+ // No mandatory full-screen microscope step: any allowable Head/Stage/Force/Time recipe may proceed.
+ updateUI();enterStep(5);
+ announce('설정값 적용 완료!','HOLD 단계에서 START HOLD를 눌러 접합 과정을 관찰해 보세요. 현미경 확대는 선택사항입니다.');
+}
+function startHold(){
+ if(state.step!==5||state.paused)return;
+ state.holdRunning=true;state.holdElapsed=0;state.coolingElapsed=0;state.frozenSolderShape=null;state.defectResult=null;state.defectAlertShown=false;hideDefectModal();updateThermalState();record('hold','start');announce('HOLD 시작!',state.bondTime+'초 중 모델상 용융 시작 '+showTime(thermalSim?.firstMeltS)+'. '+(state.demoFast?'4× Demo':'1×')+' · 물리근사/장비가정 기반 변형이며 접합 성공 판정은 아냐.');updateUI();
+}
+function startCool(){
+ if(state.step!==6||state.paused)return;
+ state.cooling=true;state.coolingElapsed=0;
+ // Cooling profile intentionally NOT given a numerical literature temperature threshold.
+ record('cool','start');announce('Stabilization 시작!', '이 냉각 곡선은 교육용 애니메이션(D)이며 원 논문의 실제 cooling profile이 아니야.');updateUI();
+}
+function finishLearn(){state.done=true;record('learn','complete');closeHMI();closeMicro();focusView('home');const r=state.defectResult;el('completion-risk').textContent='최종 교육용 판정: '+(r?.label||'미계산')+' · 실제 접합 품질 검증 아님';el('completion').classList.add('visible')}
+function resetAll(){
+ Object.assign(state,{step:0,focus:'home',tab:'vacuum',paused:false,done:false,vacuum:false,vision:false,
+ x:P.initialAlignment.xUm,y:P.initialAlignment.yUm,t:P.initialAlignment.thetaDeg,gap:P.initialGapMm,
+ temperature:R.stageSettingC,headTarget:R.headSettingC,stageTarget:R.stageSettingC,headActual:R.stageSettingC,stageActual:R.stageSettingC,liquidFraction:0,thermalCurrentTime:0,force:0,forceTarget:R.totalForceN,
+ bondTime:R.bondingTimeS,vZ:0.05,recipeApplied:false,approachActive:false,
+ holdRunning:false,holdElapsed:0,cooling:false,coolingElapsed:0,demoFast:false,released:false,
+ frozenSolderShape:null,compareReference:false,defectResult:null,defectPreview:null,defectAlertShown:false,
+ microOpen:true,microFull:false,microSeen:true,microFullSeen:false,history:[],lastHint:'',messageTimeout:0,autoAdvanceTime:0});
+ hideDefectModal();
+ if(machine&&machine.estop)machine.estop.material.color.setHex(0xd83d42);
+ el('completion').classList.remove('visible');syncMicroDisplay();closeHMI();refreshThermalCalculation();setTab('vacuum');updateGuide();updateUI();record('learn','reset');
+}
+/* ------------------------- 3D equipment construction ------------------------- */
+function paint(color,metalness=0.1,roughness=0.45,extra={}){
+ return new THREE.MeshStandardMaterial({color,metalness,roughness,...extra});
+}
+const mat={};
+function buildMaterials(){
+ Object.assign(mat,{
+  body:paint(0xeaf2f4,.23,.33),white:paint(0xf7fafc,.14,.32),metal:paint(0x879eab,.74,.24),bright:paint(0xc6d5dd,.65,.25),
+  dark:paint(0x344f60,.44,.38),black:paint(0x102d3c,.25,.36),rubber:paint(0x263b45,.05,.78),
+  glass:paint(0xb6ebf5,.18,.14,{transparent:true,opacity:.15,depthWrite:false,side:THREE.DoubleSide}),
+  floor:paint(0xdfeaf0,.05,.74),wall:paint(0xf4f9fb,.01,.94),base:paint(0x566b77,.6,.35),
+  cool:paint(0x19bad8,.12,.3,{emissive:0x064655,emissiveIntensity:.3}),green:paint(0x27c1a2,.14,.4,{emissive:0x0a7157,emissiveIntensity:.28}),
+  amber:paint(0xf1b760,.18,.38,{emissive:0x98591a,emissiveIntensity:.25}),red:paint(0xd83d42,.13,.34),
+  silicon:paint(0x3c5366,.25,.26),dieEdge:paint(0x99d3dc,.4,.28),copper:paint(0xd39b5a,.79,.24),gold:paint(0xdfbd83,.75,.22),
+  pad:paint(0xd9b575,.76,.31),screen:paint(0x092334,.16,.16,{emissive:0x041927,emissiveIntensity:.45}),
+  glow:paint(0xffad63,.05,.7,{transparent:true,opacity:.0,emissive:0xff812e,emissiveIntensity:.85})
+ });
+}
+function cube(parent,name,x,y,z,w,h,d,material,cast=true){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ m.name=name;m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;
+}
+function cyl(parent,name,x,y,z,r1,r2,h,material,segments=28,rotX=0){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);
+ m.name=name;m.position.set(x,y,z);m.rotation.x=rotX;m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;
+}
+function ball(parent,name,x,y,z,r,material){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,10),material);m.name=name;m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;
+}
+function canvasLabel(parent,text,x,y,z,w=.8,h=.16,options={}){
+ const c=document.createElement('canvas');c.width=768;c.height=150;
+ const g=c.getContext('2d');
+ if(options.bg){g.fillStyle=options.bg;g.fillRect(0,0,c.width,c.height)}
+ g.fillStyle=options.color||'#2f6177';g.textAlign='center';g.textBaseline='middle';
+ g.font=`${options.weight||'800'} ${options.size||60}px Arial,sans-serif`;
+ g.fillText(text,384,75,745);
+ const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=2;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
+ m.position.set(x,y,z);parent.add(m);return m;
+}
+function touch(mesh,action,label){
+ // Isolate materials so hover highlighting never recolors the whole machine.
+ mesh.material=mesh.material.clone();
+ mesh.userData.action=action;mesh.userData.tooltip=label;
+ mesh.userData.originalColor=mesh.material.color.clone();
+ mesh.userData.originalEmissive=mesh.material.emissive?.clone()||null;
+ mesh.userData.originalIntensity=mesh.material.emissiveIntensity||0;
+ interactive.push(mesh);return mesh;
+}
+function bolt(parent,x,y,z){
+ const m=cyl(parent,'Fastener',x,y,z,.035,.035,.016,mat.metal,12,Math.PI/2);
+ const slot=cube(parent,'Drive slot',x,y,z+.011,.025,.004,.002,mat.dark,false);return m;
+}
+function buildRoom(){
+ const room=new THREE.Group();scene.add(room);
+ cube(room,'Cleanroom floor',0,-.13,0,100,.2,100,mat.floor,false);
+ cube(room,'Cleanroom rear wall',0,4.15,-6.1,34,10,.13,mat.wall,false);
+ // Light wall panels, coving and a receding cleanroom line grid.
+ for(let i=-7;i<=7;i++){
+  cube(room,'Wall seam',i*2.1,3.8,-5.98,.012,8,.016,mat.bright,false);
+  cube(room,'Floor seam',i*2.1,-.02,0,.012,.005,18,mat.bright,false);
+ }
+ for(let j=-7;j<=7;j++){cube(room,'Floor tile seam',0,-.021,j*1.8,25,.005,.012,mat.bright,false)}
+ cube(room,'Wall horizon',0,1.1,-5.9,30,.08,.08,mat.bright,false);
+ cube(room,'Ceiling light',-3.1,5.96,-3.8,4.2,.07,.6,paint(0xffffff,.01,.18,{emissive:0xe7faff,emissiveIntensity:.9}),false);
+ cube(room,'Ceiling light',3.1,5.96,-3.8,4.2,.07,.6,paint(0xffffff,.01,.18,{emissive:0xe7faff,emissiveIntensity:.9}),false);
+ // Non-interactive neighboring tool cabinets give workstation scale.
+ for(const [x,z,s] of [[-6,-2.3,.88],[6.2,-2.8,.91]]){
+  const unit=new THREE.Group();unit.position.set(x,0,z);unit.scale.setScalar(s);room.add(unit);
+  cube(unit,'Adjacent process tool',0,2.2,0,3.1,4.4,1.95,mat.white);
+  cube(unit,'Adjacent equipment access panel',0,2.5,1,.95,1.6,.04,mat.bright);
+  cube(unit,'Adjacent screen',.9,2.6,1.04,.54,.46,.05,mat.screen);
+  cube(unit,'Adjacent status strip',0,4.22,1.06,2.6,.035,.06,mat.green,false);
+  canvasLabel(unit,'PROCESS MODULE',0,4.46,1.01,1.6,.17,{size:45});
+ }
+}
+function makeMachine(){
+ const tool=new THREE.Group();tool.name='TCB-01 Generic Thermo-Compression Bonder';scene.add(tool);
+ const body=new THREE.Group();body.name='Equipment enclosure';tool.add(body);
+ // Low cabinet, door seams, feet and access latches.
+ cube(body,'Lower enclosure',0,.65,-.13,5.75,1.36,2.44,mat.white);
+ cube(body,'Plinth',0,.135,-.12,5.69,.18,2.47,mat.metal);
+ for(let x of [-2.42,-.9,.82,2.37])cube(body,'Base foot',x,.06,.92,.33,.16,.32,mat.rubber);
+ for(let x of [-1.75,0,1.75]){
+   cube(body,'Access door',x,.75,1.097,1.63,1.03,.045,mat.body);
+   cube(body,'Door inset',x,.72,1.126,1.47,.87,.014,mat.white);
+   cyl(body,'Door latch',x+.55,.79,1.15,.045,.045,.018,mat.metal,18,Math.PI/2);
+ }
+ cube(body,'Cabinet fascia',0,1.26,1.12,5.73,.29,.11,mat.bright);
+ canvasLabel(body,'THERMOCOMPRESSION BONDING WORKSTATION',-1.16,1.29,1.19,2.9,.15,{color:'#3b6478',size:40});
+ // Side uprights, upper enclosure and front brushed metal reveals.
+ cube(body,'Chamber top hood',-.60,4.08,-.1,4.50,.62,2.4,mat.white);
+ cube(body,'Left enclosure column',-2.42,2.64,.05,.54,2.90,2.30,mat.white);
+ cube(body,'Chamber / HMI partition',1.42,2.64,.05,.28,2.90,2.29,mat.white);
+ cube(body,'Right enclosure column',2.6,2.66,.05,.47,2.94,2.32,mat.white);
+ cube(body,'Rear chamber plate',-.55,2.63,-1.03,3.43,2.55,.10,mat.bright);
+ cube(body,'Rear dark pocket',-.55,2.67,-.969,3.20,2.23,.022,paint(0x718f9d,.45,.47));
+ cube(body,'Chamber inner ceiling',-.55,3.76,-.05,3.54,.10,2.1,mat.bright);
+ cube(body,'Chamber glass lower lip',-.55,1.45,1.15,3.95,.10,.14,mat.white);
+ cube(body,'Chamber glass upper lip',-.55,3.85,1.15,3.97,.1,.14,mat.white);
+ for(const x of [-2.19,1.07])cube(body,'Chamber front mullion',x,2.65,1.15,.065,2.39,.12,mat.metal);
+ const glass=cube(body,'Safety glass door',-.55,2.64,1.15,3.18,2.28,.028,mat.glass,false);glass.renderOrder=4;
+ const leftGlass=cube(body,'Glass chamber side',-2.14,2.63,.05,.027,2.26,2.10,mat.glass,false);leftGlass.renderOrder=3;
+ const rightGlass=cube(body,'Glass chamber side',1.07,2.63,.05,.027,2.26,2.10,mat.glass,false);rightGlass.renderOrder=3;
+ const doorHandle=cube(body,'Door pull / chamber focus',1.04,2.52,1.26,.055,.65,.17,mat.metal);
+ touch(doorHandle,'chamber','Bonding chamber 확대');
+ // Header, status light / machine type branding.
+ cube(body,'Header fascia',-.65,4.17,1.17,4.22,.3,.10,mat.white);
+ canvasLabel(body,'TCB  /  01',-1.91,4.185,1.232,1.07,.17,{color:'#20516a',size:73});
+ canvasLabel(body,'PRECISION DIE BONDER',-.46,4.177,1.232,1.97,.13,{color:'#6a91a2',size:49});
+ cube(body,'Top status light green',.85,4.17,1.235,.31,.046,.025,mat.green);
+ // Main chamber interior stage with rails and precision screw details.
+ cube(body,'Chamber internal base',-.55,1.63,.04,3.43,.22,1.80,mat.metal);
+ for(const x of [-1.60,.56]){
+  cube(body,'Stage rail',x,1.76,.07,.10,.10,1.27,mat.dark);
+  cube(body,'Rail top',x,1.825,.07,.05,.035,1.27,mat.bright);
+ }
+ const stage=new THREE.Group();stage.name='XYθ precision stage';stage.position.set(-.38,1.83,.08);tool.add(stage);
+ cube(stage,'Linear XY stage casting',0,-.02,0,2.55,.22,1.35,mat.dark);
+ cube(stage,'Sliding stage cover',0,.112,0,2.33,.083,1.14,mat.metal);
+ for(const z of [-.49,.49])cube(stage,'Stage guide rail',0,.18,z,2.28,.05,.09,mat.bright);
+ cyl(stage,'Rotation platter',0,.176,0,.67,.67,.17,mat.black,48);
+ cyl(stage,'Ceramic heated stage',0,.26,0,.62,.62,.08,mat.gold,48);
+ cube(stage,'BT substrate',0,.335,0,1.43,.16,.94,mat.base);
+ const subPattern=new THREE.Group();stage.add(subPattern);
+ for(const x of [-.38,0,.38])for(const z of [-.18,.18]){
+   cube(subPattern,'ENEPIG pad (schematic thickness)',x,.425,z,.17,.02,.19,mat.gold);
+ }
+ // Fiducial alignment marks on substrate.
+ for(const x of [-.60,.60]){cube(stage,'Substrate fiducial h',x,.43,.33,.15,.01,.022,mat.gold);cube(stage,'Substrate fiducial v',x,.43,.33,.02,.01,.16,mat.gold)}
+ for(const x of [-.95,.95])bolt(stage,x,.17,.50);
+ // Stage calibration lines and encoder details.
+ for(let i=-10;i<=10;i++)cube(stage,'Travel ruler tick',i*.085,.18,-.58,.006,.012,i%5===0?.08:.04,mat.black,false);
+ cube(body,'XYZ actuator module',-1.7,1.86,-.53,.27,.23,.27,mat.dark);
+ canvasLabel(body,'X  /  Y  /  θ',-1.73,1.95,-.32,.63,.10,{color:'#0c384f',size:50});
+ // Vertical Z rails and spindle / load-cell assembly.
+ cube(body,'X-travel gantry beam',-.65,3.61,-.62,2.70,.17,.27,mat.dark);
+ for(const x of [-.87,.16]){
+   cube(body,'Z-guide rail',x,3.14,-.54,.10,1.10,.18,mat.dark);
+   cube(body,'Z-guide steel inset',x,3.16,-.414,.055,1.07,.053,mat.bright);
+ }
+ cyl(body,'Z-axis spindle',-.35,3.28,-.53,.056,.056,1.01,mat.metal,20);
+ cube(body,'Z-axis motor',-.36,3.67,-.53,.48,.36,.4,mat.black);
+ cyl(body,'Motor rotor',-.36,3.90,-.53,.13,.13,.17,mat.metal,24);
+ const head=new THREE.Group();head.name='Moving Z bonding head';head.position.set(-1.40,3.04,-.18);tool.add(head);
+ cube(head,'Head carriage',0,.05,-.27,1.48,.46,.55,mat.metal);
+ cube(head,'Carriage front plate',0,.025,.065,1.12,.48,.14,mat.bright);
+ for(const x of [-.48,.48])bolt(head,x,.05,.15);
+ cube(head,'Load cell body',0,-.30,.06,.60,.20,.43,mat.dark);
+ cube(head,'Load cell face',0,-.30,.3,.51,.14,.04,mat.amber);
+ canvasLabel(head,'LOAD CELL',0,-.29,.327,.43,.08,{color:'#422b12',size:52});
+ cyl(head,'Heater stack',0,-.47,.10,.27,.27,.18,mat.metal,30);
+ cyl(head,'Heated press tool',0,-.58,.10,.18,.21,.13,mat.copper,36);
+ cyl(head,'Vacuum chuck',0,-.66,.10,.15,.15,.045,mat.rubber,36);
+ const heaterGlow=cyl(head,'Heater visual feedback',0,-.49,.10,.286,.286,.028,mat.glow,36);
+ touch(head.children[1],'head','Bonding Head / Z-axis 확대');
+ // Die geometry is a separate independent object for pickup and release.
+ const die=new THREE.Group();die.name='Top die with Cu pillars';tool.add(die);
+ cube(die,'Silicon top die',0,.03,0,1.09,.13,.77,mat.silicon);
+ cube(die,'Top die anodized edge',0,.097,0,1.11,.015,.78,mat.dieEdge);
+ for(const x of [-.31,0,.31])for(const z of [-.18,.18]){
+  cyl(die,'Cu pillar 30um',x,-.065,z,.066,.066,.073,mat.copper,16);
+  cyl(die,'Sn-2.5Ag solder cap 30um',x,-.138,z,.066,.066,.073,mat.gold,20);
+ }
+ for(const x of [-.42,.42])cube(die,'Die fiducial mark',x,.105,.27,.10,.009,.018,mat.bright,false);
+ die.position.set(-1.40,2.22,.13); // Initially on pickup tray.
+ const tray=cube(body,'Die presentation tray',-1.37,1.96,.15,.99,.12,.91,mat.dark);
+ cube(body,'Presentation pocket',-1.37,2.03,.15,.83,.015,.71,mat.black);
+ // Vision camera: optical tube with blue objective and cable trunk.
+ const vision=new THREE.Group();vision.name='Vision alignment camera';vision.position.set(.77,3.18,-.03);tool.add(vision);
+ cube(vision,'Optical camera housing',0,.04,0,.55,.32,.54,mat.black);
+ cyl(vision,'Camera optic mount',0,-.205,.04,.17,.17,.34,mat.metal,28);
+ cyl(vision,'Camera objective',0,-.39,.04,.15,.15,.10,mat.dark,28);
+ cyl(vision,'Camera objective lens',0,-.446,.04,.127,.127,.014,mat.cool,32);
+ cube(vision,'Optic support',.31,.07,-.24,.25,.11,.40,mat.metal);
+ touch(vision.children[0],'vision','Vision Camera / 정렬 열기');
+ cube(body,'Camera cable tray',.8,3.56,-.73,.73,.12,.22,mat.dark);
+ // Physical education-only bonding microscope: left of bonding head, aimed diagonally
+ // toward the package interface. It is NOT an optical view of opaque internal layers.
+ // Existing alignment VISION CAMERA remains untouched.
+ const bondScope=new THREE.Group();
+ bondScope.name='Bonding microscope camera model / educational';
+ bondScope.position.set(-1.53,2.56,.73);
+ tool.add(bondScope);
+ const scopeSupport=paint(0x859da8,.68,.28);
+ const scopeBodyMat=paint(0x273e4c,.31,.30);
+ const scopeLensMat=paint(0x385766,.63,.22);
+ // L-shaped bracket anchored to the chamber's left side: fixed camera, not moving Z-head.
+ cube(bondScope,'Microscope camera support arm',-.32,.13,-.17,.75,.09,.13,scopeSupport);
+ cube(bondScope,'Microscope camera support clamp',-.69,.13,-.17,.17,.27,.19,scopeSupport);
+ cube(bondScope,'Microscope camera neck',0,.16,-.12,.12,.27,.13,scopeSupport);
+ const scopeBody=cube(bondScope,'Bonding microscope camera housing',.04,-.04,0,.34,.25,.28,scopeBodyMat);
+ // Cylinder axis is rotated toward the nominal joint: the camera looks right/down/rear.
+ const lensOrigin=new THREE.Vector3(.11,-.15,-.01);
+ const targetWorld=new THREE.Vector3(-.38,2.17,.08);
+ const lensDirection=targetWorld.clone().sub(bondScope.position.clone().add(lensOrigin)).normalize();
+ const lensAxis=new THREE.Vector3(0,1,0);
+ const lensQ=new THREE.Quaternion().setFromUnitVectors(lensAxis,lensDirection);
+ const lensTube=cyl(bondScope,'Bonding microscope objective tube',lensOrigin.x+lensDirection.x*.14,lensOrigin.y+lensDirection.y*.14,lensOrigin.z+lensDirection.z*.14,.095,.105,.28,scopeLensMat,30);
+ lensTube.quaternion.copy(lensQ);
+ const lensFace=cyl(bondScope,'Bonding microscope objective front lens',lensOrigin.x+lensDirection.x*.29,lensOrigin.y+lensDirection.y*.29,lensOrigin.z+lensDirection.z*.29,.077,.077,.022,mat.cool,30);
+ lensFace.quaternion.copy(lensQ);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.105,.012,8,30),new THREE.MeshStandardMaterial({color:0x9ee8f0,emissive:0x0b728a,emissiveIntensity:.45,metalness:.23,roughness:.36}));
+ ring.name='Microscope lens ring illumination / visual only';
+ ring.position.copy(lensOrigin).addScaledVector(lensDirection,.32);
+ ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),lensDirection);
+ bondScope.add(ring);
+ cube(bondScope,'Microscope camera signal cable',-.17,.31,-.22,.46,.035,.042,mat.dark,false);
+ canvasLabel(bondScope,'BONDING MICROSCOPE',-.12,.43,.14,.84,.105,{color:'#2d6982',size:46});
+ touch(scopeBody,'bond-microscope','접합부 현미경 모형 · Microscope View 열기');
+ touch(lensTube,'bond-microscope','접합부 현미경 렌즈 · Microscope View 열기');
+ touch(lensFace,'bond-microscope','접합부 현미경 렌즈 · Microscope View 열기');
+ // HMI pedestal: actual three-dimensional angled panel, not a dashboard.
+ const mount=new THREE.Group();mount.name='Operator side HMI';mount.position.set(2.08,2.73,1.30);mount.rotation.y=-.09;tool.add(mount);
+ cube(mount,'Touchscreen mount stalk',0,-.64,-.28,.24,.91,.34,mat.metal);
+ const bezel=cube(mount,'HMI metal bezel',0,.0,0,1.27,.92,.18,mat.black);
+ cube(mount,'HMI aluminum trim',0,0,.105,1.19,.85,.018,mat.bright);
+ const screen=cube(mount,'HMI glass touchscreen',0,.035,.119,1.12,.725,.026,mat.screen);
+ touch(screen,'hmi','HMI 터치패널 열기');
+ // Dynamic HMI display texture and protective glass.
+ const screenC=document.createElement('canvas');screenC.width=768;screenC.height=512;
+ const screenTx=new THREE.CanvasTexture(screenC);screenTx.colorSpace=THREE.SRGBColorSpace;
+ const screenPlane=new THREE.Mesh(new THREE.PlaneGeometry(1.10,.715),new THREE.MeshBasicMaterial({map:screenTx,transparent:false}));
+ screenPlane.position.set(0,.035,.139);mount.add(screenPlane);touch(screenPlane,'hmi','HMI 터치패널 열기');
+ cube(mount,'Power stripe',0,-.41,.12,.23,.026,.015,mat.green);
+ // Lower physical knobs and push buttons.
+ const ctrl=new THREE.Group();ctrl.name='Physical manual controls';ctrl.position.set(2.04,1.70,1.43);tool.add(ctrl);
+ cube(ctrl,'Operator control console',0,.05,0,1.43,.52,.48,mat.dark);
+ cube(ctrl,'Console brushed top',0,.235,.13,1.35,.07,.42,mat.bright);
+ const knob1=cyl(ctrl,'Temperature rotary encoder',-.41,.11,.256,.128,.128,.11,mat.black,30,Math.PI/2);
+ const knob2=cyl(ctrl,'Force rotary encoder',.03,.11,.256,.128,.128,.11,mat.black,30,Math.PI/2);
+ for(const [x,label] of [[-.41,'TEMP'],[.03,'FORCE']]){
+  const hub=cyl(ctrl,label+' knob shaft',x,.11,.321,.079,.079,.035,mat.metal,28,Math.PI/2);
+  cube(ctrl,label+' knob tick',x,.18,.348,.018,.04,.013,mat.white,false);
+  canvasLabel(ctrl,label,x,.28,.268,.32,.056,{color:'#1b4e62',size:58});
+ }
+ touch(knob1,'temp-knob','Temperature 노브 · 클릭/드래그');touch(knob2,'force-knob','Force 노브 · 클릭/드래그');
+ const vac=cyl(ctrl,'Vacuum action pushbutton',.47,.115,.282,.108,.108,.105,mat.green,36,Math.PI/2);
+ touch(vac,'vacuum','Vacuum ON / OFF 버튼');canvasLabel(ctrl,'VAC',.46,.288,.268,.35,.065,{color:'#174455',size:52});
+ const estop=cyl(body,'Emergency stop button',2.65,1.41,1.49,.18,.15,.17,mat.red,36,Math.PI/2);
+ cyl(body,'E-stop yellow ring',2.65,1.41,1.375,.24,.24,.035,mat.amber,36,Math.PI/2);
+ touch(estop,'estop','EMERGENCY STOP · 일시 정지/해제');
+ canvasLabel(body,'E-STOP',2.64,1.12,1.50,.52,.095,{color:'#a53f3e',size:54});
+ // Machine vibration isolation, indicator, power and interlock details.
+ cube(body,'Service stack',2.16,3.58,.99,.91,.25,.08,mat.black);
+ canvasLabel(body,'SYSTEM READY',2.16,3.60,1.045,.76,.09,{color:'#bcfbee',size:45});
+ cube(body,'HMI status beacon',2.17,3.77,1.05,.16,.029,.027,mat.green);
+ for(const y of [3.11,3.0,2.89])cube(body,'Cooling air louver',2.6,y,-.9,.18,.04,.58,mat.dark);
+ // Soft floor contact decal.
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(3.3,64),new THREE.MeshBasicMaterial({color:0x608493,transparent:true,opacity:.055,depthWrite:false}));
+ shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-.024,-.11);shadow.scale.set(1.2,.67,1);tool.add(shadow);
+ return {root:tool,body,head,die,stage,heaterGlow,vision,screenC,screenTx,screen,estop,knob1,knob2,vac,glass};
+}
+function drawEquipmentScreen(){
+ if(!machine)return;
+ const c=machine.screenC,ctx=c.getContext('2d'),w=c.width,h=c.height;
+ ctx.fillStyle='#0b2230';ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#132f42';ctx.fillRect(0,0,w,72);
+ ctx.fillStyle='#9de8f7';ctx.font='bold 29px Arial';ctx.fillText('TCB-01  /  LITERATURE RECIPE TRAINING',31,46);
+ ctx.font='bold 19px Arial';ctx.fillStyle='#42dcb2';ctx.textAlign='right';ctx.fillText(state.paused?'● E-STOP':'● SYSTEM READY',w-24,46);ctx.textAlign='left';
+ ctx.fillStyle='#426477';ctx.fillRect(27,101,714,146);
+ const labels=[['JOINT T · MODEL',state.temperature.toFixed(0)+' °C'],['BOND FORCE',state.force.toFixed(1)+' N'],['Z GAP',state.gap.toFixed(2)+' mm']];
+ labels.forEach(([label,value],i)=>{
+   const x=38+i*237;ctx.fillStyle='#8bb7c7';ctx.font='bold 18px Arial';ctx.fillText(label,x,144);
+   ctx.fillStyle='#e7f9ff';ctx.font='bold 36px Arial';ctx.fillText(value,x,207);
+ });
+ ctx.strokeStyle='#345568';ctx.strokeRect(28,284,710,145);
+ ctx.fillStyle='#84afc0';ctx.font='bold 18px Arial';ctx.fillText('ACTIVE SEQUENCE',47,320);
+ ctx.fillStyle='#86edcd';ctx.font='bold 39px Arial';ctx.fillText(stepInfo().label,47,378);
+ ctx.fillStyle=state.vacuum?'#53e0af':'#f3b676';ctx.font='bold 22px Arial';ctx.fillText('VACUUM '+(state.vacuum?'ON':'OFF'),490,373);
+ ctx.fillStyle='#96baca';ctx.font='17px Arial';ctx.fillText('HEAD '+state.headTarget+'C / STAGE '+state.stageTarget+'C · THERMAL MODEL, NOT MEASURED',34,474);
+ machine.screenTx.needsUpdate=true;
+}
+/* ------------------------- linked 3D microscope ------------------------------ */
+function createMicroscope(){
+ const s=new THREE.Scene();s.background=new THREE.Color(0x061927);
+ const c=new THREE.OrthographicCamera(-5,5,2.95,-2.95,.1,100);
+ c.position.set(0,.36,13);c.lookAt(0,-.23,0);
+ s.add(new THREE.HemisphereLight(0xc4f5ff,0x193a4b,2.7));
+ const l=new THREE.DirectionalLight(0xffffff,2.0);l.position.set(-2,3,6);s.add(l);
+ const back=new THREE.Group();s.add(back);
+ for(let i=-5;i<=5;i++){cube(back,'grid vertical',i*.55,-.26,-1.3,.007,5,.008,paint(0x163a50),false);cube(back,'grid horizontal',0,-.26+i*.55,-1.3,11,.007,.008,paint(0x163a50),false)}
+ const um=P.visual.umToMicroWorld;
+ const pitch=CONFIG.specimen.bumpPitchUm*um,diam=CONFIG.specimen.bumpDiameterUm*um;
+ const cuHeight=CONFIG.specimen.cuPillarUm*um,capHeight=CONFIG.specimen.solderCapUm*um;
+ const bottom=new THREE.Group();s.add(bottom);
+ cube(bottom,'BT substrate / thickness schematic',0,-1.53,0,5.50,.50,.80,paint(0x59788c,.30,.43));
+ cube(bottom,'ENEPIG Ni/Pd/Au surface schematic (thickness unknown)',0,-1.245,.02,5.45,.07,.83,mat.gold);
+ const top=new THREE.Group();s.add(top);
+ // top origin 0 when the 30um cap is exactly contacting the pad plane at y=-1.17
+ // Cu and Sn cap 30um each, 75um diameter. Si thickness unmeasured schematic.
+ const dieBase=.52;const cuBottom=dieBase-cuHeight;const capBottom=cuBottom-capHeight;
+ cube(top,'Si die (schematic thickness)',0,dieBase+.20,0,5.35,.40,.75,mat.silicon);
+ cube(top,'Top die optical edge',0,dieBase+.43,0,5.35,.04,.78,mat.dieEdge);
+ const bumps=[];
+ for(let j=-1;j<=1;j++){
+   const x=j*pitch;
+   cyl(bottom,'ENEPIG circular pad (diameter assumed equal to bump)',x,-1.182,.12,diam/2,diam/2,.055,mat.gold,40);
+   const part=new THREE.Group();part.position.set(x,0,.12);top.add(part);
+   const stem=cyl(part,'Cu pillar 30um (A)',0,dieBase-cuHeight/2,0,diam/2,diam/2,cuHeight,mat.copper,44);
+   const solderMaterial=paint(0xb4c4cf,.68,.40);
+   const solder=cyl(part,'Sn-2.5Ag solder cap 30um (A)',0,cuBottom-capHeight/2,0,diam/2,diam/2,capHeight,solderMaterial,44);
+   const line=cyl(part,'Schematic wetting cue, NOT material prediction',0,capBottom+.015,.025,diam*.54,diam*.54,.022,paint(0xffa65c,.12,.48,{transparent:true,opacity:0,emissive:0xff782a,emissiveIntensity:.9}),36);
+   const imc=cyl(part,'IMC reaction cue · educational only',0,capBottom+.018,.04,diam*.51,diam*.51,.010,paint(0xe0b453,.5,.5,{transparent:true,opacity:0}),36);
+   bumps.push({stem,solder,line,imc});
+ }
+ // v4.6: risk overlay, independent of the physically calculated solder meshes.
+ // The overlay indicates an educational risk category, not a measured gap or void.
+ const riskLayer=new THREE.Group();s.add(riskLayer);
+ const riskContact=new THREE.Group();riskLayer.add(riskContact);
+ const riskSpread=new THREE.Group();riskLayer.add(riskSpread);
+ const riskBridge=new THREE.Group();riskLayer.add(riskBridge);
+ const interfaceMat=new THREE.LineDashedMaterial({color:0xf6a275,dashSize:.075,gapSize:.041,transparent:true,opacity:.94,depthTest:false});
+ for(let j=-1;j<=1;j++){
+   const x=j*pitch;
+   const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x-diam*.32,-1.13,.70),new THREE.Vector3(x+diam*.32,-1.13,.70)]);
+   const ln=new THREE.Line(g,interfaceMat);ln.computeLineDistances();ln.renderOrder=45;riskContact.add(ln);
+   const lim=50*um;
+   for(const side of [-1,1]){
+     const g2=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x+side*lim,-1.13,.70),new THREE.Vector3(x+side*lim,-.83,.70)]);
+     const ln2=new THREE.Line(g2,new THREE.LineBasicMaterial({color:0xff9d52,transparent:true,opacity:.84,depthTest:false}));ln2.renderOrder=45;riskSpread.add(ln2);
+   }
+ }
+ for(let j=-.5;j<=.5;j++){
+   const x=j*pitch;
+   const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x-.18,-.92,.72),new THREE.Vector3(x+.18,-.92,.72)]);
+   const ln=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff5757,transparent:true,opacity:.98,depthTest:false}));ln.renderOrder=46;riskBridge.add(ln);
+ }
+ riskLayer.visible=false;
+ // v4.3: remove cross-section annotation labels from the 3D microscope only.
+ // The material identities and dimensions remain available in the simulation code / HMI.
+ return {scene:s,camera:c,top,bumps,dieBase,capBottom,padTopY:-1.154,refGroup:null,riskLayer,riskContact,riskSpread,riskBridge};
+}
+function updateMachineModel(dt){
+ if(!machine)return;
+ const travel=P.visual.headTravelWorld;
+ const picking=state.step===0&&!state.vacuum;
+ const headY=picking?3.04:3.27+(state.gap/P.initialGapMm)*travel;
+ const headX=picking?-1.40:-.36;
+ machine.head.position.y+= (headY-machine.head.position.y)*Math.min(1,dt*5.5);
+ machine.head.position.x+= (headX-machine.head.position.x)*Math.min(1,dt*3.2);
+ // Die transfers from pickup presentation to the head and is left on substrate at release.
+ const dieX=state.vacuum?machine.head.position.x:state.released?machine.stage.position.x:-1.40;
+ const dieY=state.vacuum?machine.head.position.y-.81:state.released?2.45:2.22;
+ machine.die.position.x+=(dieX-machine.die.position.x)*Math.min(1,dt*3.1);
+ machine.die.position.y+=(dieY-machine.die.position.y)*Math.min(1,dt*3.1);
+ machine.die.position.z+=(.10-machine.die.position.z)*Math.min(1,dt*4.2);
+ machine.stage.position.x+=(-.38-state.x*P.visual.stageOffsetWorldPerUm-machine.stage.position.x)*Math.min(1,dt*5);
+ machine.stage.position.z+=(.08-state.y*P.visual.stageOffsetWorldPerUm-machine.stage.position.z)*Math.min(1,dt*5);
+ machine.stage.rotation.y+=((state.t*Math.PI/180)-machine.stage.rotation.y)*Math.min(1,dt*3.0);
+ const heat=clamp((state.temperature-M.ambientTempC)/(320-M.ambientTempC),0,1);
+ machine.heaterGlow.material.opacity=heat*.70;
+ machine.heaterGlow.material.emissiveIntensity=heat*1.7;
+ machine.heaterGlow.scale.x=1+heat*.07;machine.heaterGlow.scale.z=1+heat*.07;
+ machine.vac.material.emissive.setHex(state.vacuum?0x0d9054:0x00110a);
+ machine.vac.material.emissiveIntensity=state.vacuum?.85:.10;
+ // Visual feedback for the real operator's force/heat knobs.
+ machine.knob1.rotation.z=(state.headTarget-E.headTemperatureC.min)/(E.headTemperatureC.max-E.headTemperatureC.min)*.95;
+ machine.knob2.rotation.z=(state.forceTarget-E.totalForceN.min)/(E.totalForceN.max-E.totalForceN.min)*.95;
+}
+/* v4.5 · physics-informed reduced-order model, NOT calibrated to Hyun's time-resolved compression.
+ * Sources of governing concepts: Josell et al. (2002), NIST, Surface Evolver
+ * capillary energy/load model; Stefan Reynolds squeeze-film law (parallel-plate limit).
+ * Material proxies (NOT Sn-2.5Ag measured): gamma=.431 N/m, mu=.002 Pa s.
+ * **UNMEASURED ASSUMPTIONS**: Ncontact=2000; fraction carried by bumps η=0.05;
+ * HOLD force-servo Z speed limit=0.6 um/s; mechanical stop h=12 um; fully pinned
+ * top/bottom contact lines of radius 37.5 um; partially molten mobility beta^2.
+ * Actual load distribution, wetting angle, dynamic contact lines, servo dynamics,
+ * and solder geometry were NOT reported, so these numeric predictions are illustrative.
+ * The SEM photo cannot validate the time series. Never label these predictions measured.
+ */
+const TCBPhysicalBonding=(()=>{
+ const defaults=Object.freeze({Ncontact:2000,loadShare:0.05,holdSpeedUmS:0.60,
+   viscosityPaS:0.002,surfaceTensionNm:0.431,minHeightUm:12.0,
+   initialHeightUm:30.0,initialDiameterUm:75.0});
+ const H=defaults.initialHeightUm,R=defaults.initialDiameterUm/2;
+ const area0=Math.PI*R*R,volumeUm3=area0*H;
+ const table=[];
+ function profile(h){
+   const b= -4*R/Math.PI+Math.sqrt(Math.pow(4*R/Math.PI,2)+2*(volumeUm3/(Math.PI*h)-R*R));
+   return {h,b,r:z=>R+b*Math.sin(Math.PI*z/h)};
+ }
+ function shapeAt(h){
+   const p=profile(h);let sum=0;
+   // Simpson integration of sidewall surface of volume-preserving pinned-edge profile.
+   const count=40,dz=h/count;
+   for(let j=0;j<=count;j++){
+     const z=dz*j,r=p.r(z),rp=p.b*Math.PI/h*Math.cos(Math.PI*z/h);
+     sum+=(j===0||j===count?1:j%2?4:2)*2*Math.PI*r*Math.sqrt(1+rp*rp);
+   }
+   return {h,areaUm2:sum*dz/3,profile:p,diamEquivalentUm:2*Math.sqrt(volumeUm3/(Math.PI*h))};
+ }
+ for(let k=0;k<=180;k++)table.push(shapeAt(12+k*.1));
+ function areaAt(h){
+   const i=Math.max(0,Math.min(179,Math.floor((h-12)*10)));
+   const w=Math.max(0,Math.min(1,(h-table[i].h)/.1));
+   return table[i].areaUm2*(1-w)+table[i+1].areaUm2*w;
+ }
+ function derivativeArea(h){
+   const dh=.06;
+   return (areaAt(Math.min(30,h+dh))-areaAt(Math.max(12,h-dh)))/
+     Math.max(1e-9,Math.min(30,h+dh)-Math.max(12,h-dh));
+ }
+ function equilibriumHeight(forceBumpN,gamma){
+   // Minimum of total potential: E = gamma * free sidewall area + F_bump * height.
+   // Fixed contact area has constant energy for a pinned contact-line model.
+   let min=Infinity,best=H;
+   for(const p of table){
+     const e=gamma*p.areaUm2*1e-12+forceBumpN*p.h*1e-6;
+     if(e<min){min=e;best=p.h;}
+   }
+   return best;
+ }
+ function simulate(thermalSamples,forceTotalN,options={}){
+   const c={...defaults,...options};
+   if(!Array.isArray(thermalSamples)||thermalSamples.length<2)throw Error('Physical model needs thermal samples');
+   const forceBumpN=c.loadShare*forceTotalN/c.Ncontact;
+   const hEq=equilibriumHeight(forceBumpN,c.surfaceTensionNm);
+   let h=H,flowTimeS=0;
+   const results=[];
+   for(let i=0;i<thermalSamples.length;i++){
+     const p=thermalSamples[i], beta=Math.max(0,Math.min(1,p.liquidFraction));
+     if(i>0){
+       const dt=Math.max(0,p.t-thermalSamples[i-1].t);
+       // Partial-melt mobility is a declared educational assumption, not measured rheology.
+       const mobility=beta*beta;
+       if(dt>0 && mobility>0 && h>hEq+1e-9){
+         const capillaryDerivativeN=c.surfaceTensionNm*derivativeArea(h)*1e-6;
+         const driveN=Math.max(0,forceBumpN+capillaryDerivativeN);
+         const rEqM=Math.sqrt(volumeUm3/(Math.PI*h))*1e-6;
+         const hM=h*1e-6;
+         const reynoldsVelocityMS=2*driveN*Math.pow(hM,3)/
+           (3*Math.PI*c.viscosityPaS*Math.pow(rEqM,4));
+         const liquidVelocityUmS=Math.max(0,reynoldsVelocityMS*1e6);
+         const limitedVelocity=Math.min(liquidVelocityUmS,c.holdSpeedUmS)*mobility;
+         const change=Math.min(h-hEq,limitedVelocity*dt);
+         h-=change;
+         if(change>0)flowTimeS+=dt;
+       }
+     }
+     results.push({t:p.t,hUm:h,diamUm:2*Math.sqrt(volumeUm3/(Math.PI*h)),
+       reductionPct:100*(1-h/H),liquidFraction:beta,joint:p.joint,
+       reachedEquilibrium:beta>0.001 && h<=hEq+0.05, flowTimeS});
+   }
+   return {samples:results,final:results[results.length-1],equilibriumHeightUm:hEq,
+     forceBumpN,params:c,volumeUm3};
+ }
+ function sampleAt(sim,time){
+   const p=sim.samples,t=Math.max(0,Math.min(time,p[p.length-1].t));
+   let lo=0,hi=p.length-1;
+   while(hi-lo>1){const m=(lo+hi)>>1;if(p[m].t<t)lo=m;else hi=m;}
+   const a=p[lo],b=p[hi];if(hi===lo||t<=a.t)return a;
+   if(t>=b.t)return b;
+   const f=(t-a.t)/(b.t-a.t),h=a.hUm+(b.hUm-a.hUm)*f;
+   return {t,hUm:h,diamUm:2*Math.sqrt(volumeUm3/(Math.PI*h)),
+    reductionPct:100*(1-h/H),liquidFraction:a.liquidFraction+(b.liquidFraction-a.liquidFraction)*f,
+    reachedEquilibrium: b.reachedEquilibrium && h<=sim.equilibriumHeightUm+0.05,
+    flowTimeS:a.flowTimeS+(b.flowTimeS-a.flowTimeS)*f};
+ }
+ function uncertainty(thermalSamples,F){
+   // Bracket unverified force distribution and control response; not a statistical CI.
+   const cases=[];
+   for(const Ncontact of [1000,4000])
+     for(const loadShare of [.03,.10])
+       for(const holdSpeedUmS of [.3,1.2])
+         cases.push({Ncontact,loadShare,holdSpeedUmS});
+   const vals=cases.map(c=>simulate(thermalSamples,F,c).final.reductionPct);
+   return {minPct:Math.min(...vals),maxPct:Math.max(...vals)};
+ }
+ return {defaults,profile,simulate,sampleAt,uncertainty,shapeAt,volumeUm3};
+})();
+
+/* v4.6 DEFECT-RISK EDUCATION LAYER — not validated failure criteria.
+ * Literature context: Hyun et al. (2023) geometry Ø75 um, pitch 130 um;
+ * a separate TC/NCP study (Cheung et al., 2012) discusses 2–3 um vertical
+ * deformation and ~2s molten dwell; different materials, size & process, so
+ * 3/30=10%, 15% borderline and 2s are NOT Hyun acceptance criteria.
+ * 100 um = 130 um pitch - ASSUMED 30 um desired clearance (not measured).
+ * 130 um nominal geometric contact assumes aligned symmetric identical neighbors.
+ * Temperature, force, time enter exclusively through the existing thermal +
+ * physical models. Geometry values are derived from the existing profile.
+ */
+const TCBDefectRisk=(()=>{
+ const assumptions=Object.freeze({minDeformationPct:10,borderlinePct:15,minFullMeltDwellS:2,
+   desiredClearanceUm:30,pitchUm:130});
+ function evaluate(thermal,physical,recipe={}){
+   if(!thermal||!physical)return null;
+   const tBond=physical.final.t;
+   const result=physical.final;
+   const h= result.hUm;
+   const phi=TCBPhysicalBonding.profile(h);
+   // The largest bulge occurs at z=h/2 for b>=0, not at the equivalent cylinder radius.
+   const dmax=2*(physical.params.initialDiameterUm/2+Math.max(0,phi.b));
+   const gap=assumptions.pitchUm-dmax;
+   const tFull=Number.isFinite(thermal.fullMeltS)&&thermal.fullMeltS<=tBond ?thermal.fullMeltS:null;
+   const peakBeta=Math.max(...thermal.samples.map(p=>Math.max(0,Math.min(1,p.liquidFraction))));
+   const maxTemp=thermal.peakJointC;
+   const moltenDwellS=tFull===null?0:Math.max(0,tBond-tFull);
+   const reasons=[];
+   const add=(code,title,description,action,kind)=>reasons.push({code,title,description,action,kind});
+   if(tFull===null){
+     if(peakBeta<=.001)add('unmelted','미용융 위험','전체 HOLD 구간에서 액체 솔더가 형성되지 않았습니다.','Head/Stage 설정온도와 본딩 시간을 재검토하세요.','failure');
+     else add('partial','불완전 용융 위험','일부 용융은 나타났지만 완전 용융에는 도달하지 못했습니다.','접합부 온도 및 가열시간을 확인하세요.','failure');
+   }else if(moltenDwellS<assumptions.minFullMeltDwellS){
+     add('short-dwell','용융 후 유지시간 부족',`완전 용융 후 ${moltenDwellS.toFixed(2)}초만 유지되었습니다. 교육용 참고기준은 2초입니다.`,
+       '본딩 시간을 늘렸을 때 과잉 압출 위험도 함께 확인하세요.','failure');
+   }
+   if(result.reductionPct<assumptions.minDeformationPct){
+     add('low-compression','압축 부족 위험',`솔더 높이 감소율 ${result.reductionPct.toFixed(1)}%가 교육용 10% 기준 미만입니다.`,
+       '용융이 충분한지 먼저 확인하고, 하중·시간 변화가 높이에 미치는 영향을 비교하세요.','failure');
+   }else if(result.reductionPct<assumptions.borderlinePct){
+     add('borderline','접합 경계 영역',`높이 감소율 ${result.reductionPct.toFixed(1)}%는 교육용 경계 10~15% 구간입니다.`,
+       '온도·하중·시간의 민감도를 비교하여 여유를 확인하세요.','borderline');
+   }
+   if(dmax>=assumptions.pitchUm){
+     add('bridging','인접 범프 접촉 위험',`모델 최대 직경 ${dmax.toFixed(1)} µm가 피치 130 µm에 도달하여 범프 사이의 기하학적 간격이 0 이하입니다.`,
+       '접합 하중 또는 용융 상태에서의 압착시간을 줄이는 방법을 검토하세요.','bridging');
+   }else if(dmax>=assumptions.pitchUm-assumptions.desiredClearanceUm){
+     add('squeeze','솔더 과잉 압출 위험',`모델 최대 직경 ${dmax.toFixed(1)} µm가 교육용 허용 100 µm를 넘었습니다.`,
+       'Total Force를 낮추거나 Bonding Time을 줄이고 용융 상태를 확인하세요.','squeeze');
+   }
+   // Context only; the published case had 35 s, different geometry and flux conditions.
+   const validationWarning=Math.abs((recipe.head??0)-320)<=5&&Math.abs((recipe.stage??0)-80)<=5&&
+     Math.abs((recipe.force??0)-10)<=1;
+   const has=(kind)=>reasons.some(r=>r.kind===kind);
+   const status=has('bridging')?'bridging':has('failure')?'bonding-risk':has('squeeze')?'squeeze':has('borderline')?'borderline':'candidate';
+   const labels={bridging:'BRIDGING RISK', 'bonding-risk':'BONDING FAILURE RISK',squeeze:'SQUEEZE-OUT RISK',borderline:'BORDERLINE',candidate:'ACCEPTABLE GEOMETRY CANDIDATE'};
+   const levels={bridging:'critical','bonding-risk':'danger',squeeze:'danger',borderline:'warning',candidate:'ok'};
+   return {status,label:labels[status],level:levels[status],reasons,
+     recipe:{...recipe},hUm:h,reductionPct:result.reductionPct,diameterMaxUm:dmax,
+     clearanceUm:gap,peakBeta,peakJointC:maxTemp,fullMeltS:tFull,moltenDwellS,
+     meltStatus:tFull!==null?'FULL MELT':peakBeta>.001?'PARTIAL MELT':'NO MELT',
+     validationWarning,assumptions};
+ }
+ return {evaluate,assumptions};
+})();
+function riskSummaryText(a){return !a?'미계산':a.reasons.length?a.reasons.map(r=>r.title).join(' · '):'현 모델에서 지정된 교육용 위험 경계에 해당하지 않음';}
+function showDefectOnHoldCompletion(){
+ const a=state.defectResult;
+ if(!a || state.defectAlertShown || state.step<6)return;
+ state.defectAlertShown=true;
+ showDefectModal(a);
+}
+function escapeText(x){return String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function showDefectModal(a=state.defectResult){
+ // v4.7: The final result is not disclosed until HOLD has actually finished.
+ if(!a || state.step<6)return;
+ const heading={bridging:'CRITICAL — SOLDER BRIDGING RISK',
+  'bonding-risk':'WARNING — BONDING FAILURE RISK',
+  squeeze:'WARNING — SOLDER SQUEEZE-OUT RISK',
+  borderline:'BONDING RESULT — BORDERLINE',
+  candidate:'BONDING RESULT — ACCEPTABLE'};
+ const candidate=a.status==='candidate', borderline=a.status==='borderline';
+ el('defect-alert-title').textContent=heading[a.status]||'BONDING RESULT';
+ el('defect-alert-subtitle').textContent=candidate?'교육용 정상 형상 후보 · 실제 접합 성공 검증 아님':
+   'HOLD 종료 후 교육용 모델 판정 · 실제 결함 확인 아님';
+ el('defect-dialog').dataset.level=a.level;
+ el('defect-alert-icon').textContent=candidate?'✓':borderline?'ⓘ':'⚠';
+ const primary=a.reasons[0];
+ let issue,advice;
+ if(a.status==='bridging'){
+  issue=`계산된 솔더 직경 ${a.diameterMaxUm.toFixed(1)} µm가 범프 피치 130 µm에 도달해 인접 범프 접촉 위험이 있습니다.`;
+  advice='Total Force 또는 용융 중 압착시간을 줄이고 범프 간격을 확인하세요.';
+ }else if(a.status==='squeeze'){
+  issue=`최대 확산 직경 ${a.diameterMaxUm.toFixed(1)} µm가 교육용 한계 100 µm 이상으로 측면 압출 위험이 있습니다.`;
+  advice='Total Force 또는 Bonding Time을 줄이고 용융 상태를 확인하세요.';
+ }else if(a.status==='bonding-risk'){
+  const main=primary?.description||'용융·유지시간·압축률 조건이 충분하지 않을 수 있습니다.';
+  issue=main;
+  advice=(a.reasons.some(r=>r.code==='unmelted'||r.code==='partial'))?
+   'Head/Stage 온도와 Bonding Time을 검토하세요.':'용융시간을 먼저 확인하고 Total Force·Bonding Time을 조정하세요.';
+ }else if(borderline){
+  issue=`압축률 ${a.reductionPct.toFixed(1)}%가 교육용 경계 구간(10~15%)입니다.`;
+  advice='용융 상태와 Force·Bonding Time의 영향을 비교해 조건 여유를 확인하세요.';
+ }else{
+  issue='완전 용융·유지시간·압축 형상이 현 교육용 위험 경계 안에 있습니다.';
+  advice='다른 레시피와 비교하여 세 변수에 따른 압축률과 솔더 확산을 관찰하세요.';
+ }
+ const otherReasons=a.reasons.filter(r=>r!==primary).map(r=>r.title);
+ const reasonsNote=otherReasons.length?`<span class="result-other">추가 경고: ${escapeText(otherReasons.join(' · '))}</span>`:'';
+ const warningNote=a.validationWarning?'<div class="result-validation">MODEL VALIDATION WARNING: 유사 시편의 320/80°C 조건에서 문헌상 미접합 사례가 있습니다. 해당 시편의 확정 판정은 아닙니다.</div>':'';
+ el('defect-dialog-body').innerHTML=`
+  <div class="result-recipe"><span class="result-eyebrow">CURRENT RECIPE</span>Head ${escapeText(a.recipe.head)}°C · Stage ${escapeText(a.recipe.stage)}°C · Force ${escapeText(a.recipe.force)} N · Time ${escapeText(a.recipe.time)} s</div>
+  <div class="result-stats">
+    <div class="result-stat">FINAL SOLDER HEIGHT<b>${a.hUm.toFixed(2)} µm</b></div>
+    <div class="result-stat">HEIGHT REDUCTION<b>${a.reductionPct.toFixed(1)}%</b></div>
+    <div class="result-stat">MAX SOLDER DIAMETER<b>${a.diameterMaxUm.toFixed(1)} µm</b></div>
+    <div class="result-stat">REMAINING CLEARANCE<b>${a.clearanceUm.toFixed(1)} µm</b></div>
+  </div>
+  <div class="result-explanation">
+    <div><span class="result-eyebrow">${candidate?'판정 결과':'발생 위험 · 원인'}</span><p>${escapeText(issue)}</p>${reasonsNote}</div>
+    <div><span class="result-eyebrow">${candidate?'학습 안내':'개선 방향'}</span><p>${escapeText(advice)}</p></div>
+  </div>
+  ${warningNote}
+  <p class="result-disclaimer">교육용 모델의 ${candidate?'정상 형상 후보':'위험'} 예측이며 실제 접합 성공·불량을 보증하지 않습니다. 상세 가정: HMI의 MODEL INFORMATION.</p>`;
+ el('defect-modal').classList.remove('hidden');
+ el('defect-modal').setAttribute('aria-hidden','false');
+ el('defect-alert-close').focus();
+}
+function hideDefectModal(){const modal=el('defect-modal');if(!modal)return;
+ modal.classList.add('hidden');modal.setAttribute('aria-hidden','true');}
+function referenceSettings(){return {headSetC:R.headSettingC,stageSetC:R.stageSettingC,bondTimeS:R.bondingTimeS,headRiseS:3};}
+function refreshPhysicalCalculation(){
+ if(!thermalSim){physicalSim=null;physicalUncertainty=null;state.defectPreview=null;return;}
+ physicalSim=TCBPhysicalBonding.simulate(thermalSim.samples,state.forceTarget);
+ state.defectPreview=TCBDefectRisk.evaluate(thermalSim,physicalSim,{head:state.headTarget,stage:state.stageTarget,force:state.forceTarget,time:state.bondTime});
+ if(!referencePhysicalSim){
+   const base=TCBThermal.simulate(referenceSettings());
+   referencePhysicalSim=TCBPhysicalBonding.simulate(base.samples,R.totalForceN);
+ }
+ physicalUncertainty=TCBPhysicalBonding.uncertainty(thermalSim.samples,state.forceTarget);
+ // Sensitivity-only comparison: Ncontact=50 is a hypothetical array size, NOT a
+ // claim about the Hyun specimen. Other model parameters remain unchanged.
+ defectAssumptionCases=[0.3,0.6,1.2].map(speed=>{
+   const alt=TCBPhysicalBonding.simulate(thermalSim.samples,state.forceTarget,{Ncontact:50,holdSpeedUmS:speed});
+   const risk=TCBDefectRisk.evaluate(thermalSim,alt,{head:state.headTarget,stage:state.stageTarget,force:state.forceTarget,time:state.bondTime});
+   return {speed,compression:risk.reductionPct,status:risk.label};
+ });
+ // One-variable-at-a-time END-POINT contrasts: all use the same physical assumptions.
+ const forceLo=TCBPhysicalBonding.simulate(thermalSim.samples,6).final.reductionPct;
+ const forceHi=TCBPhysicalBonding.simulate(thermalSim.samples,14).final.reductionPct;
+ const run=(head,stage,time)=>{
+   const therm=TCBThermal.simulate({headSetC:head,stageSetC:stage,bondTimeS:time,headRiseS:3});
+   return TCBPhysicalBonding.simulate(therm.samples,state.forceTarget).final.reductionPct;
+ };
+ physicalSensitivity={forcePp:forceHi-forceLo,
+   timePp:run(state.headTarget,state.stageTarget,30)-run(state.headTarget,state.stageTarget,10),
+   headPp:run(350,state.stageTarget,state.bondTime)-run(250,state.stageTarget,state.bondTime),
+   stagePp:run(state.headTarget,150,state.bondTime)-run(state.headTarget,50,state.bondTime)};
+ if(microscope)rebuildComparisonOverlay();
+}
+function currentPhysicalShape(){
+ if(!physicalSim)return null;
+ const elapsed=state.step<5?0:Math.min(state.holdElapsed,state.bondTime);
+ return TCBPhysicalBonding.sampleAt(physicalSim,elapsed);
+}
+function captureSolderShapeAtHoldEnd(){
+ if(!microscope || !microscope.bumps.length)return null;
+ return {topY:microscope.top.position.y,
+   hUm:currentPhysicalShape()?.hUm??30,
+   bumps:microscope.bumps.map(b=>({solderY:b.solder.position.y,
+     lineY:b.line.position.y,imcY:b.imc.position.y}))};
+}
+function setSolderSurfaceGeometry(bump,hUm){
+ if(Number.isFinite(bump.renderHUm)&&Math.abs(bump.renderHUm-hUm)<0.025)return;
+ const phys=TCBPhysicalBonding.profile(hUm),um=P.visual.umToMicroWorld;
+ const points=[];
+ for(let i=0;i<=28;i++){
+   const z=hUm*i/28;
+   points.push(new THREE.Vector2(phys.r(z)*um,(z-hUm/2)*um));
+ }
+ const geom=new THREE.LatheGeometry(points,40);
+ if(bump.solder.geometry)bump.solder.geometry.dispose();
+ bump.solder.geometry=geom;
+ bump.solder.scale.set(1,1,1);
+ bump.renderHUm=hUm;
+}
+function rebuildComparisonOverlay(){
+ if(!microscope || !referencePhysicalSim)return;
+ if(microscope.refGroup){microscope.scene.remove(microscope.refGroup);
+   microscope.refGroup.traverse(obj=>{if(obj.geometry)obj.geometry.dispose();if(obj.material)obj.material.dispose();});}
+ const group=new THREE.Group();group.name='Reference final outline / same world scale';
+ const h=referencePhysicalSim.final.hUm, um=P.visual.umToMicroWorld;
+ const profile=TCBPhysicalBonding.profile(h);
+ const color=new THREE.LineBasicMaterial({color:0x71eaff,transparent:true,opacity:.74,depthTest:false});
+ const yBase=microscope.padTopY,zFace=.67;
+ const makeLine=(arr)=>{const g=new THREE.BufferGeometry().setFromPoints(arr.map(p=>new THREE.Vector3(...p)));
+   const line=new THREE.LineLoop(g,color.clone());line.renderOrder=60;group.add(line);};
+ for(let j=-1;j<=1;j++){
+   const cx=j*CONFIG.specimen.bumpPitchUm*um;
+   const outline=[];
+   for(let i=0;i<=28;i++){const v=i/28;outline.push([cx-profile.r(h*v)*um,yBase+v*h*um,zFace]);}
+   for(let i=28;i>=0;i--){const v=i/28;outline.push([cx+profile.r(h*v)*um,yBase+v*h*um,zFace]);}
+   makeLine(outline);
+   const top=yBase+h*um;
+   const cu=CONFIG.specimen.cuPillarUm*um;
+   const r=CONFIG.specimen.bumpDiameterUm/2*um;
+   makeLine([[cx-r,top,zFace],[cx+r,top,zFace],[cx+r,top+cu,zFace],[cx-r,top+cu,zFace]]);
+ }
+ const dieBottom=yBase+(h+CONFIG.specimen.cuPillarUm)*um;
+ makeLine([[-2.675,dieBottom,zFace],[2.675,dieBottom,zFace],
+  [2.675,dieBottom+.40,zFace],[-2.675,dieBottom+.40,zFace]]);
+ microscope.scene.add(group);microscope.refGroup=group;
+ group.visible=state.compareReference;
+}
+function updateMicroscopeModel(dt){
+ if(!microscope)return;
+ microscope.top.visible=state.vacuum||state.released;
+ if(microscope.refGroup)microscope.refGroup.visible=state.compareReference && microscope.top.visible;
+ const risk=state.step>=6?state.defectResult:null;
+ if(microscope.riskLayer){
+   microscope.riskLayer.visible=!!risk&&microscope.top.visible;
+   microscope.riskContact.visible=!!risk&&risk.reasons.some(r=>r.kind==='failure'||r.kind==='borderline');
+   microscope.riskSpread.visible=!!risk&&risk.reasons.some(r=>r.kind==='squeeze'||r.kind==='bridging');
+   microscope.riskBridge.visible=!!risk&&risk.reasons.some(r=>r.kind==='bridging');
+ }
+ const frozen=state.step>=6?state.frozenSolderShape:null;
+ const thermalLiquid=clamp(state.liquidFraction,0,1);
+ const physical=frozen ?{hUm:frozen.hUm} :currentPhysicalShape();
+ // Solid and pre-HOLD: no molten-liquid squeeze compression is predicted.
+ const hUm=physical?.hUm??30;
+ const originalWorld=CONFIG.specimen.solderCapUm*P.visual.umToMicroWorld;
+ const currentWorld=hUm*P.visual.umToMicroWorld;
+ const loss=originalWorld-currentWorld;
+ const gap=state.gap*P.visual.microGapWorldPerMm;
+ const x=state.x*P.visual.umToMicroWorld,z=state.y*P.visual.umToMicroWorld;
+ const meltColor=new THREE.Color(0xe9c9a7),solidColor=new THREE.Color(0xb4c4cf);
+ const conceptualIMC=state.gap<=0.00001 && thermalLiquid>.001 && state.step>=5
+  ?clamp((state.thermalCurrentTime-(thermalSim?.firstMeltS||0))/Math.max(1,state.bondTime),0,1):0;
+ microscope.bumps.forEach((bump,index)=>{
+   const actualH=frozen?.hUm??hUm;
+   setSolderSurfaceGeometry(bump,actualH);
+   const defaultCenter=microscope.capBottom+originalWorld/2;
+   bump.solder.position.y=defaultCenter+loss/2;
+   bump.line.position.y=microscope.capBottom+.015+loss;
+   bump.imc.position.y=microscope.capBottom+.018+loss;
+   // Existing material, color and visual melting cues: untouched.
+   bump.solder.material.color.copy(solidColor).lerp(meltColor,thermalLiquid);
+   bump.solder.material.roughness=.40-.25*thermalLiquid;
+   bump.solder.material.metalness=.68+.14*thermalLiquid;
+   bump.line.material.opacity=state.gap<=.00001?thermalLiquid*.45:0;
+   const diameter=physicalSim?2*Math.sqrt(TCBPhysicalBonding.volumeUm3/(Math.PI*actualH)):75;
+   bump.line.scale.x=diameter/75;
+   bump.line.scale.z=diameter/75;
+   bump.imc.material.opacity=conceptualIMC*.56;
+   bump.imc.scale.x=1+conceptualIMC*.07;
+   bump.imc.scale.z=1+conceptualIMC*.07;
+ });
+ const targetY=frozen ? frozen.topY :microscope.padTopY-microscope.capBottom+gap-loss;
+ microscope.top.position.x+=(x-microscope.top.position.x)*Math.min(1,dt*5);
+ microscope.top.position.y=targetY;
+ microscope.top.position.z+=(z-microscope.top.position.z)*Math.min(1,dt*5);
+ microscope.top.rotation.z+=((state.t*Math.PI/180)-microscope.top.rotation.z)*Math.min(1,dt*5);
+}
+/* ------------------------- UI & first-person interaction --------------------- */
+function installUI(){
+ el('btn-hmi').addEventListener('click',()=>openHMI());
+ el('btn-chamber').addEventListener('click',()=>{
+   if(state.focus==='chamber'){focusView('home');return}
+   el('hmi').classList.add('hidden');focusView('chamber');
+ });
+ el('btn-reset').addEventListener('click',resetAll);
+ el('finish-restart').addEventListener('click',resetAll);
+ el('finish-risk').addEventListener('click',()=>showDefectModal(state.defectResult));
+ el('hmi-close').addEventListener('click',closeHMI);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+ el('vac-on').addEventListener('click',turnVacuumOn);
+ el('vac-off').addEventListener('click',turnVacuumOff);
+ el('vision-on').addEventListener('click',turnVisionOn);
+ document.querySelectorAll('[data-jog]').forEach(b=>b.addEventListener('click',()=>jog(b.dataset.jog[0],b.dataset.jog.endsWith('+')?1:-1)));
+ el('z-down').addEventListener('click',()=>zJog(-1));
+ el('z-up').addEventListener('click',()=>zJog(1));
+ el('head-slider').addEventListener('input',e=>setRecipe('head',Number(e.target.value)));
+ el('stage-slider').addEventListener('input',e=>setRecipe('stage',Number(e.target.value)));
+ el('force-slider').addEventListener('input',e=>setRecipe('force',Number(e.target.value)));
+ el('time-slider').addEventListener('input',e=>setRecipe('time',Number(e.target.value)));
+ el('vz-slider').addEventListener('input',e=>setApproachSpeed(Number(e.target.value)));
+ el('load-reference').addEventListener('click',loadReference);
+ el('apply-recipe').addEventListener('click',applyReference);
+ el('demo-fast').addEventListener('change',e=>{state.demoFast=e.target.checked;record('demo-fast',state.demoFast);updateUI()});
+ el('compare-reference').addEventListener('change',e=>{state.compareReference=e.target.checked;if(microscope?.refGroup)microscope.refGroup.visible=state.compareReference;updateUI();});
+ el('result-review').addEventListener('click',()=>showDefectModal(state.defectResult));
+ el('defect-alert-close').addEventListener('click',hideDefectModal);
+ el('defect-alert-x').addEventListener('click',hideDefectModal);
+ el('hold-start').addEventListener('click',startHold);
+ el('cool-start').addEventListener('click',startCool);
+ el('magnifier').addEventListener('click',openMicro);
+ el('micro-expand').addEventListener('click',()=>state.microFull?collapseMicro():fullMicro());
+ el('micro-close').addEventListener('click',closeMicro);
+ el('micro-reopen').addEventListener('click',()=>openMicro());
+ el('micro-scrim').addEventListener('click',collapseMicro);
+ el('micro-canvas').addEventListener('click',()=>{if(!state.microFull)fullMicro()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!el('defect-modal').classList.contains('hidden'))hideDefectModal();else if(state.microFull)collapseMicro();else if(state.microOpen)closeMicro();else if(!el('hmi').classList.contains('hidden'))closeHMI();else focusView('home')}});
+ window.addEventListener('resize',onResize);
+}
+function focusUI(){el('btn-chamber').textContent=state.focus==='chamber'?'← BACK TO WORKSTATION':'◎ CHAMBER'}
+function pickAt(e){
+ const box=renderer.domElement.getBoundingClientRect();
+ if(box.width<=0)return null;
+ pointer.x=(e.clientX-box.left)/box.width*2-1;
+ pointer.y=-(e.clientY-box.top)/box.height*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(interactive,false);
+ return hits.length?hits[0].object:null;
+}
+function setHover(mesh,e){
+ if(hovered!==mesh){
+   if(hovered){
+     hovered.material.color.copy(hovered.userData.originalColor);
+     if(hovered.material.emissive&&hovered.userData.originalEmissive){
+       hovered.material.emissive.copy(hovered.userData.originalEmissive);
+       hovered.material.emissiveIntensity=hovered.userData.originalIntensity;
+     }
+   }
+   if(mesh){
+     if(mesh.material.emissive){mesh.material.emissive.setHex(0x16aace);mesh.material.emissiveIntensity=.58}
+     else mesh.material.color.setHex(0x6ed1f1);
+   }
+ }
+ hovered=mesh;
+ renderer.domElement.classList.toggle('is-hot',!!mesh);
+ if(mesh){
+   el('tooltip').textContent=mesh.userData.tooltip||mesh.userData.action;
+   el('tooltip').style.left=e.clientX+'px';el('tooltip').style.top=e.clientY+'px';
+   el('tooltip').classList.add('show');
+ }else el('tooltip').classList.remove('show');
+}
+function setup3DInput(){
+ const dom=renderer.domElement;
+ dom.addEventListener('pointermove',e=>{
+  if(dragObject&&mouseDown){
+   const dy=mouseDown.y-e.clientY;
+   const delta=dy-mouseDown.lastDy;
+   if(Math.abs(delta)>2){
+     mouseDown.dragged=true;
+     if(state.step===4){
+       const key=dragObject.userData.action==='temp-knob'?'head':'force';
+       const inc=key==='head'?E.headTemperatureC.step:E.totalForceN.step;
+       const val=key==='head'?state.headTarget:state.forceTarget;
+       const bounds=key==='head'?E.headTemperatureC:E.totalForceN;
+       const steps=Math.trunc(delta/6);
+       if(steps!==0){setRecipe(key,clamp(val+steps*inc,bounds.min,bounds.max));mouseDown.lastDy+=steps*6}
+     }
+   }
+   return;
+  }
+  if(mouseDown&&!mouseDown.action){
+   const dx=e.clientX-mouseDown.x,dy=e.clientY-mouseDown.y;
+   if(Math.abs(dx)+Math.abs(dy)>3)mouseDown.dragged=true;
+   if(mouseDown.dragged){lookYaw=clamp(mouseDown.yaw+dx*.0019,-.22,.22);lookPitch=clamp(mouseDown.pitch+dy*.0012,-.12,.12)}
+   return;
+  }
+  setHover(pickAt(e),e);
+ });
+ dom.addEventListener('pointerdown',e=>{
+   if(e.button!==0)return;
+   let hit=pickAt(e);mouseDown={x:e.clientX,y:e.clientY,yaw:lookYaw,pitch:lookPitch,action:hit?.userData.action,dragged:false,lastDy:0};
+   if(hit&&['temp-knob','force-knob'].includes(hit.userData.action))dragObject=hit;
+   dom.setPointerCapture(e.pointerId);
+ });
+ dom.addEventListener('pointerup',e=>{
+   if(!mouseDown)return;
+   const wasDragging=mouseDown.dragged;
+   const action=mouseDown.action;
+   dragObject=null;mouseDown=null;
+   if(!wasDragging&&action){routeAction(action)}
+   if(dom.hasPointerCapture(e.pointerId))dom.releasePointerCapture(e.pointerId);
+   setHover(pickAt(e),e);
+ });
+ dom.addEventListener('pointercancel',()=>{mouseDown=null;dragObject=null});
+ dom.addEventListener('pointerleave',()=>{if(!mouseDown)setHover(null,{clientX:0,clientY:0})});
+}
+function onResize(){
+ if(!renderer||!camera)return;
+ const w=window.innerWidth,h=window.innerHeight;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ if(state.microOpen)updateMicroSize();
+}
+function projectedPosition(vec){
+ const p=vec.clone().project(camera);
+ return {x:(p.x*.5+.5)*window.innerWidth,y:(1-(p.y*.5+.5))*window.innerHeight,visible:p.z<1&&p.z>-1};
+}
+function placeAnchors(){
+ const anchors=[
+  ['tag-chamber',new THREE.Vector3(-1.6,3.68,1.28)],
+  ['tag-hmi',new THREE.Vector3(2.20,3.33,1.57)],
+  ['tag-vision',new THREE.Vector3(.85,3.18,.74)]
+ ];
+ const machineView=state.focus==='home'&&el('hmi').classList.contains('hidden');
+ for(const [id,vec] of anchors){
+  const p=projectedPosition(vec),node=el(id);node.style.left=p.x+'px';node.style.top=p.y+'px';
+  node.classList.toggle('show',machineView&&p.visible&&id!=='tag-vision'||machineView&&p.visible&&state.step===1&&id==='tag-vision');
+ }
+ const p=projectedPosition(new THREE.Vector3(1.02,2.63,1.32));
+ const mag=el('magnifier'),show=state.step>=3&&!state.done&&!state.microOpen&&p.visible;
+ mag.classList.toggle('show',show);
+ mag.style.left=clamp(p.x,65,window.innerWidth-145)+'px';mag.style.top=clamp(p.y,100,window.innerHeight-160)+'px';
+}
+function tickLogic(dt){
+ if(state.done||state.paused)return;
+ const now=performance.now();
+ if(state.autoAdvanceTime&&now>=state.autoAdvanceTime){
+   state.autoAdvanceTime=0;
+   if(state.step===0&&state.vacuum)enterStep(1);
+   else if(state.step===1&&state.vision&&isAligned())enterStep(2);
+   else if(state.step===2&&state.gap<=M.approachExampleMm+1e-7)enterStep(3);
+   else if(state.step===3&&state.gap<=0.00001)enterStep(4);
+   else if(state.step===4&&state.recipeApplied)enterStep(5);
+ }
+ // vZ is physically represented as distance / actual elapsed time for the final 0.2mm segment.
+ if(state.step===3&&state.approachActive){
+   state.gap=Math.max(0,state.gap-state.vZ*dt);
+   if(state.gap<1e-7){state.gap=0;state.approachActive=false;record('virtual-contact',true);announce('CONTACT (가상 센서)!','ΔF≈k_eff·vZ·τ는 가정 모델이며 실측 과하중이 아니야.');pendingNext()}
+ }
+ if(state.step===5&&state.holdRunning){
+   state.holdElapsed=Math.min(state.bondTime,state.holdElapsed+dt*(state.demoFast?M.fastDemoFactor:1));
+   if(state.holdElapsed>=state.bondTime){state.holdRunning=false;enterStep(6)}
+ }
+ if(state.step===6&&state.cooling){
+   state.coolingElapsed+=dt;
+   if(state.coolingElapsed>=M.simulatedCoolingDurationS){state.cooling=false;enterStep(7)}
+ }
+ // Predicted joint temperature is read from the thermal model, not a visual heating coefficient.
+ updateThermalState();
+ const animatedForceTarget=state.step>=6?0:(state.gap<=0.00001&&state.step>=4?state.forceTarget:0);
+ state.force+=(animatedForceTarget-state.force)*(1-Math.exp(-dt*M.forceVisualRatePerSec));
+ if(state.messageTimeout&&now>=state.messageTimeout){state.messageTimeout=0;updateGuide()}
+}
+function updateCamera(dt){
+ if(!camera)return;
+ const targetPos=camBase.clone().add(new THREE.Vector3(lookYaw,lookPitch,0));
+ camera.position.lerp(targetPos,Math.min(1,dt*3.7));
+ const targetLook=camLookBase.clone().add(new THREE.Vector3(lookYaw*.8,-lookPitch*.8,0));
+ if(!viewNodes.lookAt){viewNodes.lookAt=targetLook.clone()}
+ viewNodes.lookAt.lerp(targetLook,Math.min(1,dt*3.7));
+ camera.lookAt(viewNodes.lookAt);
+}
+function animate(t){
+ requestAnimationFrame(animate);
+ let dt=clamp((t-clockLast)/1000||.016,.001,.06);clockLast=t;visualTime+=dt;
+ tickLogic(dt);updateCamera(dt);updateMachineModel(dt);updateMicroscopeModel(dt);
+ if(Math.floor(visualTime*9)!==Math.floor((visualTime-dt)*9)){
+  updateUI();drawEquipmentScreen();placeAnchors();focusUI();
+ }
+ if(renderer&&scene&&camera)renderer.render(scene,camera);
+ if(state.microOpen&&microRenderer){
+  const r=el('micro-canvas').getBoundingClientRect(),sz=microRenderer.getSize(new THREE.Vector2());
+  if(Math.abs(sz.x-r.width)>2||Math.abs(sz.y-r.height)>2)updateMicroSize();
+  microRenderer.render(microscope.scene,microscope.camera);
+ }
+}
+function boot(){
+ try{
+  buildMaterials();
+  scene=new THREE.Scene();scene.background=new THREE.Color(0xe4eff4);
+  scene.fog=new THREE.Fog(0xe4eff4,13,27);
+  camera=new THREE.PerspectiveCamera(CONFIG.camera.fov,window.innerWidth/window.innerHeight,.04,100);
+  camera.position.set(...CONFIG.camera.home);
+  const light=new THREE.HemisphereLight(0xf5fcff,0x9cb9c5,2.20);scene.add(light);
+  const key=new THREE.DirectionalLight(0xffffff,2.9);key.position.set(-4,9,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left=-11;key.shadow.camera.right=11;key.shadow.camera.top=11;key.shadow.camera.bottom=-11;
+  key.shadow.bias=-.00035;scene.add(key);
+  const soft=new THREE.DirectionalLight(0xc0e7ff,1.0);soft.position.set(5,5,-4);scene.add(soft);
+  const panelLight=new THREE.PointLight(0xf1fbff,18,12);panelLight.position.set(-1.2,5.4,3.2);scene.add(panelLight);
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+  renderer.setSize(window.innerWidth,window.innerHeight,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.domElement.setAttribute('aria-label','실제 3D로 제작한 TC Bonder 장비 — 부품 클릭 가능');
+  el('world').appendChild(renderer.domElement);
+  buildRoom();interactive=[];machine=makeMachine();
+  microscope=createMicroscope();
+  microRenderer=new THREE.WebGLRenderer({canvas:el('micro-canvas'),antialias:true,alpha:false,powerPreference:'default'});
+  microRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+  microRenderer.outputColorSpace=THREE.SRGBColorSpace;
+  microRenderer.toneMapping=THREE.ACESFilmicToneMapping;microRenderer.toneMappingExposure=1.06;
+  raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
+  camBase=new THREE.Vector3();camLookBase=new THREE.Vector3();
+  focusView('home');installUI();setup3DInput();refreshThermalCalculation();syncMicroDisplay();updateGuide();updateUI();drawEquipmentScreen();
+  el('loading').classList.add('hide');setTimeout(()=>el('loading').remove(),460);
+  requestAnimationFrame(animate);
+ }catch(e){
+  console.error('[TC Bonder boot error]',e);
+  el('load-text').textContent='3D 초기화 오류: '+(e&&e.message?e.message:String(e));
+  el('loading').querySelector('.spinner').style.animation='none';
+ }
+}
+// npm-free loading: classic Three.js 0.155, CDN fallback. No module/CORS requirement.
+function loadThree(){
+ const urls=['https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/0.155.0/three.min.js','https://unpkg.com/three@0.155.0/build/three.min.js'];
+ let i=0;
+ function tryNext(){
+   if(window.THREE){boot();return}
+   if(i>=urls.length){
+     el('load-text').innerHTML='Three.js CDN 연결에 실패했어. 인터넷 연결을 확인해줘.<br>오프라인 실행 시 <code>three.min.js</code>를 HTML 옆에 놓고 코드 맨 아래 <code>preferLocal=true</code>로 설정해줘.';
+     return;
+   }
+   const s=document.createElement('script');s.src=urls[i++];s.onload=()=>window.THREE?boot():tryNext();s.onerror=tryNext;document.head.appendChild(s);
+ }
+ // Avoid an unconditional 404 console warning on connected clients: try CDN first.
+ // To run fully offline, place three.min.js beside this HTML and set preferLocal=true.
+ const preferLocal=false;
+ if(preferLocal){
+   const local=document.createElement('script');local.src='./three.min.js';
+   local.onload=()=>window.THREE?boot():tryNext();local.onerror=tryNext;document.head.appendChild(local);
+ }else tryNext();
+}
+window.addEventListener('DOMContentLoaded',loadThree);
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "archive": {
+    "id": "midterm.zip",
+    "bytes": 46941325,
+    "sha256": "a4b46de7005e1f48a45f8c3bbbb25b14144d0055ef84293125056e6019224638",
+    "storage": "excluded_from_git"
+  },
+  "items": [
+    {
+      "container": "midterm.zip",
+      "path": "Educational_TC_Bonder_3D_CAD_설계도.pdf",
+      "original_member_path_sha256": "05e973e039192f33bd7fa83bcec6a617308be48008d1b5400ce3aaef8210382c",
+      "bytes": 464405,
+      "sha256": "cea4ed43768130791f6d51f96c1e26be63fca5f77a8f61bb925a5ab789f05b85",
+      "storage": "excluded_from_git"
+    },
+    {
+      "container": "midterm.zip",
+      "path": "TC_Bonder_CAD/TC_Bonder_CAD_material.zip",
+      "original_member_path_sha256": "28b40cf409b4e11381ee55317ef77644cbc92726784d6736ab111f33b3bd803a",
+      "bytes": 4328992,
+      "sha256": "5ab3984b3b41891d71e2c9e3690a5f5044d9fbc03de4b0b4488cfb5b6e2efa91",
+      "storage": "excluded_from_git"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/PerformanceLog.txt",
+      "original_member_path_sha256": "bf9b692729fccbdd5d412785ad0461e270de0c7d5d9129e299963779d3243d75",
+      "bytes": 53,
+      "sha256": "420411c2e7669504fef641946cf53d7659fbe8b7142c9d4dfe2759ab450b7b0f",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 1.CWR",
+      "original_member_path_sha256": "11fd908adba3ab339e79a94dbf0e953561c89b56f047eeef07ea7b0ae9ab92d4",
+      "bytes": 671744,
+      "sha256": "829aa4688ea6d132fc8f4ab44fc978f8bf15c1fefac69c2c73ef005dde114e87",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 1.LOG",
+      "original_member_path_sha256": "12bd2ee4c0e8ffd3b2ce442dffabf5feaa4b046cc4fb8a85d1afbd37322e1887",
+      "bytes": 170,
+      "sha256": "70e84e64e7fa91fe195b5a1ec93c1049f15f376ff50fe9363ea51d95f0c472b1",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 1.MFC",
+      "original_member_path_sha256": "9ce376b274ccf0ec666554a75a25d8bf5c1384d816e65fc00291174ee3e8a6c7",
+      "bytes": 262,
+      "sha256": "4cdd39e1e5b25f2dc321ad587e97d1a65dab0dbf2424f0694a3ba2e9cf61eebf",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 2 - [열 1].CWR",
+      "original_member_path_sha256": "4a157b96a6c37b4375cb083271916513d8b6f010903a2b3beffa9e9b686521f1",
+      "bytes": 2535424,
+      "sha256": "63279072977c94bf425bec059ba1ef18a47e318f0108c55908bdd7f36f07385b",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 2 - [열 1].HTQ",
+      "original_member_path_sha256": "8ae7891d8fe5d04541a2b0179caa7b490bceea4856ebc23b2e3d29948688408e",
+      "bytes": 67724,
+      "sha256": "8e89e6e3547abe379a582adad8352dd2c94a721ec6ac7bc1efb8bd4b445b4142",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 2 - [열 1].LOG",
+      "original_member_path_sha256": "fcd40682a7983ede0363650b5f23a9fdfc9d4fc8575513a322093955850f9716",
+      "bytes": 170,
+      "sha256": "70e84e64e7fa91fe195b5a1ec93c1049f15f376ff50fe9363ea51d95f0c472b1",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 2 - [열 1].MFC",
+      "original_member_path_sha256": "5470916c34799112a8d7f6710898b46ec6e1fdd287f4d3f8bb3cdee273b52456",
+      "bytes": 298,
+      "sha256": "334d53241841ab3b3a296c060833f0c6f3a9014d50c6df3dec56062b9385be63",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열 2 - [열 1].P42",
+      "original_member_path_sha256": "8e49635a56a9a89382e6807764189aecb91db61c81a207a20ea316bfb01e3e15",
+      "bytes": 42988,
+      "sha256": "7ea91bd41b1b3fe10154d9acc9c61e9f0d2fa2d31dd009cce58d25a81cdb69ed",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열팽창-BenchMark-Solver.txt",
+      "original_member_path_sha256": "53a3dd25b2ab339424769f27c23d1498d187f32011234faba4111ce8972cc2cc",
+      "bytes": 3109,
+      "sha256": "8199502846cc704a379f5fd219f3abd347310ff2e8df3b231ac143e84e922855",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열팽창.BD2",
+      "original_member_path_sha256": "ed4adf5f7d607b646037d71913c6f3122f48dc3ba2abadcde903cdb0a2512bd6",
+      "bytes": 64800,
+      "sha256": "ebd7cb6646e2c8f08c31ce308dbf0c6de70f990516fc65b11bb2a0a71e91d5ad",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열팽창.BDF",
+      "original_member_path_sha256": "5ecb6447b906b919434c636bede7190f88d993a8dd42800e1a0fc7ed20a664cc",
+      "bytes": 46800,
+      "sha256": "288aa153b88f5227425434f5bcd341db91bfe1e0c21e603bbe4ab93c1b05ab22",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열팽창.CWR",
+      "original_member_path_sha256": "de8328304ed29abb29adad83e26193f15c04a8f35dc818f9669ae4560b86742b",
+      "bytes": 3567616,
+      "sha256": "0751c1d67aad70beb82b5eb6a30806773a8fdef0489a2c7f3349bed1870a2f3a",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION-열팽창.LOG",
+      "original_member_path_sha256": "b6aa49229f805df34a80886fbaa142778b153253d33a1c7abfea84d73e4334cf",
+      "bytes": 172,
+      "sha256": "5699c776c98e5470b70cfcd7e8b0dbf55b1d8ac1f9fa4ede88d96ab12d6f8bb3",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/2차/TC_Bonder_Full_Thermal_BONDING_POSITION.SLDASM",
+      "original_member_path_sha256": "754396b3e7884f426264b375651ca48204e1bc8c2757a3c55bac08f61602e011",
+      "bytes": 347623,
+      "sha256": "2d1113f67cfc7934efb945d8b99f6c20dc8e7a002b07833026c1ad3c34ad6b84",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/PerformanceLog.txt",
+      "original_member_path_sha256": "c3da56710250ca2b3f7477b2d9750a1634dd959f920ab9f72f908881c5a249b4",
+      "bytes": 53,
+      "sha256": "6735a19096351933227b767018ebf085148a624e52792fc59c71ed3f71867098",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.CWR",
+      "original_member_path_sha256": "072fe8d7970da113819331b2a935f95ffdf4a9edc8749f936e41fbc95c89cdc0",
+      "bytes": 2424832,
+      "sha256": "68c17a5ce77cc29a2c1f4826f4df099e45b6b8ed71c5390c0c017230dae1f74a",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.DSP",
+      "original_member_path_sha256": "226b42b45167e458d2515265f1b2edb1f36a77df1e886c514cb58275ad33e34b",
+      "bytes": 257536,
+      "sha256": "9135e20d56c7f1946164ae98855f046379a9d091bcc11b17e6804624557c6334",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.GEN",
+      "original_member_path_sha256": "0a95fec0ed2f4f1aae5d96f9b83de91df8f5940bee24d28e3742bb7309ce3527",
+      "bytes": 593860,
+      "sha256": "dea88246c00be24e52c222998753bb233998522218a9d1561355f9127a8b6d16",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.HTO",
+      "original_member_path_sha256": "9381789271518c614615449c5a96bee0ace7d9a61f7c72ff2b9af262d541b661",
+      "bytes": 408928,
+      "sha256": "68af4500843275ad119d4c5b2d2ff54fb0f3ca1b22da51705b45e214abe94815",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.HTQ",
+      "original_member_path_sha256": "ae98f68cce1f76dd115ec1268286f25298efcf3b77960998e32de3489c207a52",
+      "bytes": 64352,
+      "sha256": "f064893d3dd00963baf587c9fe2398f9175c9d8ac88d09114a78ecc47acdd8a5",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.LOG",
+      "original_member_path_sha256": "569988809a6eab009cf2700331bb97d202d66a025f84ce1b212004f5cc6f3d2d",
+      "bytes": 170,
+      "sha256": "ade794fec5c87e7b22f9eaa5f7128fa35c59b39bca25b60ee7946ec96e26722a",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.MAS",
+      "original_member_path_sha256": "ebe5cf5f19c499e3967d2d77278caff6c622ca1f208616918fb81926c65674a9",
+      "bytes": 28416,
+      "sha256": "c4697247c3461859db208dddf2780bf94dacdd1d4488d55cd850b4314a75cf1e",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.MFC",
+      "original_member_path_sha256": "1541d95481c7bbb1625f847c5322c4f7cec9ebf47251b8265a60e96944c652e1",
+      "bytes": 262,
+      "sha256": "fbbbbcd72d6ea2180bf08402b31825bd9adfc5e5beb41379381e832ea2d09357",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.P42",
+      "original_member_path_sha256": "911d26cae971f295b769d63835845f0ff4af6dbbaf45a0764bd7af37de625225",
+      "bytes": 41116,
+      "sha256": "48a8aa761c6f447d31583a62b08b3b2842041e770bc74f2f579658977b1d261a",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.STG",
+      "original_member_path_sha256": "cb665f67628ef896e94af6ecbee8bdeca634a9e3fd7edb333ace58e9798d4f10",
+      "bytes": 124928,
+      "sha256": "10142b8060005906a960960df67d5eb276cfb7a54373487796e26075b006650a",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1-열 1.TEM",
+      "original_member_path_sha256": "9dc4243960c3bf1c2392c0012dbecbf0c01044f9de61d15b1691b38405013d55",
+      "bytes": 1304184,
+      "sha256": "81b390d0e7b1d0bd649ff21f02ff2604ca447471afcc8e113265558c75e0209b",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "TC_Bonder_CAD_material.zip",
+      "path": "열해석 new/TC_Bonder_FULL_THERMAL_READY_MULTIBODY1.SLDASM",
+      "original_member_path_sha256": "123672afa6d8c2ee349112a31ab1a810ca10ac24a63a6092746b8d13241f458c",
+      "bytes": 152426,
+      "sha256": "9a6a25e8e9896efb7d096f053e22375bc5b3c9f7e5a5e70a627ac9627b4af97b",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "midterm.zip",
+      "path": "TC_Bonder_CAD/TC_Bonder_Full_Thermal_BONDING_POSITION.SLDASM",
+      "original_member_path_sha256": "3287dc3d519d6e5d52990922806811efde7a000adae3096aa8a098b020548cd6",
+      "bytes": 182414,
+      "sha256": "c9374e3b40d59c39e6860fa48a4746e1243625f962cd5b1bce30f6dff74a7b31",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "midterm.zip",
+      "path": "TC_Bonder_Simulator.zip",
+      "original_member_path_sha256": "fa90ef25bda1a0bdd37c9efb80e723e57e1b6cd73a09061b4aa0c51f98986913",
+      "bytes": 97231,
+      "sha256": "91252fe9100b4cd4bae89da78651941e7b88f454ab6d7b88eceb2a9c83cd0bc5",
+      "storage": "excluded_from_git"
+    },
+    {
+      "container": "TC_Bonder_Simulator.zip",
+      "path": "TC_Bonder_3D_Learn_v4_7_Final/TC_Bonder_v3_v4_7_수정된내용.docx",
+      "original_member_path_sha256": "86d69d80f556be47ba40dab497cc5d7dc1a72e1f5bde9e827113531d6fbe7088",
+      "bytes": 47149,
+      "sha256": "c69bf11660112cda4a5f5f4564d49892e790f2827e3370e3de72508df90a755e",
+      "storage": "excluded_from_git"
+    },
+    {
+      "container": "TC_Bonder_Simulator.zip",
+      "path": "TC_Bonder_3D_Learn_v4_7_Final/TC_Bonder_v4_7_Final/TC_Bonder_3D_Learn_v0_4_7.html",
+      "original_member_path_sha256": "69e96cb3a3b01674c770a2f25b51298a02d5360109edf734cff7a3fa076e6eef",
+      "bytes": 150874,
+      "sha256": "989ec18285ac45b35084840b3959cdabdeca7207f922d197e0346023c67d9fc2",
+      "storage": "tracked",
+      "tracked_path": "baseline/TC_Bonder_3D_Learn_v0_4_7.html"
+    },
+    {
+      "container": "midterm.zip",
+      "path": "TC_Bonder_제작영상.mp4",
+      "original_member_path_sha256": "02257ceb6a7ea9bb522a3cbda8f9f47f3c0b46a4e9ef1d3bd4d53e954e8b3b93",
+      "bytes": 18222625,
+      "sha256": "7e30907be3abedacc7882ff1b0e922aefcaa0057b55222a613f88c8692fe2082",
+      "storage": "restricted_archive"
+    },
+    {
+      "container": "midterm.zip",
+      "path": "TC본더_2D설계도.pdf",
+      "original_member_path_sha256": "f78da645ee5431df83cec82af88fbb8730a29fcd03a5e27261d1858151adeb5d",
+      "bytes": 177027,
+      "sha256": "385f9856dc61009e89b17ea9448fa318d64abed1eb353947ed759794f20a14f9",
+      "storage": "excluded_from_git"
+    },
+    {
+      "container": "midterm.zip",
+      "path": "첨단 반도체 패키징 교육용 장비 설계 PPT [team].pptx",
+      "original_member_path_sha256": "09b060bee44b593ab985473ea5f0fa46b6c6d90b23faf1658cda517e8b50e930",
+      "bytes": 25516487,
+      "sha256": "e03f98f2a13525d73d8b32e97a7fae92fc4c9555d339f6e95efad5b6ae0890be",
+      "storage": "excluded_from_git"
+    }
+  ]
+}
