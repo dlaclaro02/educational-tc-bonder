@@ -1,0 +1,213 @@
+{
+  "seed": 42,
+  "cases": [
+    {
+      "id": "thermal_open",
+      "kind": "thermal",
+      "mode": "open_loop",
+      "duration_s": 850,
+      "draw_w": 18
+    },
+    {
+      "id": "thermal_closed",
+      "kind": "thermal",
+      "mode": "closed_loop",
+      "duration_s": 850,
+      "draw_w": 18
+    },
+    {
+      "id": "thermal_nominal",
+      "kind": "thermal",
+      "mode": "closed_loop",
+      "duration_s": 850
+    },
+    {
+      "id": "thermal_pid",
+      "kind": "thermal",
+      "mode": "closed_loop",
+      "duration_s": 850,
+      "draw_w": 18,
+      "head_pid": {
+        "kp": 2.4,
+        "ki": 0.04,
+        "kd": 12
+      }
+    },
+    {
+      "id": "thermal_derated",
+      "kind": "thermal",
+      "mode": "closed_loop",
+      "duration_s": 850,
+      "efficiency": 0.64
+    },
+    {
+      "id": "thermal_unreachable",
+      "kind": "thermal",
+      "mode": "closed_loop",
+      "duration_s": 850,
+      "head_k": 572.15
+    },
+    {
+      "id": "force_nominal",
+      "kind": "cycle",
+      "mode": "closed_loop",
+      "duration_s": 1700,
+      "approach_at_s": 450
+    },
+    {
+      "id": "force_open",
+      "kind": "cycle",
+      "mode": "open_loop",
+      "duration_s": 540,
+      "approach_at_s": 450
+    },
+    {
+      "id": "force_slow",
+      "kind": "cycle",
+      "mode": "closed_loop",
+      "duration_s": 540,
+      "approach_at_s": 450,
+      "speed_m_s": 2e-05
+    },
+    {
+      "id": "force_fast",
+      "kind": "cycle",
+      "mode": "closed_loop",
+      "duration_s": 540,
+      "approach_at_s": 450,
+      "speed_m_s": 0.0001
+    },
+    {
+      "id": "force_delay",
+      "kind": "cycle",
+      "mode": "closed_loop",
+      "duration_s": 540,
+      "approach_at_s": 450,
+      "delay_s": 0.12
+    },
+    {
+      "id": "force_offset",
+      "kind": "cycle",
+      "mode": "closed_loop",
+      "duration_s": 540,
+      "approach_at_s": 450,
+      "offset_n": 0.25
+    },
+    {
+      "id": "force_pid",
+      "kind": "cycle",
+      "mode": "closed_loop",
+      "duration_s": 540,
+      "approach_at_s": 450,
+      "force_pid": {
+        "kp": 3e-06,
+        "ki": 1.8e-05,
+        "kd": 2e-07
+      }
+    },
+    {
+      "id": "drift_off",
+      "kind": "cycle",
+      "mode": "closed_loop",
+      "duration_s": 100,
+      "approach_at_s": 15,
+      "hold_s": 65
+    },
+    {
+      "id": "drift_on",
+      "kind": "cycle",
+      "mode": "closed_loop_comp",
+      "duration_s": 100,
+      "approach_at_s": 15,
+      "hold_s": 65
+    },
+    {
+      "id": "estop_recovery",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 16,
+      "approach_at_s": 1,
+      "fault": "estop",
+      "fault_at_s": 8
+    },
+    {
+      "id": "overtemp",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 4,
+      "approach_at_s": 1,
+      "fault": "overtemp",
+      "fault_at_s": 2
+    },
+    {
+      "id": "excessive_force",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 11,
+      "approach_at_s": 1,
+      "speed_m_s": 0.0001,
+      "delay_s": 0.32,
+      "force_guard_test": true
+    },
+    {
+      "id": "heater_failure",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 100,
+      "fault": "heater",
+      "fault_at_s": 1
+    },
+    {
+      "id": "load_offset_fault",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 4,
+      "fault": "offset",
+      "fault_at_s": 2
+    },
+    {
+      "id": "load_sensor_failure",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 4,
+      "approach_at_s": 1,
+      "fault": "sensor",
+      "fault_at_s": 2
+    },
+    {
+      "id": "vacuum_loss",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 4,
+      "approach_at_s": 1,
+      "fault": "vacuum",
+      "fault_at_s": 2
+    },
+    {
+      "id": "alignment_failure",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 4,
+      "approach_at_s": 1,
+      "fault": "alignment",
+      "fault_at_s": 1
+    },
+    {
+      "id": "motion_timeout",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 40,
+      "approach_at_s": 1,
+      "fault": "stall",
+      "fault_at_s": 1
+    },
+    {
+      "id": "unexpected_contact",
+      "kind": "fault",
+      "mode": "closed_loop",
+      "duration_s": 470,
+      "fault": "unexpected",
+      "fault_at_s": 1
+    }
+  ]
+}

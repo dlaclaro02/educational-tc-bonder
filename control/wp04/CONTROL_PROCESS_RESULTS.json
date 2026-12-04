@@ -1,0 +1,543 @@
+[
+  {
+    "case_id": "thermal_open",
+    "result": null
+  },
+  {
+    "case_id": "thermal_closed",
+    "result": null
+  },
+  {
+    "case_id": "thermal_nominal",
+    "result": null
+  },
+  {
+    "case_id": "thermal_pid",
+    "result": null
+  },
+  {
+    "case_id": "thermal_derated",
+    "result": null
+  },
+  {
+    "case_id": "thermal_unreachable",
+    "result": null
+  },
+  {
+    "case_id": "force_nominal",
+    "result": {
+      "run_id": "force_nominal",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 35.000000000001606,
+      "peak_joint_k": 370.3397038013296,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": 0.016107923026041606,
+      "heat_stage_j": -0.01590109156561624,
+      "stored_j": 0.00020683146039200787,
+      "energy_residual_j": -3.3358732443034e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "force_open",
+    "result": {
+      "run_id": "force_open",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 35.000000000001606,
+      "peak_joint_k": 350.8128131394547,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": -0.020146064297496682,
+      "heat_stage_j": 0.01993136964713462,
+      "stored_j": -0.00021469465040526212,
+      "energy_residual_j": -4.3201553445726404e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "force_slow",
+    "result": {
+      "run_id": "force_slow",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 35.000000000001606,
+      "peak_joint_k": 370.4133345700872,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": 0.016192295484732153,
+      "heat_stage_j": -0.015984567372468696,
+      "stored_j": 0.00020772811223011877,
+      "energy_residual_j": -3.333791576132228e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "force_fast",
+    "result": {
+      "run_id": "force_fast",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 35.000000000001606,
+      "peak_joint_k": 370.32868861774654,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": 0.01609528151320597,
+      "heat_stage_j": -0.01588858515860413,
+      "stored_j": 0.00020669635456848547,
+      "energy_residual_j": -3.3355262996082047e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "force_delay",
+    "result": {
+      "run_id": "force_delay",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 35.000000000001606,
+      "peak_joint_k": 370.3439312501127,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": 0.016112782249514575,
+      "heat_stage_j": -0.015905899932782096,
+      "stored_j": 0.00020688231669912269,
+      "energy_residual_j": -3.3355262996082047e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "force_offset",
+    "result": {
+      "run_id": "force_offset",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 35.000000000001606,
+      "peak_joint_k": 370.33547075429766,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": 0.016103062308866736,
+      "heat_stage_j": -0.015896282062268476,
+      "stored_j": 0.0002067802465649015,
+      "energy_residual_j": -3.3358732443034e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "force_pid",
+    "result": {
+      "run_id": "force_pid",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 35.000000000001606,
+      "peak_joint_k": 370.3397038013296,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": 0.016107923026041606,
+      "heat_stage_j": -0.01590109156561624,
+      "stored_j": 0.00020683146039200787,
+      "energy_residual_j": -3.3358732443034e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "drift_off",
+    "result": {
+      "run_id": "drift_off",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 64.99999999999635,
+      "peak_joint_k": 309.4305223827303,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": -0.023840431819941357,
+      "heat_stage_j": 0.02401658711677455,
+      "stored_j": 0.0001761552967393329,
+      "energy_residual_j": -9.386241783815308e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "drift_on",
+    "result": {
+      "run_id": "drift_on",
+      "scenario_id": "grid-6x6-share-1",
+      "profile_id": "specimen_unidentified",
+      "completion": "completed",
+      "hold_elapsed_s": 64.99999999999635,
+      "peak_joint_k": 309.4305223827303,
+      "peak_liquid_fraction": 0,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": 0,
+      "max_continuous_molten_s": 0,
+      "final_height_m": 0.00003,
+      "max_diameter_final_m": 0.000075,
+      "clearance_final_m": 0.000054999999999999995,
+      "compression": 0,
+      "incomplete_contact": false,
+      "heat_head_j": -0.023840431819941357,
+      "heat_stage_j": 0.02401658711677455,
+      "stored_j": 0.0001761552967393329,
+      "energy_residual_j": -9.386241783815308e-14,
+      "fault_codes": [],
+      "evidence_refs": [
+        "MATERIAL_AND_MODEL_PARAMETERS.json",
+        "ASSUMPTIONS_REGISTER.csv"
+      ],
+      "risk_class": "bonding_risk",
+      "reasons": [
+        "unmelted",
+        "low_compression"
+      ]
+    }
+  },
+  {
+    "case_id": "estop_recovery",
+    "result": null
+  },
+  {
+    "case_id": "overtemp",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "overtemp",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "OVERTEMP_HEAD"
+      ]
+    }
+  },
+  {
+    "case_id": "excessive_force",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "excessive_force",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "OVERFORCE"
+      ]
+    }
+  },
+  {
+    "case_id": "heater_failure",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "heater_failure",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "HEATER_NO_RISE"
+      ]
+    }
+  },
+  {
+    "case_id": "load_offset_fault",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "load_offset_fault",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "LOAD_CELL_OFFSET"
+      ]
+    }
+  },
+  {
+    "case_id": "load_sensor_failure",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "load_sensor_failure",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "FORCE_SENSOR_INVALID"
+      ]
+    }
+  },
+  {
+    "case_id": "vacuum_loss",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "vacuum_loss",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "VACUUM_LOSS"
+      ]
+    }
+  },
+  {
+    "case_id": "alignment_failure",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "alignment_failure",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "ALIGNMENT_FAILURE"
+      ]
+    }
+  },
+  {
+    "case_id": "motion_timeout",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "motion_timeout",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "MOTION_TIMEOUT"
+      ]
+    }
+  },
+  {
+    "case_id": "unexpected_contact",
+    "result": {
+      "peak_joint_k": null,
+      "melt_onset_s": null,
+      "first_full_melt_s": null,
+      "molten_time_s": null,
+      "max_continuous_molten_s": null,
+      "final_height_m": null,
+      "max_diameter_final_m": null,
+      "clearance_final_m": null,
+      "compression": null,
+      "evidence_refs": [],
+      "run_id": "unexpected_contact",
+      "completion": "faulted",
+      "risk_class": "not_evaluated",
+      "reasons": [],
+      "fault_codes": [
+        "UNEXPECTED_CONTACT"
+      ]
+    }
+  }
+]

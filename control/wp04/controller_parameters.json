@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "model_version": "wp04-1",
+  "scope": "simulated",
+  "control": {
+    "period_s": 0.01,
+    "head_pid": {"kp": 4, "ki": 0.025, "kd": 0, "d_tau_s": 1},
+    "stage_pid": {"kp": 5, "ki": 0.065, "kd": 0, "d_tau_s": 0.5},
+    "force_pid": {"kp": 1.5e-6, "ki": 3e-6, "kd": 0, "d_tau_s": 0.04},
+    "temperature_ramp_k_s": 0.4,
+    "force_ramp_n_s": 5,
+    "capture_gain_m_s_n": 1.2e-6,
+    "head_feedforward_w_k": 0.385,
+    "approach_speed_m_s": 0.00005
+  },
+  "plant": {
+    "stage_c_j_k": 60, "stage_r_k_w": 2, "stage_power_max_w": 60,
+    "contact_stiffness_n_m": 2000000,
+    "axis_tau_s": 0.025, "initial_gap_m": 0.0002, "axis_max_m": 0.0004,
+    "axis_max_speed_m_s": 0.0001, "force_speed_m_s": 0.000025,
+    "head_sensor": {"delay_s": 0.2, "tau_s": 0.25, "noise_amplitude": 0.09},
+    "stage_sensor": {"delay_s": 0.1, "tau_s": 0.15, "noise_amplitude": 0.06},
+    "force_sensor": {"delay_s": 0.04, "tau_s": 0.018, "noise_amplitude": 0.02}
+  },
+  "safety": {
+    "max_head_k": 573.15, "max_stage_k": 373.15, "max_force_n": 20,
+    "unloaded_offset_n": 0.35, "contact_detect_n": 0.4, "contact_capture_n": 0.6,
+    "release_force_n": 0.3, "release_head_k": 333.15, "release_stage_k": 328.15,
+    "align_limit_m": 0.000005, "align_limit_rad": 0.00035,
+    "heater_watch_s": 25, "heater_watch_min_w": 96, "heater_watch_error_k": 8, "heater_watch_rise_k": 0.6,
+    "timeouts_s": {"PICKUP": 900,"ALIGN": 900,"APPROACH": 35,"CONTACT": 20,"PREPARE": 900,"COOL": 2200,"RELEASE": 15,"RECOVERY": 15}
+  },
+  "recipe_defaults": {"head_set_k": 413.15, "stage_set_k": 353.15, "force_set_n": 10, "hold_s": 35},
+  "provenance": {
+    "head_plant": "WP02 hardware_parameters.json baseline_10mm and rom.mjs",
+    "head_feedforward": "simulation tuning constant, effective W/K near selected trajectory",
+    "specimen": "WP03 6×6 geometry scenario with load share 1",
+    "stage_plant": "WP04 assumptions for independent stage control, WP02 has no identified stage parameters",
+    "contact_stiffness": "WP04 assumed tangent after WP02 structure, using two series springs",
+    "axis_sensors_gains_safety": "WP04 educational scenarios and simulated limits, hardware identification pending"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "model_version": "wp04-1",
+  "node_version": "v24.22.3",
+  "scope": "simulated",
+  "dt_s": 0.01,
+  "seed": 42,
+  "scenario_id": "grid-6x6-share-1",
+  "checksums_sha256": {
+    "machine.mjs": "32166cc8284bd78b6f31b1eeb57b096ff0864420fa4c5f74baecd3f6f1783912",
+    "plant.mjs": "fbad7da56f8695dbad7ae84de024332a603bcd6b275c1773a8f8fd9f4060c08a",
+    "controllers.mjs": "4b0afa23c283c6f193e3114136c8df7770232d94e719cdbd1be3a4d61315e815",
+    "safety.mjs": "af83784a12e00af2a4b5b54ddb014db1d0bd95ff8aff9aabb945ad574518cbb5",
+    "validate.mjs": "fdf41458e6649ebbd5babc7161368446d13a530ee123aed49de4006dfc5e57cf",
+    "controller_parameters.json": "7a8a5a4cf4146a09a97dc501b0c74e1482f6e4e14877b1e49f94e44f9320a51d",
+    "control_test_cases.json": "364e7d7528becc151588e66980c5444e9a7b14a32df972b45f0ff2fbcc0ea3b5",
+    "../../hardware/wp02/hardware_parameters.json": "a995d9b87716ff15482a72578b4864444353c5d02e4265bb6a42c4e3240a78cd",
+    "../../hardware/wp02/rom.mjs": "e02ce873165adc66245101e315bc662160c1b42005b8c50db3623d68a5f646e0",
+    "../../models/wp03/MATERIAL_AND_MODEL_PARAMETERS.json": "f62169d7f93701ad267ec39007d78e38a34095ec850ef65d1debe62fa2acc812",
+    "../../models/wp03/specimen.mjs": "913eae2cf3f243a8bf32603f9325609ea80bd52b48d0a3ea28d6c9544f6af527",
+    "../../models/wp03/solder.mjs": "41dcdd41f1b3b1eb52e1964c84c13c12964a718f8b63198c7659a75cd4f6ae35",
+    "../../models/wp03/thermal.mjs": "b0049527ab0274508eecc4cfaa4aee3575100477007bf539bc3699819b303aee",
+    "../../models/wp03/risk.mjs": "3e8b4240aa50cda0b054095c0dcddc1bf29cc928a4de3a4f4344d174c9d8d863",
+    "../../baseline/TC_Bonder_3D_Learn_v0_4_7.html": "989ec18285ac45b35084840b3959cdabdeca7207f922d197e0346023c67d9fc2"
+  }
+}

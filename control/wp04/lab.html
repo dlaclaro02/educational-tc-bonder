@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TC Bonder Control Lab</title>
+<link rel="stylesheet" href="./lab.css">
+<main>
+  <header><h1>TC Bonder Control Lab</h1><p>가상 장비의 온도와 하중 응답을 비교합니다.</p></header>
+  <section class="workspace">
+    <form id="settings">
+      <h2>제어 설정</h2>
+      <label>제어 모드 <select name="mode"><option value="closed_loop">폐루프</option><option value="open_loop">개루프</option></select></label>
+      <fieldset><legend>히터 PID</legend><div class="gains" id="head"></div></fieldset>
+      <fieldset><legend>척 PID</legend><div class="gains" id="stage"></div></fieldset>
+      <fieldset><legend>하중 PID</legend><div class="gains" id="force"></div></fieldset>
+      <label>접근 속도 (µm/s) <input name="speed" value="50" type="number" min="10" max="100" step="1" required></label>
+      <label>온도 램프 (K/s) <input name="ramp" value="0.4" type="number" min="0.03" max="5" step="0.01" required></label>
+      <label>추가 센서 지연 (s) <input name="delay" value="0" type="number" min="0" max="2" step="0.01" required></label>
+      <label>히터 열손실 외란 (W) <input name="draw" value="0" type="number" min="0" max="50" step="1" required></label>
+      <label class="check"><input name="comp" type="checkbox"> 열팽창 보상</label>
+      <button type="submit">응답 계산</button>
+    </form>
+    <section class="plots">
+      <p id="status" role="status">설정값을 적용해 첫 응답을 계산하세요.</p>
+      <p class="key"><span>현재</span><span>이전</span><span>기준 입력</span></p>
+      <h2>히터 온도 <small>°C</small></h2><canvas id="temperature" aria-label="히터 온도 그래프" role="img"></canvas>
+      <h2>척 표면 온도 <small>°C</small></h2><canvas id="stagePlot" aria-label="척 온도 그래프" role="img"></canvas>
+      <h2>접촉력 <small>N</small></h2><canvas id="forcePlot" aria-label="접촉력 그래프" role="img"></canvas>
+      <p id="result"></p>
+    </section>
+  </section>
+</main>
+<script type="module" src="./lab.mjs"></script>
+</html>
