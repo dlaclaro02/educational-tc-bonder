@@ -151,7 +151,7 @@ export function launch() {
   let current='learn',bridge=null,counter=0,latest=null,job=null,mapWorker=null, referenceReplay=null,lastStatus='';
   let controlLog=null, previous=null, saved=new Map(), advanced=null;
   const msg=$('v5-message'),body=$('v5-lab-content'), statusNode=$('v5-status'), bar=$('v5-bar'),live=$('v5-live');
-  const dropJob=()=>{job?.abort();job=null;mapWorker?.terminate();mapWorker=null;};
+  const dropJob=()=>{job?.abort();job=null;mapWorker?.terminate();mapWorker=null;advanced=null;};
   function message(text){msg.textContent=text;msg.hidden=!text;if(text&&current==='learn'){live.textContent=text;live.dataset.notice='yes';setTimeout(()=>{delete live.dataset.notice;},5000);}}
   function runID(){return 'v5-'+String(++counter).padStart(4,'0');}
   function setStatus(row) {
@@ -288,7 +288,7 @@ export function launch() {
         f(r.settings.head,1)+' / '+f(r.settings.stage,1)+' °C · '+f(r.settings.force,1)+' N · '+f(r.settings.hold,1)+' s · '+riskLabel(r.risk_class??r.phase)));
       const values=[
         ['최고 Joint',f(celsius(r.peak_joint_k))+' °C'],['용융 시작 / 완전 용융',f(r.melt_onset_s)+' / '+f(r.first_full_melt_s)+' s'],
-        ['완전 용융 누적',f(r.molten_time_s)+' s'],['최종 높이 / 압축률',f(scale(r.final_height_m,1e6))+' µm / '+f(scale(r.compression,100))+'%'],
+        ['완전 용융 누적 / 최초 완전 용융 이후',f(r.molten_time_s)+' / '+f(r.time_after_full_melt_s)+' s'],['최종 높이 / 압축률',f(scale(r.final_height_m,1e6))+' µm / '+f(scale(r.compression,100))+'%'],
         ['최대 직경 / 남은 간격',f(scale(r.max_diameter_final_m,1e6))+' / '+f(scale(r.clearance_final_m,1e6))+' µm'],
         ['공정 시간 / 장비 히터 적산',f(r.cycle_s)+' s / '+f(r.heater_energy_j,0)+' J'],
         ['판정 이유',r.reasons?.map(riskLabel).join(' · ')||'—']
@@ -431,7 +431,7 @@ export function launch() {
       advanced=null;
     }else{dropJob();message('실행 중인 공정 명령이 없습니다.');}
   };
-  $('v5-ack').onclick=()=>bridge.ack();
+  $('v5-ack').onclick=()=>{bridge.ack();updateEvents();};
   $('v5-recover').onclick=()=>bridge.recover();
   $('v5-reset').onclick=()=>bridge.reset();
   $('v5-export').onclick=()=>{

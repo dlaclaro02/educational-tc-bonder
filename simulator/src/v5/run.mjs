@@ -94,7 +94,8 @@ export function createRun(config, input, id='run-001') {
   function summary() {
     const result=machine.result();
     return {run_id:id,scenario:structuredClone(scenario),cycle_s:row.t_s,heater_energy_j:energy,
-      phase:row.phase,peak_force_n:peak,approach_peak_n:approachPeak,...result};
+      phase:row.phase,peak_force_n:peak,approach_peak_n:approachPeak,...result,
+      time_after_full_melt_s:Number.isFinite(result?.first_full_melt_s)?result.hold_elapsed_s-result.first_full_melt_s:null};
   }
   const loggedEvents=()=>[...machine.events(),...operatorEvents].sort((a,b)=>a.tick-b.tick)
     .map((ev,i)=>({...ev,event_seq:i+1}));
