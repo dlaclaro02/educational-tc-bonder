@@ -33,4 +33,4 @@ python validation/wp06/assemble-results.py
 python validation/wp06/figures.py
 ~~~
 
-WP02 전체 격자 재해석은 원본 CSV를 보존하려고 임시 폴더에 solve_wp02.py, validate_wp02.py, inputs.json, MATERIAL_PROPERTIES.csv를 복사한 뒤 실행했다. 위의 hardware-audit.py는 두 중간 격자 핵심 재실행과 배포 CSV 보존식 점검을 수행한다. 핵심 자료는 HW와 SW의 물리 검증 여부를 각각 평가할 수 있게 기록한다.
+원본 CSV 보존을 위해 전체 격자 재해석은 임시 폴더에 solve_wp02.py, validate_wp02.py, inputs.json, MATERIAL_PROPERTIES.csv를 복사해 시작했다. WP06에서 계산 완료를 확인한 범위는 두 형상의 3단계 120 W 과도 프로브 및 중간 격자 탄성·열갭 감사다. 추가 전체 모델 재생성은 합격 판정의 근거에 포함하지 않았다. hardware-audit.py는 핵심 구간 재실행과 배포 CSV 보존식 점검을 수행한다. 핵심 자료는 HW와 SW의 물리 검증 여부를 각각 평가할 수 있게 기록한다.
