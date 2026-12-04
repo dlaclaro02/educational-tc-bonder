@@ -1,0 +1,20 @@
+{
+  "ambient_k": 298.15,
+  "convection_w_m2_k": 10.0,
+  "mount_sink_w_m2_k": 1100.0,
+  "heat_contact_w_m2_k": 3000.0,
+  "power_w": 120.0,
+  "heat_s": 240,
+  "end_s": 1000,
+  "target_k": 673.15,
+  "cool_target_k": 353.15,
+  "nominal_machine_support_n_m": 10000000.0,
+  "machine_support_sensitivity_n_m": [2000000.0, 20000000.0],
+  "baseline_insulator_mm": 10,
+  "candidate_insulator_mm": 15,
+  "patch_width_mm": 10,
+  "nominal_stage_k": 298.15,
+  "secondary_stage_k": 373.15,
+  "force_cases_n": [1, 5, 10, 20, 30, 40, 50],
+  "mesh_subdivisions_per_5mm": [1, 2, 3]
+}

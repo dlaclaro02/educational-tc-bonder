@@ -1,0 +1,576 @@
+{
+  "schema_version": "1.0",
+  "model_version": "wp02-block-rom-1",
+  "profile_id": "baseline_10mm",
+  "specimen_id": null,
+  "use_mode": "simulation_only_provisional_opt_in",
+  "physical_release": false,
+  "geometry": {
+    "heater_block_m": [
+      0.04,
+      0.04,
+      0.02
+    ],
+    "insulator_m": [
+      0.04,
+      0.04,
+      0.01
+    ],
+    "tool_m": [
+      0.02,
+      0.02,
+      0.045
+    ],
+    "loadcell_body_m": [
+      0.03,
+      0.03,
+      0.02
+    ],
+    "chuck_m": [
+      0.05,
+      0.05,
+      0.01
+    ]
+  },
+  "materials": {
+    "cu_c110_proxy": {
+      "rho_kg_m3": 8910.0,
+      "cp_j_kg_k": 385.0,
+      "k_w_m_k": 391.0,
+      "e_pa": 117200000000.0,
+      "poisson": 0.33,
+      "cte_per_k": 1.728e-05
+    },
+    "alumina_a479_proxy": {
+      "rho_kg_m3": 3800.0,
+      "cp_j_kg_k": 790.0,
+      "k_w_m_k": 29.0,
+      "e_pa": 360000000000.0,
+      "poisson": 0.23,
+      "cte_per_k": 7.2e-06
+    },
+    "ss304_proxy": {
+      "rho_kg_m3": 7900.0,
+      "cp_j_kg_k": 500.0,
+      "k_w_m_k": 15.0,
+      "e_pa": 200000000000.0,
+      "poisson": 0.29,
+      "cte_per_k": 1.6e-05
+    },
+    "al6061_proxy": {
+      "rho_kg_m3": 2700.0,
+      "cp_j_kg_k": 896.0,
+      "k_w_m_k": 167.0,
+      "e_pa": 68900000000.0,
+      "poisson": 0.33,
+      "cte_per_k": 2.36e-05
+    }
+  },
+  "plant": {
+    "thermal": {
+      "ambient_k": 298.15,
+      "head_c_j_k": 109.7712,
+      "head_r_k_w": 2.112403821983933,
+      "head_power_max_w": 120.0,
+      "stage_r_k_w": null,
+      "stage_c_j_k": null,
+      "stage_power_max_w": null,
+      "h_head_w_m2_k": null,
+      "h_stage_w_m2_k": null,
+      "h_joint_w_m2_k": null,
+      "ambient_heat_loss_coefficient_w_m2_k": 10.0,
+      "nodes": [
+        "heater",
+        "tool",
+        "insulator",
+        "loadcell",
+        "mount"
+      ],
+      "node_c_j_k": [
+        109.7712,
+        71.1,
+        48.03200000000004,
+        71.09999999999997,
+        21.772800000000018
+      ],
+      "node_ambient_g_w_k": [
+        0.04399906225357515,
+        0.03997779011660189,
+        0.02299339270324621,
+        0.02398667406996112,
+        0.011999401227483667
+      ],
+      "node_mount_g_w_k": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9582837122427907
+      ],
+      "node_rad_w_k4": [
+        7.48489423308e-11,
+        7.9385241866e-11,
+        9.781395872775006e-11,
+        4.763114511959997e-11,
+        1.701112325700001e-11
+      ],
+      "links": [
+        {
+          "a": "heater",
+          "b": "insulator",
+          "conductance_w_k": 3.1162130432871713
+        },
+        {
+          "a": "insulator",
+          "b": "loadcell",
+          "conductance_w_k": 0.7891078176476568
+        },
+        {
+          "a": "loadcell",
+          "b": "mount",
+          "conductance_w_k": 0.862165393180347
+        },
+        {
+          "a": "tool",
+          "b": "heater",
+          "conductance_w_k": 0.30125404964702535
+        }
+      ],
+      "calibration_heater_mean_k": 673.15,
+      "stage_boundary": "externally_specified",
+      "simulated_heater_mean_range_k": [
+        298.15,
+        673.15
+      ],
+      "stage_scenario_range_k": [
+        298.15,
+        373.15
+      ],
+      "nominal_continuous_120w_dc_heater_k": 568.9096140371403,
+      "validated_against_proxy_dynamic_power_w": [
+        90,
+        120
+      ],
+      "calibration_400c_is_stationary_only": true
+    },
+    "z": {
+      "k_eff_n_m": 9813699.882052401,
+      "k_local_bonded_n_m": 526768312.8795803,
+      "k_support_assumed_n_m": 10000000.0,
+      "k_contact_n_m": null,
+      "force_range_n": [
+        1,
+        50
+      ],
+      "stroke_max_m": null,
+      "speed_max_m_s": null,
+      "hold_speed_max_m_s": null,
+      "k_system_support_sensitivity_n_m": {
+        "2000000.0": 1992435.2501793902,
+        "20000000.0": 19268428.70997154
+      }
+    },
+    "drift": {
+      "ref_k": 298.15,
+      "ref_gap_m": null,
+      "dgap_dhead_m_k": null,
+      "dgap_dstage_m_k": -4.3038096180461556e-07,
+      "dgap_dnodes_m_k": {
+        "heater": -3.6094498001126476e-07,
+        "insulator": -3.3425383937362125e-08,
+        "loadcell": -3.409551468386829e-07,
+        "mount": -3.486481670272373e-07,
+        "tool": -7.490978485678178e-07
+      },
+      "valid_k": [
+        298.15,
+        673.15
+      ],
+      "formula": "sum_i(weight_i*(mean_T_i-ref_k))+dgap_dstage_m_k*(T_stage-ref_k)",
+      "heater_only_feedforward_allowed": false
+    },
+    "sensors": {}
+  },
+  "control": {},
+  "safety": {},
+  "risk": {},
+  "verified_hardware_values": {
+    "head_power_max_w": null,
+    "k_eff_n_m": null,
+    "thermal_coefficients": null
+  },
+  "provenance": {
+    "/geometry/insulator_m": {
+      "source_type": "prior_report",
+      "source_ref": "D2 item 1.20 or WP02 CAD_IMPROVEMENT",
+      "verification": "inspected"
+    },
+    "/plant/thermal/head_c_j_k": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "D2 heater volume \u00d7 C11000 proxy density \u00d7 cp",
+      "unit_system": "SI",
+      "scope": "simplified engineering model"
+    },
+    "/plant/thermal/head_r_k_w": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "fixed mean 673.15 K / solved steady power point",
+      "unit_system": "SI",
+      "scope": "simplified engineering model"
+    },
+    "/plant/thermal/head_power_max_w": {
+      "source_type": "assumption",
+      "verification": "unverified",
+      "source_ref": "inputs.json and WP02 validation",
+      "scope": "simulation only"
+    },
+    "/plant/thermal/ambient_heat_loss_coefficient_w_m2_k": {
+      "source_type": "assumption",
+      "verification": "unverified",
+      "source_ref": "inputs.json and WP02 validation",
+      "scope": "simulation only"
+    },
+    "/plant/thermal/links": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+      "unit_system": "SI",
+      "scope": "FVM-derived DC heat flux reduction, tool/heater etc"
+    },
+    "/plant/thermal/nodes": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+      "unit_system": "SI",
+      "scope": "simplified engineering model"
+    },
+    "/plant/z/k_eff_n_m": {
+      "source_type": "assumption",
+      "verification": "unverified",
+      "source_ref": "series of FE local stiffness and assumed machine support",
+      "scope": "simulation only"
+    },
+    "/plant/z/k_local_bonded_n_m": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+      "unit_system": "SI",
+      "scope": "simplified engineering model"
+    },
+    "/plant/drift/dgap_dnodes_m_k": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+      "unit_system": "SI",
+      "scope": "simplified engineering model"
+    },
+    "/plant/drift/dgap_dstage_m_k": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "isolated uniform-temperature chuck at fixed underside",
+      "unit_system": "SI",
+      "scope": "simplified engineering model"
+    },
+    "/plant/drift/dgap_dhead_m_k": {
+      "source_type": "assumption",
+      "verification": "unverified",
+      "source_ref": "inputs.json and WP02 validation",
+      "scope": "unidentified single-input coefficient; use all nodes"
+    },
+    "/plant/thermal/nominal_continuous_120w_dc_heater_k": {
+      "source_type": "new_FEA",
+      "verification": "reproduced",
+      "source_ref": "validate_wp02 stationary 120 W FVM, separated from nominal 240 s power pulse",
+      "scope": "block proxy; no physical validation"
+    }
+  },
+  "comparison_profile": {
+    "schema_version": "1.0",
+    "model_version": "wp02-block-rom-1",
+    "profile_id": "candidate_15mm",
+    "specimen_id": null,
+    "use_mode": "simulation_only_provisional_opt_in",
+    "physical_release": false,
+    "geometry": {
+      "heater_block_m": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "insulator_m": [
+        0.04,
+        0.04,
+        0.015
+      ],
+      "tool_m": [
+        0.02,
+        0.02,
+        0.045
+      ],
+      "loadcell_body_m": [
+        0.03,
+        0.03,
+        0.02
+      ],
+      "chuck_m": [
+        0.05,
+        0.05,
+        0.01
+      ]
+    },
+    "materials": {
+      "cu_c110_proxy": {
+        "rho_kg_m3": 8910.0,
+        "cp_j_kg_k": 385.0,
+        "k_w_m_k": 391.0,
+        "e_pa": 117200000000.0,
+        "poisson": 0.33,
+        "cte_per_k": 1.728e-05
+      },
+      "alumina_a479_proxy": {
+        "rho_kg_m3": 3800.0,
+        "cp_j_kg_k": 790.0,
+        "k_w_m_k": 29.0,
+        "e_pa": 360000000000.0,
+        "poisson": 0.23,
+        "cte_per_k": 7.2e-06
+      },
+      "ss304_proxy": {
+        "rho_kg_m3": 7900.0,
+        "cp_j_kg_k": 500.0,
+        "k_w_m_k": 15.0,
+        "e_pa": 200000000000.0,
+        "poisson": 0.29,
+        "cte_per_k": 1.6e-05
+      },
+      "al6061_proxy": {
+        "rho_kg_m3": 2700.0,
+        "cp_j_kg_k": 896.0,
+        "k_w_m_k": 167.0,
+        "e_pa": 68900000000.0,
+        "poisson": 0.33,
+        "cte_per_k": 2.36e-05
+      }
+    },
+    "plant": {
+      "thermal": {
+        "ambient_k": 298.15,
+        "head_c_j_k": 109.77120000000002,
+        "head_r_k_w": 2.0837316936168295,
+        "head_power_max_w": 120.0,
+        "stage_r_k_w": null,
+        "stage_c_j_k": null,
+        "stage_power_max_w": null,
+        "h_head_w_m2_k": null,
+        "h_stage_w_m2_k": null,
+        "h_joint_w_m2_k": null,
+        "ambient_heat_loss_coefficient_w_m2_k": 10.0,
+        "nodes": [
+          "heater",
+          "tool",
+          "insulator",
+          "loadcell",
+          "mount"
+        ],
+        "node_c_j_k": [
+          109.77120000000002,
+          71.1,
+          72.048,
+          71.09999999999997,
+          21.772800000000018
+        ],
+        "node_ambient_g_w_k": [
+          0.043999062253575166,
+          0.03997779011660188,
+          0.030991094513070954,
+          0.02398667406996112,
+          0.011999401227483667
+        ],
+        "node_mount_g_w_k": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9582842102066712
+        ],
+        "node_rad_w_k4": [
+          7.484894233080001e-11,
+          7.9385241866e-11,
+          1.3183620524174998e-10,
+          4.763114511959997e-11,
+          1.701112325700001e-11
+        ],
+        "links": [
+          {
+            "a": "heater",
+            "b": "insulator",
+            "conductance_w_k": 2.7072481533657897
+          },
+          {
+            "a": "insulator",
+            "b": "loadcell",
+            "conductance_w_k": 0.7516731986462498
+          },
+          {
+            "a": "loadcell",
+            "b": "mount",
+            "conductance_w_k": 0.8622747492521897
+          },
+          {
+            "a": "tool",
+            "b": "heater",
+            "conductance_w_k": 0.30133243432039936
+          }
+        ],
+        "calibration_heater_mean_k": 673.15,
+        "stage_boundary": "externally_specified",
+        "simulated_heater_mean_range_k": [
+          298.15,
+          673.15
+        ],
+        "stage_scenario_range_k": [
+          298.15,
+          373.15
+        ],
+        "nominal_continuous_120w_dc_heater_k": 566.6722826413511,
+        "validated_against_proxy_dynamic_power_w": [
+          90,
+          120
+        ],
+        "calibration_400c_is_stationary_only": true
+      },
+      "z": {
+        "k_eff_n_m": 9813058.671262706,
+        "k_local_bonded_n_m": 524927191.73152155,
+        "k_support_assumed_n_m": 10000000.0,
+        "k_contact_n_m": null,
+        "force_range_n": [
+          1,
+          50
+        ],
+        "stroke_max_m": null,
+        "speed_max_m_s": null,
+        "hold_speed_max_m_s": null,
+        "k_system_support_sensitivity_n_m": {
+          "2000000.0": 1992408.8184045774,
+          "20000000.0": 19265956.982750323
+        }
+      },
+      "drift": {
+        "ref_k": 298.15,
+        "ref_gap_m": null,
+        "dgap_dhead_m_k": null,
+        "dgap_dstage_m_k": -4.3038096180461556e-07,
+        "dgap_dnodes_m_k": {
+          "heater": -3.7308728546522974e-07,
+          "insulator": -6.335418985212065e-08,
+          "loadcell": -3.4285331364285727e-07,
+          "mount": -3.4848007107802804e-07,
+          "tool": -7.496356222536897e-07
+        },
+        "valid_k": [
+          298.15,
+          673.15
+        ],
+        "formula": "sum_i(weight_i*(mean_T_i-ref_k))+dgap_dstage_m_k*(T_stage-ref_k)",
+        "heater_only_feedforward_allowed": false
+      },
+      "sensors": {}
+    },
+    "control": {},
+    "safety": {},
+    "risk": {},
+    "verified_hardware_values": {
+      "head_power_max_w": null,
+      "k_eff_n_m": null,
+      "thermal_coefficients": null
+    },
+    "provenance": {
+      "/geometry/insulator_m": {
+        "source_type": "assumption",
+        "source_ref": "D2 item 1.20 or WP02 CAD_IMPROVEMENT",
+        "verification": "unverified"
+      },
+      "/plant/thermal/head_c_j_k": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "D2 heater volume \u00d7 C11000 proxy density \u00d7 cp",
+        "unit_system": "SI",
+        "scope": "simplified engineering model"
+      },
+      "/plant/thermal/head_r_k_w": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "fixed mean 673.15 K / solved steady power point",
+        "unit_system": "SI",
+        "scope": "simplified engineering model"
+      },
+      "/plant/thermal/head_power_max_w": {
+        "source_type": "assumption",
+        "verification": "unverified",
+        "source_ref": "inputs.json and WP02 validation",
+        "scope": "simulation only"
+      },
+      "/plant/thermal/ambient_heat_loss_coefficient_w_m2_k": {
+        "source_type": "assumption",
+        "verification": "unverified",
+        "source_ref": "inputs.json and WP02 validation",
+        "scope": "simulation only"
+      },
+      "/plant/thermal/links": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+        "unit_system": "SI",
+        "scope": "FVM-derived DC heat flux reduction, tool/heater etc"
+      },
+      "/plant/thermal/nodes": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+        "unit_system": "SI",
+        "scope": "simplified engineering model"
+      },
+      "/plant/z/k_eff_n_m": {
+        "source_type": "assumption",
+        "verification": "unverified",
+        "source_ref": "series of FE local stiffness and assumed machine support",
+        "scope": "simulation only"
+      },
+      "/plant/z/k_local_bonded_n_m": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+        "unit_system": "SI",
+        "scope": "simplified engineering model"
+      },
+      "/plant/drift/dgap_dnodes_m_k": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "WP02 SciPy block solve, inputs.json and MATERIAL_PROPERTIES.csv",
+        "unit_system": "SI",
+        "scope": "simplified engineering model"
+      },
+      "/plant/drift/dgap_dstage_m_k": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "isolated uniform-temperature chuck at fixed underside",
+        "unit_system": "SI",
+        "scope": "simplified engineering model"
+      },
+      "/plant/drift/dgap_dhead_m_k": {
+        "source_type": "assumption",
+        "verification": "unverified",
+        "source_ref": "inputs.json and WP02 validation",
+        "scope": "unidentified single-input coefficient; use all nodes"
+      },
+      "/plant/thermal/nominal_continuous_120w_dc_heater_k": {
+        "source_type": "new_FEA",
+        "verification": "reproduced",
+        "source_ref": "validate_wp02 stationary 120 W FVM, separated from nominal 240 s power pulse",
+        "scope": "block proxy; no physical validation"
+      }
+    }
+  }
+}

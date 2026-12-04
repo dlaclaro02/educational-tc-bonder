@@ -1,0 +1,60 @@
+{
+  "python": "3.12.16",
+  "patch_test": "pass",
+  "analytic_compression_relative_error": 2.3314683517128287e-15,
+  "analytic_thermal_expansion_relative_error": 1.9984014443252818e-15,
+  "profiles": {
+    "baseline_10mm": {
+      "nominal_dc_heater_k": 568.9096140371403,
+      "nominal_dc_tool_k": 502.4734832281698,
+      "nominal_dc_loadcell_k": 447.6307413774721,
+      "tool_to_40_after_cut_s": null,
+      "tool_to_60_after_cut_s": 692.7581093801992,
+      "tool_peak_k": 352.6572036088048,
+      "tool_peak_time_s": 480,
+      "mesh_fine_minus_medium": {
+        "k_local_n_m": -11973135.87142533,
+        "delta_gap_50n_m": 2.109492000531666e-09,
+        "head_stress_50n_pa": 10119.733668107889,
+        "tool_face_at_cut_k": -0.02628607320974652,
+        "heater_at_cut_k": -0.06268174033118612,
+        "tool_uniformity_at_cut_k": 0.018454481964965908,
+        "delta_gap_thermal_at_cut_m": 4.34999922873454e-08
+      },
+      "support_sensitivity_n_m": {
+        "2000000.0": 1992435.2501793902,
+        "20000000.0": 19268428.70997154
+      },
+      "drift_at_cut_m": -0.00010884075093205572,
+      "peak_abs_drift_m": 0.00010941015904098687,
+      "mesh_relative_k_change": -0.02272941552990185,
+      "mesh_relative_stress_change": 0.027025760372014915
+    },
+    "candidate_15mm": {
+      "nominal_dc_heater_k": 566.6722826413511,
+      "nominal_dc_tool_k": 500.92216302260056,
+      "nominal_dc_loadcell_k": 440.925463619917,
+      "tool_to_40_after_cut_s": null,
+      "tool_to_60_after_cut_s": 685.970120676052,
+      "tool_peak_k": 350.15480093685335,
+      "tool_peak_time_s": 486,
+      "mesh_fine_minus_medium": {
+        "k_local_n_m": -11898499.811775506,
+        "delta_gap_50n_m": 2.1112022980761117e-09,
+        "head_stress_50n_pa": 10119.747778000485,
+        "tool_face_at_cut_k": -0.022845670532319673,
+        "heater_at_cut_k": -0.05232451026455465,
+        "tool_uniformity_at_cut_k": 0.017628799214548962,
+        "delta_gap_thermal_at_cut_m": 3.247834527894385e-08
+      },
+      "support_sensitivity_n_m": {
+        "2000000.0": 1992408.8184045774,
+        "20000000.0": 19265956.982750323
+      },
+      "drift_at_cut_m": -0.00010532510517613946,
+      "peak_abs_drift_m": 0.00010564831369024911,
+      "mesh_relative_k_change": -0.02266695267305012,
+      "mesh_relative_stress_change": 0.027025802450825833
+    }
+  }
+}

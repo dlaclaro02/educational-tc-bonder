@@ -1,0 +1,195 @@
+{
+  "solver": "SciPy 1.17.0 BDF/SuperLU, NumPy 2.3.5",
+  "profiles": {
+    "baseline_10mm": {
+      "profile": "baseline_10mm",
+      "fixed_power": {
+        "heater_at_cut_k": 413.84436809421356,
+        "tool_at_cut_k": 325.2863225618569,
+        "loadcell_mean_at_cut_k": 349.11521332700795,
+        "loadcell_peak_k": 374.40643206196074,
+        "tool_uniformity_at_cut_k": 0.18668112286911764,
+        "t_to_400_head_s": null,
+        "tool_to_80_after_cut_s": null,
+        "energy_j": 28800.0,
+        "maximum_energy_residual_j": 0.011403353154491924
+      },
+      "matched_400": {
+        "power_w": 177.52287517062268,
+        "head_k": 673.149999999183,
+        "tool_face_k": 572.1801751647492,
+        "loadcell_mean_k": 504.053351243603,
+        "loadcell_peak_k": 571.851509473195,
+        "delta_gap_m": -0.00048109243288880436,
+        "tool_uniformity_pp_k": 2.607512573749318,
+        "total_loss_w": 177.52287518541533
+      },
+      "mechanical": {
+        "profile": "baseline_10mm",
+        "evidence": "new_FEA_block_proxy",
+        "mesh_subdivision": 3,
+        "force_n": 50,
+        "tool_uz_m": 6.06379617377942e-08,
+        "chuck_uz_m": -3.428042795553203e-08,
+        "relative_gap_load_m": 9.491838969332622e-08,
+        "frame_series_assumed_m": 5e-06,
+        "overtravel_scenario_m": 5.094918389693326e-06,
+        "head_von_mises_cell_center_max_pa": 374447.6946738135,
+        "chuck_von_mises_cell_center_max_pa": 346601.74461785774,
+        "alumina_max_principal_cell_center_pa": 27193.725859903217,
+        "tool_flatness_pv_m": 1.2217627858375611e-08,
+        "chuck_flatness_pv_m": 3.179119571456602e-08,
+        "relative_tilt_rad": 1.4152412454228825e-18,
+        "head_reaction_z_n": -49.99999999998287,
+        "chuck_reaction_z_n": 50.00000000000029,
+        "k_eff_local_n_m": 526768312.8795803,
+        "k_eff_local_n_per_um": 526.7683128795803,
+        "k_eff_system_assumed_n_m": 9813699.882052401,
+        "k_eff_system_assumed_n_per_um": 9.8136998820524
+      },
+      "thermal_rom_validation": {
+        "120.0": {
+          "heater": {
+            "rmse_k": 1.1865084694053072,
+            "max_abs_k": 2.2373433422237667
+          },
+          "tool": {
+            "rmse_k": 1.6152876454257246,
+            "max_abs_k": 3.1445419463885287
+          },
+          "insulator": {
+            "rmse_k": 0.8998340574554508,
+            "max_abs_k": 1.6642684129610075
+          },
+          "loadcell": {
+            "rmse_k": 1.188097792990649,
+            "max_abs_k": 2.551072779833248
+          },
+          "mount": {
+            "rmse_k": 0.3086607266920491,
+            "max_abs_k": 0.6605526379439084
+          }
+        },
+        "90": {
+          "heater": {
+            "rmse_k": 0.8928302736196408,
+            "max_abs_k": 1.6795858938837114
+          },
+          "tool": {
+            "rmse_k": 1.2146405629630874,
+            "max_abs_k": 2.3604838745169445
+          },
+          "insulator": {
+            "rmse_k": 0.6777646067931854,
+            "max_abs_k": 1.2502326012119056
+          },
+          "loadcell": {
+            "rmse_k": 0.8917612631485499,
+            "max_abs_k": 1.914782739491045
+          },
+          "mount": {
+            "rmse_k": 0.231924264115138,
+            "max_abs_k": 0.4955978224411979
+          }
+        }
+      },
+      "thermal_drift_rom_max_error_m": 1.548902410889076e-06,
+      "bdf_tolerance_check_max_tool_k": 6.430505021626232e-05
+    },
+    "candidate_15mm": {
+      "profile": "candidate_15mm",
+      "fixed_power": {
+        "heater_at_cut_k": 408.1525369308982,
+        "tool_at_cut_k": 324.0801778742206,
+        "loadcell_mean_at_cut_k": 342.45147559786386,
+        "loadcell_peak_k": 366.22632273563937,
+        "tool_uniformity_at_cut_k": 0.17817742138157655,
+        "t_to_400_head_s": null,
+        "tool_to_80_after_cut_s": null,
+        "energy_j": 28800.0,
+        "maximum_energy_residual_j": 0.01043338048430087
+      },
+      "matched_400": {
+        "power_w": 179.9655882514774,
+        "head_k": 673.1499999992639,
+        "tool_face_k": 572.1920579335255,
+        "loadcell_mean_k": 496.0605752812345,
+        "loadcell_peak_k": 561.1246390584221,
+        "delta_gap_m": -0.0004915684963960534,
+        "tool_uniformity_pp_k": 2.6076758720603266,
+        "total_loss_w": 179.96558827196193
+      },
+      "mechanical": {
+        "profile": "candidate_15mm",
+        "evidence": "new_FEA_block_proxy",
+        "mesh_subdivision": 3,
+        "force_n": 50,
+        "tool_uz_m": 6.09708769636708e-08,
+        "chuck_uz_m": -3.428042795553203e-08,
+        "relative_gap_load_m": 9.525130491920282e-08,
+        "frame_series_assumed_m": 5e-06,
+        "overtravel_scenario_m": 5.095251304919202e-06,
+        "head_von_mises_cell_center_max_pa": 374447.6337534708,
+        "chuck_von_mises_cell_center_max_pa": 346601.74461785774,
+        "alumina_max_principal_cell_center_pa": 24519.263381135283,
+        "tool_flatness_pv_m": 1.2217631255240546e-08,
+        "chuck_flatness_pv_m": 3.179119571456602e-08,
+        "relative_tilt_rad": 1.5189048774777416e-18,
+        "head_reaction_z_n": -49.999999999998465,
+        "chuck_reaction_z_n": 50.00000000000029,
+        "k_eff_local_n_m": 524927191.73152155,
+        "k_eff_local_n_per_um": 524.9271917315216,
+        "k_eff_system_assumed_n_m": 9813058.671262706,
+        "k_eff_system_assumed_n_per_um": 9.813058671262706
+      },
+      "thermal_rom_validation": {
+        "120.0": {
+          "heater": {
+            "rmse_k": 1.0818962912140713,
+            "max_abs_k": 2.013974376761894
+          },
+          "tool": {
+            "rmse_k": 1.5268490776321637,
+            "max_abs_k": 2.986063848243816
+          },
+          "insulator": {
+            "rmse_k": 0.5620807213004655,
+            "max_abs_k": 1.101738292761297
+          },
+          "loadcell": {
+            "rmse_k": 1.0290136323215906,
+            "max_abs_k": 2.239423361135266
+          },
+          "mount": {
+            "rmse_k": 0.3049426155225117,
+            "max_abs_k": 0.638507709416956
+          }
+        },
+        "90": {
+          "heater": {
+            "rmse_k": 0.813234725138391,
+            "max_abs_k": 1.511555562278204
+          },
+          "tool": {
+            "rmse_k": 1.14820786325686,
+            "max_abs_k": 2.2414081071336796
+          },
+          "insulator": {
+            "rmse_k": 0.4233717453066459,
+            "max_abs_k": 0.831439031420814
+          },
+          "loadcell": {
+            "rmse_k": 0.772741488224148,
+            "max_abs_k": 1.6817340572968646
+          },
+          "mount": {
+            "rmse_k": 0.22906637798314755,
+            "max_abs_k": 0.47904695017115273
+          }
+        }
+      },
+      "thermal_drift_rom_max_error_m": 1.3838977792527242e-06,
+      "bdf_tolerance_check_max_tool_k": 5.702913506411278e-05
+    }
+  }
+}

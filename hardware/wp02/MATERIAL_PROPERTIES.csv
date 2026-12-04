@@ -1,0 +1,5 @@
+material_id,rho_kg_m3,cp_j_kg_k,k_w_m_k,e_pa,poisson,cte_per_k,emissivity_used,source_type,source_and_assumptions,verification
+cu_c110_proxy,8910,385,391,117200000000,0.33,0.00001728,0.30,literature_proxy,"Copper Development Association C11000 https://alloys.copper.org/alloy/C11000; alpha 68-392°F average; nu and emissivity assumed; exact heater grade unknown",inspected
+alumina_a479_proxy,3800,790,29,360000000000,0.23,0.0000072,0.75,literature_proxy,"Kyocera A-479 https://uk.kyocera.com/uploads/eu/high_tech.pdf#page=3; emissivity assumed; original grade unknown",inspected
+ss304_proxy,7900,500,15,200000000000,0.29,0.000016,0.35,literature_proxy,"Outokumpu Core 304/4301 Table 7 https://otke-cdn.outokumpu.com/-/media/files/products/core/outokumpu-core-range-datasheet.pdf; nu and emissivity assumed; solid load-cell envelope",inspected
+al6061_proxy,2700,896,167,68900000000,0.33,0.0000236,0.25,literature_proxy,"Clinton Aluminum 6061-T6/T651 https://www.clintonaluminum.com/wp-content/uploads/2014/08/Grade-6061-T6-T651-Text-Data.pdf; upper mount/chuck grades and emissivity assumed",inspected
