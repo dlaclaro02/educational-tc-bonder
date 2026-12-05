@@ -16,3 +16,7 @@ The head, load cell, thermal insulator, heater, tool and stage form the modeled 
 
 ## Evidence and scope
 The revised extended sweep found five educational candidates in 25 combinations. The selected 295/98 °C, 6 N, 15 s case reached 226.15 °C. Reducing the head setpoint by 0.5 K gave 225.84 °C and lost full melting. The 400 °C power-driven objective remains open. Learn, control comparison, candidate replay and Case 04 recovery were exercised offline. No physical machine, electrical joint or classroom effect has been qualified. See [improvement record](validation/wp075/FINAL_CRITICAL_ISSUE_REVIEW.md), [sensitivity data](validation/wp08/ROBUSTNESS.csv) and [local engineering issues](docs/issues). Historical branches and baseline tags are preserved. GitHub publication and peer review require an authorized account.
+
+![Offline Learn mode with macro and micro views](validation/wp075/screenshots/01_LEARN.png)
+
+Use the [process-window capture](validation/wp075/screenshots/03_PROCESS_WINDOW.png) and [case diagnostics](validation/wp075/screenshots/04_TROUBLESHOOTING.png) for classroom preparation. The [literature review](models/wp03/LITERATURE_REVIEW.md), [equations](models/wp03/PHYSICAL_MODEL_EQUATIONS.md), [local hardware study](hardware/wp02/FEA_VALIDATION_REPORT.md) and [issue history](docs/TROUBLESHOOTING.md) give the assumptions and data provenance.
