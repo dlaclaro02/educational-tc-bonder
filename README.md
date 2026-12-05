@@ -6,7 +6,7 @@ Explore thermo-compression bonding for advanced semiconductor packaging through 
 
 ## Quick start
 
-In **Releases**, download **TC_Bonder_Simulator_v5_0_Revised.html** from **Educational TC Bonder v5.0 — Final Educational Release**. The same file is in `05_Simulator_Final/` of the course submission. Open it locally in Chrome or Edge with WebGL enabled. Three.js r155 is embedded, so the file runs offline. The original Korean 2:40 demonstration is in `08_Demo_Video/` of the submission.
+Download [TC_Bonder_Simulator_v5_0_Revised.html](https://github.com/dlaclaro02/educational-tc-bonder/releases/download/v5.0-education-final/TC_Bonder_Simulator_v5_0_Revised.html) from the [Final Educational Release](https://github.com/dlaclaro02/educational-tc-bonder/releases/tag/v5.0-education-final). Sign in with a GitHub account that has been granted access to this private repository. The same file is in `05_Simulator_Final/` of the course submission. Open it locally in Chrome or Edge with WebGL enabled. Three.js r155 is embedded, so the file runs offline. The original Korean 2:40 demonstration is in `08_Demo_Video/` of the submission.
 
 | Lab | First exercise |
 |---|---|
