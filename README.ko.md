@@ -26,3 +26,7 @@ CAD/FEA 보고와 결과는 중간고사 근거로 추적한다. 실물 제작 �
 ### WP04 정밀 제어
 
 `npm run lab`을 실행해 로컬 주소에서 온도·하중 피드백을 비교한다. WORK 05 연동 API, 수치 시험과 재현 명령은 [WP04 인수인계](control/wp04/HANDOFF_WP04.md)에 있다.
+
+## 제출 전 개정판
+
+`node scripts/build-v5.mjs --revised`로 생성한 `simulator/dist/v5/TC_Bonder_Simulator_v5_0_Revised.html`을 WebGL 지원 Chromium에서 직접 연다. 기존 v5.0 OFFLINE 파일과 태그를 보존한다. Control Lab에서 검증 PID를 선택할 수 있고, Control과 Process Window에 CuCrZr 툴·15 mm 알루미나·150 W 상한의 개선 장비 프로필이 추가됐다. 재현 명령과 결과는 `validation/wp075`의 검토서, CSV와 실습 인수인계에 있다. 선정 레시피와 가동범위는 가상 시험이며 하드웨어 출시는 보류다. 원격 설정은 [GitHub 연결 절차](docs/GITHUB_FINAL_HANDOFF.md)를 따른다.

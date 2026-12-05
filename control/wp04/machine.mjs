@@ -75,7 +75,7 @@ export function createMachine({hardware, specimenParameters, scenario, parameter
   function snapshot() {
     const point=contact();
     return {run_id:runId,tick,t_s:tick*dt,phase,hold_elapsed_s:holdTicks*dt,
-      head_set_k:headSet,stage_set_k:stageSet,head_heater_k:thermal.head.heater,head_surface_k:thermal.head.tool,
+      head_set_k:headSet,stage_set_k:stageSet,head_heater_k:thermal.head.heater,head_surface_k:plant.toolSurface(thermal),
       stage_surface_k:thermal.stage,head_sensor_raw_k:sensors.head.raw,head_meas_k:sensors.head.measured,
       stage_sensor_raw_k:sensors.stage.raw,stage_meas_k:sensors.stage.measured,force_set_n:forceSet,
       force_contact_n:point.force,force_sensor_raw_n:sensors.force.raw,force_meas_n:sensors.force.measured,
@@ -174,7 +174,7 @@ export function createMachine({hardware, specimenParameters, scenario, parameter
     }
   }
   function specimenInput(point, inputPhase=phase, holdTime=(holdTicks+1)*dt) {
-    const state={phase:inputPhase,head_surface_k:thermal.head.tool,stage_surface_k:thermal.stage,
+    const state={phase:inputPhase,head_surface_k:plant.toolSurface(thermal),stage_surface_k:thermal.stage,
       force_contact_n:point.force,gap_m:inputPhase==='COOL'?0:point.gap,...alignment};
     return specimenBoundary ? specimenBoundary(state,holdTime,(tick-entered+1)*dt) : state;
   }

@@ -5,12 +5,13 @@ from playwright.sync_api import sync_playwright,expect
 parser=argparse.ArgumentParser(description='Exercise the offline WP05 release in Chromium.')
 parser.add_argument('--chromium', type=Path, help='Optional path to an installed Chromium binary')
 parser.add_argument('--screenshots', type=Path, help='Optional directory for regenerated screenshots')
+parser.add_argument('--html', type=Path, help='Optional alternate offline deployment')
 args=parser.parse_args()
 repo=Path(__file__).resolve().parents[1]
 out=args.screenshots
 if out:
  out.mkdir(exist_ok=True,parents=True)
-html=repo/'simulator/dist/v5/TC_Bonder_Simulator_v5_0.html'
+html=(args.html or repo/'simulator/dist/v5/TC_Bonder_Simulator_v5_0.html').resolve()
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=str(args.chromium) if args.chromium else None,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  page=b.new_page(viewport={'width':1440,'height':900},accept_downloads=True)

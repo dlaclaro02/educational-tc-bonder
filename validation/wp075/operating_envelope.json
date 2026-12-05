@@ -1,0 +1,14 @@
+{
+  "cold_park_gap_m": 0.0005,
+  "axis_stroke_m": 0.00065,
+  "head_target_max_c": 295,
+  "stage_target_max_c": 98,
+  "basis": "Candidate commissioning scenario: move the cold park datum from 200 to 500 \u00b5m and require at least 650 \u00b5m of verified usable travel. 150 \u00b5m of cold travel remains after geometric contact. No CAD, metrology, or motion approval confirms this envelope.",
+  "published_power_w": 150,
+  "heater_limit_c": 300,
+  "stage_limit_c": 100,
+  "force_limit_n": 20,
+  "max_preheat_s": 1200,
+  "align_timeout_s": 1250,
+  "stage_ki": 0.01
+}

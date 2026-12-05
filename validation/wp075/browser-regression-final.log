@@ -1,0 +1,6 @@
+Learn manual 8 steps, reference shape 21.60 µm and release verified
+E-stop / ACK / recovery / reset verified
+Control charts, saved settings and JSON verified
+Worker sweep / cancel / numeric view / CSV / 3D rerun verified
+Challenge alarm, ACK, intervention, recovery and before/after verified
+PASS Chromium 131.0.6778.0 · network disabled

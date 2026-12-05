@@ -36,12 +36,13 @@ async function moduleBundle(start) {
   const main=await visit(start);
   return {source:ordered.join('\n')+'\nreturn '+main+';',paths:[...seen.keys()]};
 }
-export async function buildV5(destination=new URL('../simulator/dist/v5/',import.meta.url)) {
+export async function buildV5(destination=new URL('../simulator/dist/v5/',import.meta.url), revised=false) {
   const paths={
     hardware:'hardware/wp02/hardware_parameters.json',
     specimen:'models/wp03/MATERIAL_AND_MODEL_PARAMETERS.json',
     controller:'control/wp04/controller_parameters.json'
   };
+  if(revised)paths.candidateHardware='validation/wp075/hardware_candidate.json';
   const [baseline,three,license,ui,css,bridge,bundle,manifest]=await Promise.all([
     read(original),read('simulator/assets/three/three.min.js'),read('simulator/assets/three/LICENSE'),read(sourceDir+'dashboard.html'),
     read(sourceDir+'dashboard.css'),read(sourceDir+'learn-bridge.js'),moduleBundle(entry),read('baseline/manifest.json')]);
@@ -66,8 +67,8 @@ export async function buildV5(destination=new URL('../simulator/dist/v5/',import
     .replace('NOT YIELD / PROCESS WINDOW','EDUCATIONAL MODEL · WP02–WP05')
     .replace('const preferLocal=false;','const preferLocal=true;');
   await mkdir(destination,{recursive:true});
-  const output=new URL('TC_Bonder_Simulator_v5_0.html',destination);
+  const output=new URL(revised?'TC_Bonder_Simulator_v5_0_Revised.html':'TC_Bonder_Simulator_v5_0.html',destination);
   await Promise.all([writeFile(output,out),writeFile(new URL('THREE-LICENSE.txt',destination),license)]);
   return output;
 }
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)console.log(fileURLToPath(await buildV5()));
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)console.log(fileURLToPath(await buildV5(undefined,process.argv.includes('--revised'))));

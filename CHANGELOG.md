@@ -24,3 +24,10 @@
 | v5.0 | 브라우저에서 여는 단일 HTML과 Git 이력을 포함한 인수인계 배포 |
 
 WP05의 앱 검증은 가상 장비와 문헌 기반 시편 모델의 범위다. 실제 장비 접합 수율 및 안전 성능은 미확인이다.
+
+## Final engineering revision · WP07.5
+
+- Preserved the offline v5.0 release and legacy classroom scenarios.
+- Added explicit optional equipment candidate parameters, face-temperature conversion, and a vetted nominal heater PID preset.
+- Recomputed independent local thermal and structural fields, matching control cases and plant process windows.
+- Kept the existing temperature and force trip thresholds. Retained the first high-temperature trips and physical release limitations in the evidence.

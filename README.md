@@ -36,3 +36,7 @@ Use [engineering issue drafts](docs/issues/README.md), [troubleshooting records]
 ### WP03 specimen physics
 
 The [WP03 integration guide](models/wp03/HANDOFF_WP03.md) describes the SI-unit specimen API for time-varying tool and chuck temperatures, contact force, alignment and cooling. Run `npm test` for regression and numerical checks. Run `node models/wp03/experiments.mjs` to regenerate the comparisons and sensitivity data. Experimental calibration is pending.
+
+## Final engineering revision
+
+Run `node scripts/build-v5.mjs --revised` and open `simulator/dist/v5/TC_Bonder_Simulator_v5_0_Revised.html` in a WebGL-enabled Chromium browser. The original release and tag remain intact. The revised Control Lab includes the verified nominal heater PID preset. Control and Process Window expose a separate simulated candidate with a CuCrZr tool, 15 mm insulator and a catalog-based 150 W limit. See `validation/wp075` for evidence and [remote setup](docs/GITHUB_FINAL_HANDOFF.md) for the unpublished Git branch. Hardware release remains pending.

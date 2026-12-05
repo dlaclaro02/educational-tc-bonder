@@ -1,0 +1,13 @@
+kpi,baseline,revised,unit,basis,status
+Nominal tail Head signed mean,-5.546,-0.234,K,Same original plant and force_nominal final HOLD quarter,Pass simulated
+18 W disturbance RMSE,2.289,0.955,K,Same original plant and 500-620 s disturbance,Improved simulated
+Historical sweep count,0/25,0/25,count,Same recipe axes Stage and warmup,Fail
+Historical sweep peak Joint,105.28,141.76,degC,Same recipe axes Stage and warmup,Improved simulated
+Extended sweep candidate count,0/25,5/25,count,Same revised envelope and timing; difference in thermal plant,Pass simulated
+Extended sweep peak Joint,169.63,226.15,degC,Same revised envelope timing and force grid,Pass simulated
+Selected candidate melt time,0,13.74,s,Continuous full melt at fixed 15 s HOLD,Pass simulated
+Selected candidate height,30.00,21.41,um,Same selected recipe and comparable extended operating conditions,Pass simulated
+Selected candidate clearance,55.00,33.73,um,Required clearance >30 um; compare shape with full melt criterion,Pass simulated
+Heater steady at power limit,295.76,341.97,degC,400 C PBL target and unregulated FVM operating outside simulator guard,Fail
+Physical 1-50 N and optical repeatability,Unmeasured,Unmeasured,,No full equipment or optical bench evidence,Not tested
+Physical process qualification,Unmeasured,Unmeasured,,Temperature margin smaller than ROM fit error,Release held

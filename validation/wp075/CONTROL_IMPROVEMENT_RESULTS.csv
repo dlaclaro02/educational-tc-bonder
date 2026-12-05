@@ -1,0 +1,11 @@
+controller,case,kp,ki,kd,hold_bias_k,head_peak_over_target_k,max_commanded_power_w,power_saturated_samples,disturbance_rmse_k,phase,fault_code
+"baseline","force_nominal","4","0.025","0","-5.546078032653522","5.878271719469524","120","350","","COMPLETE",""
+"baseline","thermal_closed","4","0.025","0","","5.878167003136355","120","71","2.2890015268986077","PICKUP",""
+"lower integral A","force_nominal","4","0.005","0","-1.1586285097932925","1.2282145382807812","120","104","","COMPLETE",""
+"lower integral A","thermal_closed","4","0.005","0","","2.9736775457915883","120","21","0.9368132374382061","PICKUP",""
+"lower integral B","force_nominal","4","0.01","0","-3.5420347933380016","3.588841150840267","120","192","","COMPLETE",""
+"lower integral B","thermal_closed","4","0.01","0","","4.096225193344594","120","39","1.477232861804551","PICKUP",""
+"higher proportional","force_nominal","10","0.025","0","-1.6390332571652275","1.6443494446625095","120","283","","COMPLETE",""
+"higher proportional","thermal_closed","10","0.025","0","","1.7530231942562295","120","56","0.40797985869021525","PICKUP",""
+"filtered PD and integral","force_nominal","10","0.008","5","-0.23439385180816688","0.25455014006394094","120","223","","COMPLETE",""
+"filtered PD and integral","thermal_closed","10","0.008","5","","0.8928498538319332","120","43","0.9547389695007725","PICKUP",""

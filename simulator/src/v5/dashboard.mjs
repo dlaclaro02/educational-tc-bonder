@@ -1,4 +1,4 @@
-import {createRun,defaults,reference,limits,isFault,celsius,csv,runBatch} from './run.mjs';
+import {createRun,defaults,reference,candidateRecipe,tunedHead,limits,isFault,celsius,csv,runBatch} from './run.mjs';
 import {scenarios,interventions,makeSweep,evaluateCell,timeMetrics} from './labs.mjs';
 
 export {defaults,limits,isFault,celsius};
@@ -131,16 +131,18 @@ function metricsTable(log,previous=null) {
   return table;
 }
 async function runCooperative(run,signal,onProgress) {
-  for(let i=0;i<200000;i++) {
+  for(let i=0;i<run.horizonTicks;i++) {
     if(signal.aborted)return null;
     const row=run.auto();
     if(row.phase==='COMPLETE'||isFault(row))return run.log();
     if(i%2000===0){onProgress(row);await new Promise(resolve=>setTimeout(resolve,0));}
   }
-  throw new Error('모델 시간이 2,000 s를 넘었습니다.');
+  throw new Error('모델 시간이 공정 상태별 실행 상한을 넘었습니다.');
 }
 function fields(form,seed,profileLock=false) {
-  const p=select('profile',[['plant','WP02 제어 plant'],['boundary','지정 시편 온도 경계']],seed.profile);
+  const choices=[['plant','기존 장비 열 모델'],['boundary','지정 시편 온도 경계']];
+  if(config.candidateHardware)choices.splice(1,0,['candidate','개선 장비 열 모델 · 가상 시험']);
+  const p=select('profile',choices,seed.profile);
   if(!profileLock)field(form,'온도 입력 방식',p);
   for(const key of ['head','stage','force','hold'])inputNumber(form,key,seed[key],limits[seed.profile][key]);
   const read=()=>({...seed,...Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,key==='profile'||key==='mode'?value:Number(value)]))});
@@ -190,19 +192,30 @@ export function launch() {
     if(mode==='trouble')trouble();
     if(mode==='learn') $('v5-stop').disabled=false;
   }
+  function profileSettings(profile) {
+    if(profile==='candidate')return {...candidateRecipe,stage_ki:config.candidateHardware.operating_envelope.stage_ki};
+    return {profile,...(profile==='boundary'?{head:320,stage:100,hold:20,warmup:0}:{head:140,stage:80,hold:35,warmup:440}),
+      ramp:defaults.ramp,head_kp:undefined,head_ki:undefined,head_kd:undefined,stage_ki:undefined};
+  }
   function control(currentSettings={...defaults}) {
     const [left,right]=service('Control Lab','같은 가상 장비에서 PID, 센서 및 외란의 영향을 비교합니다.');
     const form=element('form');left.append(element('h2','제어 설정'),form);
     const {read,profile}=fields(form,currentSettings);
-    profile.onchange=()=>control({...read(),...(profile.value==='boundary'?{head:320,stage:100,hold:20,warmup:0}:{head:140,stage:80,hold:35,warmup:440})});
-    for(const [key,range,step] of [['speed',[10,100],1],['ramp',[.03,5],.01],['delay',[0,2],.01],['noise',[0,3],.1],['draw',[0,50],1],['seed',[0,4294967295],1],['warmup',[0,850],1]])
+    profile.onchange=()=>control({...defaults,...read(),...profileSettings(profile.value)});
+    if(config.candidateHardware && currentSettings.profile==='plant'){
+      form.prepend(button('검증된 히터 PID 적용',()=>control({...read(),...tunedHead})));
+    }
+    for(const [key,range,step] of [['speed',[10,100],1],['ramp',[.03,5],.01],['delay',[0,2],.01],['noise',[0,3],.1],['draw',[0,50],1],['seed',[0,4294967295],1],['warmup',[0,currentSettings.profile==='candidate'?1200:850],1]])
       inputNumber(form,key,currentSettings[key],range,step);
     field(form,'제어 모드',select('mode',[['closed_loop','폐루프'],['open_loop','개루프'],['closed_loop_comp','폐루프 + 열팽창 보상']],currentSettings.mode));
     for(const loop of ['head','stage','force']){
       const box=element('fieldset');box.append(element('legend',loop.toUpperCase()+' PID'));form.append(box);
       for(const gain of ['kp','ki','kd']){
         const key=loop+'_'+gain;
-        inputNumber(box,key,currentSettings[key]??config.controller.control[loop+'_pid'][gain],[0,loop==='force'?.001:200],'any',gain.toUpperCase());
+        const candidateStageKi=currentSettings.profile==='candidate'&&key==='stage_ki'
+          ? config.candidateHardware.operating_envelope.stage_ki:undefined;
+        inputNumber(box,key,currentSettings[key]??candidateStageKi??config.controller.control[loop+'_pid'][gain],
+          [0,loop==='force'?.001:200],'any',gain.toUpperCase());
       }
     }
     const go=element('button','실행','v5-primary');go.type='submit';form.append(go);
@@ -249,7 +262,8 @@ export function launch() {
     const form=element('form');left.append(element('h2','스윕 설정'),form);
     const {read,profile}=fields(form,initial);
     const axes=Object.entries(names).filter(([key])=>['head','stage','force','hold'].includes(key));
-    profile.onchange=()=>optimize({...read(),...(profile.value==='plant'?{head:140,stage:80,hold:35,warmup:440}:{head:320,stage:100,hold:20,warmup:0})});
+    profile.onchange=()=>optimize({...defaults,...read(),...profileSettings(profile.value)});
+    if(initial.profile==='candidate')inputNumber(form,'warmup',initial.warmup,[0,1200],1);
     inputNumber(form,'side',initial.side,[4,6],1);
     inputNumber(form,'share',initial.share,[0,1],.05);
     inputNumber(form,'holdSpeed',initial.holdSpeed,[.1,2],.1);
@@ -258,7 +272,9 @@ export function launch() {
     const yr=[inputNumber(form,'ymin',6,[1,180],.1,'Y 최소'),inputNumber(form,'ymax',14,[1,180],.1,'Y 최대')];
     function sync(axis,list){const [lo,hi]=limits[initial.profile][axis.value];
       list.forEach((input,i)=>{input.min=lo;input.max=hi;input.value=i?hi:lo;input.step='any';});}
-    sync(x,xr);sync(y,yr);x.onchange=()=>sync(x,xr);y.onchange=()=>sync(y,yr);
+    sync(x,xr);sync(y,yr);
+    if(initial.profile==='candidate'){xr[0].value=255;yr[0].value=6;yr[1].value=14;}
+    x.onchange=()=>sync(x,xr);y.onchange=()=>sync(y,yr);
     const count=inputNumber(form,'count',5,[2,9],1,'축당 점 수');
     const go=element('button','스윕 실행','v5-primary');go.type='submit';
     const stop=button('스윕 취소',()=>{mapWorker?.terminate();mapWorker=null;stop.disabled=true;go.disabled=false;progress.textContent='취소 · '+results.length+'개 계산 완료';});

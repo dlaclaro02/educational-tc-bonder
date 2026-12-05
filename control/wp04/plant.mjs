@@ -45,5 +45,7 @@ export function createPlant(hardware, p, dt) {
     const pos = clip(z+v*dt,0,p.axis_max_m);
     return {z:pos,velocity:v>0&&pos===p.axis_max_m || v<0&&pos===0 ? 0 : v};
   }
-  return {initial,heat,thermalGap,contact,motion,stiffness,ambient:a,headMax:th.head_power_max_w};
+  const toolSurface = thermal => th.tool_face_to_body_rise_ratio === undefined ? thermal.head.tool
+    : a + (thermal.head.tool-a)*th.tool_face_to_body_rise_ratio;
+  return {initial,heat,thermalGap,contact,motion,toolSurface,stiffness,ambient:a,headMax:th.head_power_max_w};
 }

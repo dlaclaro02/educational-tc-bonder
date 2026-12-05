@@ -74,6 +74,7 @@
    const fmt=(v,scale=1,digits=2)=>Number.isFinite(v)?(v*scale).toFixed(digits):'—';
    el('recipe-feedback').textContent=settings.profile==='plant'
       ?'WP02 장비 열 모델 · Heater/Chuck 센서와 Joint 계산값 구분'
+      :settings.profile==='candidate'?'CuCrZr 툴 · 150 W 후보 장비 열 모델 · 가상 시험'
       :settings.profile==='reference'?'Reference 경계 재생 · 320/100°C, 10 N, 20 s · 가상 장비 센서와 별도'
       :'시편 지정 온도 경계 · 장비 과도응답은 별도 채널';
    el('overshoot-est').textContent=fmt(r?.approach_peak_n)+' N · 관측된 모델 접근 피크';

@@ -1,0 +1,16 @@
+{
+  "selected": {
+    "profile": "candidate",
+    "head": 295,
+    "stage": 98,
+    "force": 6,
+    "hold": 15,
+    "warmup": 1100,
+    "ramp": 0.8,
+    "head_kp": 10,
+    "head_ki": 0.008,
+    "head_kd": 5
+  },
+  "eligible_count": 5,
+  "completed": "COMPLETE"
+}
