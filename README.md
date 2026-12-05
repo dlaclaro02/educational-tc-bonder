@@ -21,10 +21,10 @@ Download [TC_Bonder_Simulator_v5_0_Revised.html](https://github.com/dlaclaro02/e
 
 | Stage | Change | Git evidence |
 |---|---|---|
-| Midterm v4.7 | Original 3D Learn flow, Macro–Micro views and prescribed specimen boundaries | [v4.7-midterm](../../tree/v4.7-midterm) |
-| Initial v5.0 | Equipment and specimen models, 10 ms feedback, shared browser and batch engine, fault recovery | [v5.0](../../tree/v5.0) |
-| Engineering revision | Higher-conductivity tool, thicker insulator, heater PID and corrected high-temperature approach | [dbb3d1e](../../commit/dbb3d1e93c6c4e9a9a431e8432311b787bb1b3ba) |
-| Final educational release | Offline recheck, robust-recipe probes and batch-to-3D cross-check | [v5.0-education-final](../../tree/v5.0-education-final) |
+| Midterm v4.7 | Original 3D Learn flow, Macro–Micro views and prescribed specimen boundaries | [v4.7-midterm](https://github.com/dlaclaro02/educational-tc-bonder/tree/v4.7-midterm) |
+| Initial v5.0 | Equipment and specimen models, 10 ms feedback, shared browser and batch engine, fault recovery | [v5.0](https://github.com/dlaclaro02/educational-tc-bonder/tree/v5.0) |
+| Engineering revision | Higher-conductivity tool, thicker insulator, heater PID and corrected high-temperature approach | [dbb3d1e](https://github.com/dlaclaro02/educational-tc-bonder/commit/dbb3d1e93c6c4e9a9a431e8432311b787bb1b3ba) |
+| Final educational release | Offline recheck, robust-recipe probes and batch-to-3D cross-check | [v5.0-education-final](https://github.com/dlaclaro02/educational-tc-bonder/tree/v5.0-education-final) |
 
 ## System architecture
 
