@@ -1,0 +1,42 @@
+
+> educational-tc-bonder@5.0.0-dev test
+> node --test validation/tests/*.test.mjs
+
+✔ the baseline and manifest match the annotated tag and source SHA-256 (30.494107ms)
+✔ original v4.7 recipe: reference (13.563895ms)
+✔ original v4.7 recipe: borderline (5.229932ms)
+✔ original v4.7 recipe: squeeze (11.063517ms)
+✔ original v4.7 recipe: cold (6.187079ms)
+✔ offline build switches only the loader and ships the pinned runtime (17.78984ms)
+✔ conditional integration handles both rails and cooling has zero minimum power (3.332445ms)
+✔ sensor delay is fixed in ticks, independently of deterministic noise and fault (0.835593ms)
+✔ contact spring is unilateral and supports thermal gap and solder collapse once (0.22499ms)
+✔ preconditions guard phase commands and reject invalid recipe, disturbances and timebase (2.229679ms)
+✔ normal cycle connects real modeled force and surfaces to the WP03 solder snapshot (1295.430017ms)
+✔ E-stop overrides commands, blocks early reset and requires recovery plus fresh Start (22.858008ms)
+✔ actual simulated force trips independent guard before the delayed load-cell detects it (12.258262ms)
+✔ heater, temperature, sensor, vacuum, alignment, timeout and unexpected contact trip (644.842377ms)
+✔ compensation leaves physical drift intact and reduces plateau force tracking error (287.269425ms)
+✔ SI units, finite values, phase sequence, bounds and unknown layout (6.235252ms)
+✔ uniform equilibrium and analytic steady resistances (1.42326ms)
+✔ heating, solidification, nodal energy equations and maximum principle (4.110991ms)
+✔ profile volume verified by independent numerical integration and floor for changed dimensions (31.873742ms)
+✔ zero applied load, unmolten loading, opening and containment of extreme force (4.474892ms)
+✔ rotation and offset change overlap, supported count and load partition consistently (0.815713ms)
+✔ cooling and intermittent melting exclude cold gaps from longest HOLD dwell (6.861268ms)
+✔ reference HTML and matched WP03 share heat, geometry and classified recipe (27.814588ms)
+✔ time-step refinement on grid case and live force inputs (27.054319ms)
+✔ risk thresholds, priority and multiple causes (0.303859ms)
+✔ reference replay retains melt, compression, and reproducible seed (164.87757ms)
+✔ settings validation rejects invalid axes, out of range, nonfinite and unidentified boundary (0.678666ms)
+✔ batch and incremental 3D input pathways give matching results and events (101.330575ms)
+✔ E-stop remains latched through premature recovery, then ACK and Reset allow a new run (1.459605ms)
+✔ eight troubleshooting cases generate model symptoms and respond to changes (7353.407132ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7761.252616

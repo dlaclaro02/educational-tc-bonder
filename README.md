@@ -1,42 +1,18 @@
 # Educational TC Bonder
+An offline thermocompression bonding simulator for teaching pickup, alignment, heating, solder deformation and fault recovery. The v4.7 Learn simulator is the byte-preserved baseline. The revised v5.0 application includes Control Lab, Process Window and Troubleshooting alongside Learn. See [한국어 안내](README.ko.md).
 
-[한국어 안내](README.ko.md) · [Development workflow](GIT_WORKFLOW.md) · [Handoff](HANDOFF_WP01.md)
-
-This project teaches thermo-compression bonding by connecting equipment operations to a simulated solder joint. The v4.7 midterm baseline supports SEE → CONTROL → UNDERSTAND. The v5.0 final project adds DIAGNOSE → OPTIMIZE → VALIDATE through simulated precision control, troubleshooting, process-window exploration, and comparative tests.
-
-| Version | Scope |
-|---|---|
-| v4.7 midterm, available | Three.js Learn Mode, machine and microscope views, recipe controls, thermal and solder models, model-based risk feedback |
-| v5.0, planned | CAD/FEA-informed plant, temperature and force feedback, latched interlocks, process windows and validation logs |
-
-## Equipment and models
-
-The design comprises a frame, vision alignment and X/Y/θ stage, Z actuator, load-cell location, heater, bonding tool, and heated stage. Learn Mode follows pickup, alignment, approach, contact, recipe application, hold, cooling and release. The application connects HMI state to a 3D macro view and a simulated joint cross-section. V4.7 uses a six-node 1D thermal/enthalpy model and load sharing with volume-preserving solder compression. Its displayed force follows an animation law. The proposed v5.0 architecture feeds simulated thermocouple and load-cell readings to independent feedback loops, logs faults and outputs the same run snapshot to both views. [Model contract](docs/MODEL_INTERFACE.md)
-
-## Run and test
-
-Use Git, Node.js 24 LTS with npm, and a WebGL-capable browser. The vendored Three.js 0.155.0 MIT build is the only browser runtime dependency. No package installation is required.
-
-~~~bash
-npm run build
-npm start
+## Run the educational release
+Use Node.js 24 at the repository root.
+```sh
+node scripts/build-v5.mjs --revised
 npm test
-~~~
+node --test hardware/wp02/rom.test.mjs
+node validation/wp075/verify-candidate.mjs
+```
+Open `simulator/dist/v5/TC_Bonder_Simulator_v5_0_Revised.html` in a desktop Chromium browser with WebGL enabled. The submission includes this self-contained HTML in 05_Simulator_Final, the narrated demonstration in 08_Demo_Video, and classroom instructions in 10_User_Manual. Three.js r155 is bundled with its license. No server or account is needed to run the packaged file.
 
-Open http://127.0.0.1:8000 or open simulator/dist/index.html directly, keeping it beside the bundled scripts. The original HTML in baseline/ uses CDN fallback. The offline build changes the loader choice in a generated copy, and the complete offline UI can boot without network access. To check the restricted source archive, use Python 3 and run python3 scripts/verify-archive.py "/path/to/midterm.zip".
+## From equipment to the joint
+The head, load cell, thermal insulator, heater, tool and stage form the modeled heat and load paths. The local FVM and Hex8 models inform reduced parameters. Fixed-step feedback produces tool and stage temperatures and contact force. The specimen solver then computes joint temperature, liquid fraction and solder shape. Learn also retains a prescribed-boundary reference recipe. Simulated sensors and internal temperature estimates are distinct. Main entry points are [control](control/wp04), [specimen](models/wp03), [equipment](hardware/wp02) and [web UI](simulator/src/v5).
 
-Local validation passed six automated checks covering the tag, four reference recipes, and offline output. A Chromium WebGL smoke test with network requests blocked exercised all eight Learn phases, risk modal, pause/resume, stable cooldown geometry and reset through HMI events and controlled ticks. The GitHub Actions workflow is included and awaits a remote run.
-
-## Evidence and limitations
-
-The midterm package contains CAD and reported or archived FEA evidence. Hardware fabrication, live hardware control and independent physical validation are unconfirmed. The present software is an educational simulation. Its risk labels describe assumed geometry and thermal thresholds. The original 2,000-contact-bump and 5% load-share assumptions remain as legacy parameters. The draft v5.0 control and risk models will require identified or explicitly provisional parameters.
-
-Use [engineering issue drafts](docs/issues/README.md), [troubleshooting records](docs/TROUBLESHOOTING.md), the [archive manifest](baseline/manifest.json), and [contribution guidance](CONTRIBUTING.md). Actual GitHub issue and PR links can be added after the remote is configured.
-
-### WP03 specimen physics
-
-The [WP03 integration guide](models/wp03/HANDOFF_WP03.md) describes the SI-unit specimen API for time-varying tool and chuck temperatures, contact force, alignment and cooling. Run `npm test` for regression and numerical checks. Run `node models/wp03/experiments.mjs` to regenerate the comparisons and sensitivity data. Experimental calibration is pending.
-
-## Final engineering revision
-
-Run `node scripts/build-v5.mjs --revised` and open `simulator/dist/v5/TC_Bonder_Simulator_v5_0_Revised.html` in a WebGL-enabled Chromium browser. The original release and tag remain intact. The revised Control Lab includes the verified nominal heater PID preset. Control and Process Window expose a separate simulated candidate with a CuCrZr tool, 15 mm insulator and a catalog-based 150 W limit. See `validation/wp075` for evidence and [remote setup](docs/GITHUB_FINAL_HANDOFF.md) for the unpublished Git branch. Hardware release remains pending.
+## Evidence and scope
+The revised extended sweep found five educational candidates in 25 combinations. The selected 295/98 °C, 6 N, 15 s case reached 226.15 °C. Reducing the head setpoint by 0.5 K gave 225.84 °C and lost full melting. The 400 °C power-driven objective remains open. Learn, control comparison, candidate replay and Case 04 recovery were exercised offline. No physical machine, electrical joint or classroom effect has been qualified. See [improvement record](validation/wp075/FINAL_CRITICAL_ISSUE_REVIEW.md), [sensitivity data](validation/wp08/ROBUSTNESS.csv) and [local engineering issues](docs/issues). Historical branches and baseline tags are preserved. GitHub publication and peer review require an authorized account.

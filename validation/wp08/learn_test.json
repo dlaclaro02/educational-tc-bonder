@@ -1,0 +1,20 @@
+{
+  "browser": "131.0.6778.0",
+  "viewport": [
+    1536,
+    864
+  ],
+  "network": "blocked",
+  "marks_s": {
+    "ready": 4.443,
+    "pickup": 13.087,
+    "approach": 25.676,
+    "recipe": 32.912,
+    "shape": 38.707,
+    "complete": 48.902,
+    "end": 55.443
+  },
+  "page_errors": [],
+  "reference_height_um": 21.600000000000005,
+  "status": "Pass"
+}

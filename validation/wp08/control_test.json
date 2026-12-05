@@ -1,0 +1,21 @@
+{
+  "browser": "131.0.6778.0",
+  "viewport": [
+    1536,
+    864
+  ],
+  "network": "blocked",
+  "marks_s": {
+    "ready": 2.878,
+    "pi": 3.53,
+    "pid": 9.371,
+    "plots": 22.587,
+    "end": 30.529
+  },
+  "page_errors": [],
+  "gain_pair": [
+    4,
+    10
+  ],
+  "status": "Pass"
+}

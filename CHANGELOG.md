@@ -31,3 +31,9 @@ WP05의 앱 검증은 가상 장비와 문헌 기반 시편 모델의 범위다.
 - Added explicit optional equipment candidate parameters, face-temperature conversion, and a vetted nominal heater PID preset.
 - Recomputed independent local thermal and structural fields, matching control cases and plant process windows.
 - Kept the existing temperature and force trip thresholds. Retained the first high-temperature trips and physical release limitations in the evidence.
+
+## v5.0-education-final · 교육용 제출판
+
+- 개선 엔진 dbb3d1e를 유지하고 독립 재빌드 해시와 네 오프라인 실습 경로를 검증했다.
+- 9개 국부 교란에서 선정 레시피의 민감도를 계산했다. 배치와 3D에서 4개 결과값의 일치를 확인했다.
+- 한국어 음성 시연, 편집 가능한 발표와 최종 보고서는 제출 패키지에 포함했다. 물리 장비 제작 승인은 보류했다.

@@ -1,0 +1,19 @@
+{
+  "browser": "131.0.6778.0",
+  "viewport": [
+    1536,
+    864
+  ],
+  "network": "blocked",
+  "marks_s": {
+    "ready": 3.756,
+    "inject": 4.442,
+    "alarm": 4.971,
+    "reset": 8.714,
+    "retest": 12.949,
+    "closing": 21.987,
+    "end": 30.85
+  },
+  "page_errors": [],
+  "status": "Pass"
+}
